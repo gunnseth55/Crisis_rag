@@ -63,20 +63,26 @@ class ReconnectReplay:
                     continue
                 unmet_ids = {item["requirement_id"] for item in latest["requirements"]
                              if item["reason"] != "satisfied"}
-                unresolved.append(replace(question, requirements=tuple(
+                # The reduced view is only a policy-planning hint. Keep the
+                # original question for every authoritative reassessment so a
+                # partial update cannot turn a multi-requirement question into
+                # an answered one.
+                planning_question = replace(question, requirements=tuple(
                     requirement for requirement in question.requirements
                     if requirement.requirement_id in unmet_ids
-                )))
+                ))
+                unresolved.append((question, planning_question))
             if not unresolved:
                 stop_reason = "all_questions_resolved"
                 break
             # Request body is included before selecting; candidates must leave
             # room for the canonical request and artifact transfer.
             request_overhead = len(wire_bytes({"policy": self.policy.name, "action": "request", "ids": []}))
-            incidents = {q.incident_id for q in unresolved}
+            planning_questions = [planning for _, planning in unresolved]
+            incidents = {q.incident_id for q in planning_questions}
             candidates = [e for e in remaining_catalog
                           if e.incident_id in incidents and e.size_bytes + request_overhead <= byte_cap - used]
-            chosen = self.policy.choose(candidates, unresolved, byte_cap - used)
+            chosen = self.policy.choose(candidates, planning_questions, byte_cap - used)
             if not chosen:
                 stop_reason = "no_feasible_update"
                 break
@@ -94,14 +100,14 @@ class ReconnectReplay:
                 self.store.commit_artifact(entry, body, observations)
                 remaining_catalog.remove(entry)
                 cat, obs = self.store.evidence_snapshot()
-                for question in unresolved:
+                for question, _ in unresolved:
                     result = evaluate_question(question, obs, cat, at, self.store.next_revision(question.question_id))
                     self.store.record_decision(result)
                     if result.status == "answered":
                         self.events.append(ReplayEvent(at, "question_recovered", question.incident_id,
                             self.policy.name, question_id=question.question_id, artifact_id=entry.artifact_id,
                             details={"revision": result.revision}))
-                still_pending = [q for q in unresolved
+                still_pending = [q for q, _ in unresolved
                                  if self.store.decisions(q.question_id)[-1]["status"] == "pending"]
                 if not still_pending and position + 1 < len(chosen):
                     for unused in chosen[position + 1:]:

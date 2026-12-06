@@ -19,12 +19,20 @@ python -m decision_sync.cli replay --config research/decision_sync/historical_pi
 python -m decision_sync.cli summarize --run-dir runs/ramil-historical
 ```
 
+To score the replay against the evaluator labels after all policies finish (labels are not visible to policy selection):
+
+```powershell
+python -m decision_sync.cli replay --config research/decision_sync/historical_pilot.json --annotations research/decision_sync/annotations.json --output-dir runs/ramil-historical-scored
+```
+
+The resulting `run.json` includes per-policy status accuracy, answered precision/recall, exact normalized answer-value checks, required-artifact citation checks, and grounded recovery count. Pending gold labels are scored on status only.
+
 The byte cap is 1,100,000 application-layer bytes. The PDF is the transfer unit. Report #4 is too large for that window; reports #3 and #5 fit individually, but not together. Report #5 contains both the newly reported Junction Abbat-Guingin closure and the older Manglad bridge record.
 
 ## Interpretation limits
 
 This is a manually extracted, single-incident pilot, not a validated benchmark. The report “as of” time is used as an availability-time proxy because the actual public posting time was not established. Each road row also has its own “date reported”; those values are retained as observation times. A 24-hour freshness window is a provisional pilot choice, not a safety standard. It makes the older Manglad row stale at the replay time while the newer Junction Abbat-Guingin row remains eligible. It must be frozen or changed before any final evaluation and disclosed.
 
-The first screen finds real named-segment evidence and a natural constrained-transfer decision, but no evidence yet that two independent report files are needed together to answer one question. In these snapshots, the latest report contains both target rows. This Ramil set can test real-source ingestion, citation, staleness, and single-update selection; by itself it does not support a claim that joint selection beats adaptive sequential retrieval. Keep pair selection as an ablation unless a broader screen finds genuine complementary artifacts.
+The first screen finds real named-segment evidence and a natural constrained-transfer decision, but no evidence yet that two independent report files are needed together to answer one question. In these snapshots, the latest report contains both target rows. This Ramil set can test real-source ingestion, citation, staleness, and single-update selection; by itself it does not support a claim that joint selection beats adaptive sequential retrieval. Keep pair selection as a controlled experiment unless a broader screen finds genuine complementary artifacts.
 
 Redistribution terms for these PDFs were not established during collection. They are retained locally for analysis; confirm permission before publishing or redistributing them. No personal casualty details are copied into derived records.

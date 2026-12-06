@@ -11,6 +11,7 @@ from pathlib import Path
 from .contracts import CatalogEntry, Observation, Question, Requirement
 from .policies import AdaptiveSequential, FreshnessFirst, SinglesAndPairs
 from .replay import ReconnectReplay, wire_bytes
+from .scoring import score_policies
 from .store import DecisionStore
 
 
@@ -211,6 +212,8 @@ def main(argv: list[str] | None = None) -> int:
     replay = sub.add_parser("replay", help="run all policies against a JSON replay config")
     replay.add_argument("--config", required=True)
     replay.add_argument("--output-dir", default="runs/replay")
+    replay.add_argument("--annotations", default=None,
+                        help="optional evaluator JSON scored after replay; labels are never passed to policies")
     summary = sub.add_parser("summarize", help="print a compact summary for a saved run")
     summary.add_argument("--run-dir", required=True)
     args = parser.parse_args(argv)
@@ -244,6 +247,11 @@ def main(argv: list[str] | None = None) -> int:
             raw_result = ReconnectReplay(DecisionStore(db_path), policy_type()).run_window(
                 questions, catalog, payloads, at, cap)
             results[policy_type.name] = _summarize_policy(raw_result, question_map)
+        annotations = None
+        scoring = None
+        if args.annotations:
+            annotations = json.loads(Path(args.annotations).read_text(encoding="utf-8"))
+            scoring = score_policies(results, annotations)
         outcomes = {question.question_id: {
             name: result["question_results"].get(question.question_id, {}).get("final_status", "unavailable")
             for name, result in results.items()
@@ -254,6 +262,8 @@ def main(argv: list[str] | None = None) -> int:
                "data_basis": "Configured replay data supplied by the user.",
                "model_or_knowledge_base_used": False,
                "interpretation": "This command evaluates supplied observations and catalog metadata; it does not query the RAG knowledge base or a language model.",
+               "scoring_basis": ("Evaluator annotations are applied after replay; expected labels do not enter policy selection."
+                                 if annotations is not None else "No evaluator annotations supplied; outcomes are descriptive only."),
                "policy_definitions": POLICY_EXPLANATIONS,
                "scenarios": {"configured": {
                    "byte_cap": cap,
@@ -263,6 +273,12 @@ def main(argv: list[str] | None = None) -> int:
                    "recovery_count_by_policy": recovery_counts,
                    "joint_minus_adaptive_recoveries": recovery_counts["singles_and_pairs"] - recovery_counts["adaptive_sequential"],
                    "policies": results,
+                   **({"annotation_scoring_by_policy": scoring,
+                      "annotation_dataset": {"dataset_id": annotations.get("dataset_id"),
+                                             "annotation_version": annotations.get("annotation_version"),
+                                             "annotator_count": annotations.get("annotator_count"),
+                                             "independent_review": annotations.get("independent_review")}}
+                      if scoring is not None else {}),
                }}}
         (out / "run.json").write_text(json.dumps(run, indent=2), encoding="utf-8")
         print(f"Replay written to {out / 'run.json'}")
@@ -272,6 +288,12 @@ def main(argv: list[str] | None = None) -> int:
                           "tied_questions": item.get("tied_questions", []),
                           "recovery_count_by_policy": item.get("recovery_count_by_policy", {}),
                           "joint_minus_adaptive_recoveries": item.get("joint_minus_adaptive_recoveries"),
+                          "annotation_scoring_by_policy": {
+                              name: {key: score.get(key) for key in (
+                                  "status_correct_count", "scored_question_count", "status_accuracy",
+                                  "grounded_recovery_count", "answered_precision", "answered_recall")}
+                              for name, score in item.get("annotation_scoring_by_policy", {}).items()
+                          },
                           "policies": {name: {"bytes_used": value["bytes_used"],
                                               "recovered_count": value["recovered_count"],
                                               "recovered_with_citations": value["recovered_with_citations"],
