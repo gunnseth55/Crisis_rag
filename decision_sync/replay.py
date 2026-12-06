@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 from dataclasses import asdict
+from dataclasses import replace
 
 from .contracts import CatalogEntry, Observation, Question, ReplayEvent, timestamp, utc_datetime
 from .evidence import evaluate_question
@@ -55,7 +56,17 @@ class ReconnectReplay:
         remaining_catalog = [e for e in visible if e.artifact_id not in self.store.evidence_snapshot()[0]]
         stop_reason = "no_feasible_update"
         while remaining_catalog:
-            unresolved = [q for q in questions if (self.store.decisions(q.question_id)[-1]["status"] == "pending")]
+            unresolved = []
+            for question in questions:
+                latest = self.store.decisions(question.question_id)[-1]
+                if latest["status"] != "pending":
+                    continue
+                unmet_ids = {item["requirement_id"] for item in latest["requirements"]
+                             if item["reason"] != "satisfied"}
+                unresolved.append(replace(question, requirements=tuple(
+                    requirement for requirement in question.requirements
+                    if requirement.requirement_id in unmet_ids
+                )))
             if not unresolved:
                 stop_reason = "all_questions_resolved"
                 break
@@ -65,7 +76,7 @@ class ReconnectReplay:
             incidents = {q.incident_id for q in unresolved}
             candidates = [e for e in remaining_catalog
                           if e.incident_id in incidents and e.size_bytes + request_overhead <= byte_cap - used]
-            chosen = self.policy.choose(candidates, unresolved, byte_cap - used - request_overhead)
+            chosen = self.policy.choose(candidates, unresolved, byte_cap - used)
             if not chosen:
                 stop_reason = "no_feasible_update"
                 break

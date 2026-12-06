@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 from itertools import combinations
 
 from .contracts import CatalogEntry, Question
@@ -17,6 +18,12 @@ def matching_requirements(entry: CatalogEntry, questions: list[Question]) -> set
     return result
 
 
+def _transfer_cost(entry: CatalogEntry, policy_name: str) -> int:
+    request = json.dumps({"policy": policy_name, "action": "request", "ids": [entry.artifact_id]},
+                         sort_keys=True, separators=(",", ":")).encode("utf-8")
+    return entry.size_bytes + len(request)
+
+
 class UpdatePolicy:
     name = "base"
 
@@ -28,7 +35,7 @@ class FreshnessFirst(UpdatePolicy):
     name = "freshness_first"
 
     def choose(self, candidates, questions, remaining):
-        feasible = [entry for entry in candidates if entry.size_bytes <= remaining]
+        feasible = [entry for entry in candidates if _transfer_cost(entry, self.name) <= remaining]
         return [max(feasible, key=lambda e: (e.available_at, e.artifact_id))] if feasible else []
 
 
@@ -36,11 +43,11 @@ class AdaptiveSequential(UpdatePolicy):
     name = "adaptive_sequential"
 
     def choose(self, candidates, questions, remaining):
-        feasible = [entry for entry in candidates if entry.size_bytes <= remaining]
+        feasible = [entry for entry in candidates if _transfer_cost(entry, self.name) <= remaining]
         if not feasible:
             return []
         return [max(feasible, key=lambda e: (
-            len(matching_requirements(e, questions)) / max(1, e.size_bytes),
+            len(matching_requirements(e, questions)) / max(1, _transfer_cost(e, self.name)),
             e.available_at, e.artifact_id,
         ))]
 
@@ -51,18 +58,27 @@ class SinglesAndPairs(UpdatePolicy):
 
     def choose(self, candidates, questions, remaining):
         ranked = sorted(candidates, key=lambda e: (
-            -len(matching_requirements(e, questions)) / max(1, e.size_bytes),
+            -len(matching_requirements(e, questions)) / max(1, _transfer_cost(e, self.name)),
             e.artifact_id,
         ))[:self.shortlist_limit]
         bundles = [(entry,) for entry in ranked]
         bundles.extend(combinations(ranked, 2))
-        feasible = [bundle for bundle in bundles if sum(e.size_bytes for e in bundle) <= remaining]
+        feasible = [bundle for bundle in bundles
+                    if sum(_transfer_cost(e, self.name) for e in bundle) <= remaining]
         if not feasible:
             return []
         def score(bundle):
             covered = set().union(*(matching_requirements(e, questions) for e in bundle))
-            cost = sum(e.size_bytes for e in bundle)
-            return (len(covered) / max(1, cost), len(covered), -cost,
+            completed = sum(
+                bool(question.requirements)
+                and {r.requirement_id for r in question.requirements}.issubset(covered)
+                for question in questions
+            )
+            cost = sum(_transfer_cost(e, self.name) for e in bundle)
+            # First maximize completed decisions per byte. If no bundle can
+            # finish a question, prefer useful partial requirement coverage.
+            partial_score = len(covered) / max(1, cost)
+            return (completed / max(1, cost), completed, partial_score, len(covered), -cost,
                     tuple(e.artifact_id for e in bundle))
         best = max(feasible, key=score)
         return sorted(best, key=lambda e: e.artifact_id)

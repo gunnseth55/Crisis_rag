@@ -1,0 +1,1258 @@
+{
+  "run_type": "synthetic_comparison",
+  "as_of": "2026-12-06T10:00:00Z",
+  "data_basis": "Questions, catalog entries, artifact bytes, observations, and evidence values are fictional fixtures defined in decision_sync/cli.py.",
+  "model_or_knowledge_base_used": false,
+  "interpretation": "This run demonstrates deterministic workflow mechanics under constructed inputs. It is not evidence of real-world or Crisis_RAG answer accuracy, and the fixtures were chosen to expose a possible joint-selection advantage.",
+  "policy_definitions": {
+    "freshness_first": "Selects the newest affordable update, then reassesses.",
+    "adaptive_sequential": "Selects one update using currently unmet requirement coverage per byte, then reranks after reassessment.",
+    "singles_and_pairs": "Compares affordable single updates and pairs, prioritizing estimated completed questions per byte; partial coverage breaks ties."
+  },
+  "scenarios": {
+    "complementary_and_unresolvable": {
+      "byte_cap": 2085,
+      "questions": [
+        {
+          "question_id": "q-complementary-1",
+          "text": "Is approach 1 safe to use?",
+          "incident_id": "incident-demo",
+          "submitted_at": "2026-12-06T10:00:00Z",
+          "decision_rule": "all_requirements_satisfied",
+          "requirements": [
+            {
+              "requirement_id": "q1-access",
+              "predicate": "access_status",
+              "entity_id": "bridge-17",
+              "location": "north-road",
+              "allowed_source_classes": [],
+              "valid_for_seconds": null,
+              "context": {}
+            },
+            {
+              "requirement_id": "q1-water",
+              "predicate": "water_level",
+              "entity_id": "river-4",
+              "location": "north-road",
+              "allowed_source_classes": [],
+              "valid_for_seconds": null,
+              "context": {}
+            }
+          ]
+        },
+        {
+          "question_id": "q-complementary-2",
+          "text": "Is approach 2 safe to use?",
+          "incident_id": "incident-demo",
+          "submitted_at": "2026-12-06T10:00:00Z",
+          "decision_rule": "all_requirements_satisfied",
+          "requirements": [
+            {
+              "requirement_id": "q2-access",
+              "predicate": "access_status",
+              "entity_id": "bridge-17",
+              "location": "north-road",
+              "allowed_source_classes": [],
+              "valid_for_seconds": null,
+              "context": {}
+            },
+            {
+              "requirement_id": "q2-water",
+              "predicate": "water_level",
+              "entity_id": "river-4",
+              "location": "north-road",
+              "allowed_source_classes": [],
+              "valid_for_seconds": null,
+              "context": {}
+            }
+          ]
+        },
+        {
+          "question_id": "q-partial-1",
+          "text": "Is this crossing passable?",
+          "incident_id": "incident-demo",
+          "submitted_at": "2026-12-06T10:00:00Z",
+          "decision_rule": "all_requirements_satisfied",
+          "requirements": [
+            {
+              "requirement_id": "q-partial-1-observed",
+              "predicate": "debris_status",
+              "entity_id": "sector-1",
+              "location": "east-road",
+              "allowed_source_classes": [],
+              "valid_for_seconds": null,
+              "context": {}
+            },
+            {
+              "requirement_id": "q-partial-1-missing",
+              "predicate": "bridge_status",
+              "entity_id": "crossing-1",
+              "location": "east-road",
+              "allowed_source_classes": [],
+              "valid_for_seconds": null,
+              "context": {}
+            }
+          ]
+        },
+        {
+          "question_id": "q-partial-2",
+          "text": "Is this crossing passable?",
+          "incident_id": "incident-demo",
+          "submitted_at": "2026-12-06T10:00:00Z",
+          "decision_rule": "all_requirements_satisfied",
+          "requirements": [
+            {
+              "requirement_id": "q-partial-2-observed",
+              "predicate": "debris_status",
+              "entity_id": "sector-2",
+              "location": "east-road",
+              "allowed_source_classes": [],
+              "valid_for_seconds": null,
+              "context": {}
+            },
+            {
+              "requirement_id": "q-partial-2-missing",
+              "predicate": "bridge_status",
+              "entity_id": "crossing-2",
+              "location": "east-road",
+              "allowed_source_classes": [],
+              "valid_for_seconds": null,
+              "context": {}
+            }
+          ]
+        },
+        {
+          "question_id": "q-partial-3",
+          "text": "Is this crossing passable?",
+          "incident_id": "incident-demo",
+          "submitted_at": "2026-12-06T10:00:00Z",
+          "decision_rule": "all_requirements_satisfied",
+          "requirements": [
+            {
+              "requirement_id": "q-partial-3-observed",
+              "predicate": "debris_status",
+              "entity_id": "sector-3",
+              "location": "east-road",
+              "allowed_source_classes": [],
+              "valid_for_seconds": null,
+              "context": {}
+            },
+            {
+              "requirement_id": "q-partial-3-missing",
+              "predicate": "bridge_status",
+              "entity_id": "crossing-3",
+              "location": "east-road",
+              "allowed_source_classes": [],
+              "valid_for_seconds": null,
+              "context": {}
+            }
+          ]
+        },
+        {
+          "question_id": "q-partial-4",
+          "text": "Is this crossing passable?",
+          "incident_id": "incident-demo",
+          "submitted_at": "2026-12-06T10:00:00Z",
+          "decision_rule": "all_requirements_satisfied",
+          "requirements": [
+            {
+              "requirement_id": "q-partial-4-observed",
+              "predicate": "debris_status",
+              "entity_id": "sector-4",
+              "location": "east-road",
+              "allowed_source_classes": [],
+              "valid_for_seconds": null,
+              "context": {}
+            },
+            {
+              "requirement_id": "q-partial-4-missing",
+              "predicate": "bridge_status",
+              "entity_id": "crossing-4",
+              "location": "east-road",
+              "allowed_source_classes": [],
+              "valid_for_seconds": null,
+              "context": {}
+            }
+          ]
+        },
+        {
+          "question_id": "q-partial-5",
+          "text": "Is this crossing passable?",
+          "incident_id": "incident-demo",
+          "submitted_at": "2026-12-06T10:00:00Z",
+          "decision_rule": "all_requirements_satisfied",
+          "requirements": [
+            {
+              "requirement_id": "q-partial-5-observed",
+              "predicate": "debris_status",
+              "entity_id": "sector-5",
+              "location": "east-road",
+              "allowed_source_classes": [],
+              "valid_for_seconds": null,
+              "context": {}
+            },
+            {
+              "requirement_id": "q-partial-5-missing",
+              "predicate": "bridge_status",
+              "entity_id": "crossing-5",
+              "location": "east-road",
+              "allowed_source_classes": [],
+              "valid_for_seconds": null,
+              "context": {}
+            }
+          ]
+        },
+        {
+          "question_id": "q-impossible",
+          "text": "Is tunnel 99 open?",
+          "incident_id": "incident-demo",
+          "submitted_at": "2026-12-06T10:00:00Z",
+          "decision_rule": "all_requirements_satisfied",
+          "requirements": [
+            {
+              "requirement_id": "q-impossible-req",
+              "predicate": "road_status",
+              "entity_id": "tunnel-99",
+              "location": "west-road",
+              "allowed_source_classes": [],
+              "valid_for_seconds": null,
+              "context": {}
+            }
+          ]
+        }
+      ],
+      "outcome_by_question": {
+        "q-complementary-1": {
+          "freshness_first": "pending",
+          "adaptive_sequential": "pending",
+          "singles_and_pairs": "answered"
+        },
+        "q-complementary-2": {
+          "freshness_first": "pending",
+          "adaptive_sequential": "pending",
+          "singles_and_pairs": "answered"
+        },
+        "q-partial-1": {
+          "freshness_first": "pending",
+          "adaptive_sequential": "pending",
+          "singles_and_pairs": "pending"
+        },
+        "q-partial-2": {
+          "freshness_first": "pending",
+          "adaptive_sequential": "pending",
+          "singles_and_pairs": "pending"
+        },
+        "q-partial-3": {
+          "freshness_first": "pending",
+          "adaptive_sequential": "pending",
+          "singles_and_pairs": "pending"
+        },
+        "q-partial-4": {
+          "freshness_first": "pending",
+          "adaptive_sequential": "pending",
+          "singles_and_pairs": "pending"
+        },
+        "q-partial-5": {
+          "freshness_first": "pending",
+          "adaptive_sequential": "pending",
+          "singles_and_pairs": "pending"
+        },
+        "q-impossible": {
+          "freshness_first": "pending",
+          "adaptive_sequential": "pending",
+          "singles_and_pairs": "pending"
+        }
+      },
+      "tied_questions": [
+        "q-impossible",
+        "q-partial-1",
+        "q-partial-2",
+        "q-partial-3",
+        "q-partial-4",
+        "q-partial-5"
+      ],
+      "recovery_count_by_policy": {
+        "freshness_first": 0,
+        "adaptive_sequential": 0,
+        "singles_and_pairs": 2
+      },
+      "joint_minus_adaptive_recoveries": 2,
+      "policies": {
+        "freshness_first": {
+          "bytes_used": 2056,
+          "byte_cap": 2085,
+          "stopping_reason": "no_feasible_update",
+          "recovered_with_citations": [],
+          "recovered_count": 0,
+          "transfers": [
+            {
+              "artifact_id": "report-debris",
+              "bytes": 471,
+              "request_bytes": 71,
+              "artifact_bytes": 400
+            },
+            {
+              "artifact_id": "report-water",
+              "bytes": 420,
+              "request_bytes": 70,
+              "artifact_bytes": 350
+            }
+          ],
+          "pending": [
+            "q-complementary-1",
+            "q-complementary-2",
+            "q-impossible",
+            "q-partial-1",
+            "q-partial-2",
+            "q-partial-3",
+            "q-partial-4",
+            "q-partial-5"
+          ],
+          "question_results": {
+            "q-complementary-1": {
+              "question": "Is approach 1 safe to use?",
+              "initial_status": "pending",
+              "final_status": "pending",
+              "answer": "Evidence is incomplete; unresolved requirements: q1-access",
+              "requirements": [
+                {
+                  "requirement_id": "q1-access",
+                  "status": "missing",
+                  "evidence": null
+                },
+                {
+                  "requirement_id": "q1-water",
+                  "status": "satisfied",
+                  "evidence": {
+                    "value": "normal",
+                    "artifact_id": "report-water",
+                    "version_id": "version-1",
+                    "source_locator": "river table, row 1"
+                  }
+                }
+              ],
+              "citations": [
+                {
+                  "artifact_id": "report-water",
+                  "locator": "river table, row 1",
+                  "value": "normal",
+                  "version_id": "version-1"
+                }
+              ],
+              "revision_count": 2
+            },
+            "q-complementary-2": {
+              "question": "Is approach 2 safe to use?",
+              "initial_status": "pending",
+              "final_status": "pending",
+              "answer": "Evidence is incomplete; unresolved requirements: q2-access",
+              "requirements": [
+                {
+                  "requirement_id": "q2-access",
+                  "status": "missing",
+                  "evidence": null
+                },
+                {
+                  "requirement_id": "q2-water",
+                  "status": "satisfied",
+                  "evidence": {
+                    "value": "normal",
+                    "artifact_id": "report-water",
+                    "version_id": "version-1",
+                    "source_locator": "river table, row 2"
+                  }
+                }
+              ],
+              "citations": [
+                {
+                  "artifact_id": "report-water",
+                  "locator": "river table, row 2",
+                  "value": "normal",
+                  "version_id": "version-1"
+                }
+              ],
+              "revision_count": 2
+            },
+            "q-partial-1": {
+              "question": "Is this crossing passable?",
+              "initial_status": "pending",
+              "final_status": "pending",
+              "answer": "Evidence is incomplete; unresolved requirements: q-partial-1-missing",
+              "requirements": [
+                {
+                  "requirement_id": "q-partial-1-missing",
+                  "status": "missing",
+                  "evidence": null
+                }
+              ],
+              "citations": [],
+              "revision_count": 2
+            },
+            "q-partial-2": {
+              "question": "Is this crossing passable?",
+              "initial_status": "pending",
+              "final_status": "pending",
+              "answer": "Evidence is incomplete; unresolved requirements: q-partial-2-missing",
+              "requirements": [
+                {
+                  "requirement_id": "q-partial-2-missing",
+                  "status": "missing",
+                  "evidence": null
+                }
+              ],
+              "citations": [],
+              "revision_count": 2
+            },
+            "q-partial-3": {
+              "question": "Is this crossing passable?",
+              "initial_status": "pending",
+              "final_status": "pending",
+              "answer": "Evidence is incomplete; unresolved requirements: q-partial-3-missing",
+              "requirements": [
+                {
+                  "requirement_id": "q-partial-3-missing",
+                  "status": "missing",
+                  "evidence": null
+                }
+              ],
+              "citations": [],
+              "revision_count": 2
+            },
+            "q-partial-4": {
+              "question": "Is this crossing passable?",
+              "initial_status": "pending",
+              "final_status": "pending",
+              "answer": "Evidence is incomplete; unresolved requirements: q-partial-4-missing",
+              "requirements": [
+                {
+                  "requirement_id": "q-partial-4-missing",
+                  "status": "missing",
+                  "evidence": null
+                }
+              ],
+              "citations": [],
+              "revision_count": 2
+            },
+            "q-partial-5": {
+              "question": "Is this crossing passable?",
+              "initial_status": "pending",
+              "final_status": "pending",
+              "answer": "Evidence is incomplete; unresolved requirements: q-partial-5-missing",
+              "requirements": [
+                {
+                  "requirement_id": "q-partial-5-missing",
+                  "status": "missing",
+                  "evidence": null
+                }
+              ],
+              "citations": [],
+              "revision_count": 2
+            },
+            "q-impossible": {
+              "question": "Is tunnel 99 open?",
+              "initial_status": "pending",
+              "final_status": "pending",
+              "answer": "Evidence is incomplete; unresolved requirements: q-impossible-req",
+              "requirements": [
+                {
+                  "requirement_id": "q-impossible-req",
+                  "status": "missing",
+                  "evidence": null
+                }
+              ],
+              "citations": [],
+              "revision_count": 2
+            }
+          }
+        },
+        "adaptive_sequential": {
+          "bytes_used": 2064,
+          "byte_cap": 2085,
+          "stopping_reason": "no_feasible_update",
+          "recovered_with_citations": [],
+          "recovered_count": 0,
+          "transfers": [
+            {
+              "artifact_id": "report-debris",
+              "bytes": 475,
+              "request_bytes": 75,
+              "artifact_bytes": 400
+            },
+            {
+              "artifact_id": "report-water",
+              "bytes": 424,
+              "request_bytes": 74,
+              "artifact_bytes": 350
+            }
+          ],
+          "pending": [
+            "q-complementary-1",
+            "q-complementary-2",
+            "q-impossible",
+            "q-partial-1",
+            "q-partial-2",
+            "q-partial-3",
+            "q-partial-4",
+            "q-partial-5"
+          ],
+          "question_results": {
+            "q-complementary-1": {
+              "question": "Is approach 1 safe to use?",
+              "initial_status": "pending",
+              "final_status": "pending",
+              "answer": "Evidence is incomplete; unresolved requirements: q1-access",
+              "requirements": [
+                {
+                  "requirement_id": "q1-access",
+                  "status": "missing",
+                  "evidence": null
+                },
+                {
+                  "requirement_id": "q1-water",
+                  "status": "satisfied",
+                  "evidence": {
+                    "value": "normal",
+                    "artifact_id": "report-water",
+                    "version_id": "version-1",
+                    "source_locator": "river table, row 1"
+                  }
+                }
+              ],
+              "citations": [
+                {
+                  "artifact_id": "report-water",
+                  "locator": "river table, row 1",
+                  "value": "normal",
+                  "version_id": "version-1"
+                }
+              ],
+              "revision_count": 2
+            },
+            "q-complementary-2": {
+              "question": "Is approach 2 safe to use?",
+              "initial_status": "pending",
+              "final_status": "pending",
+              "answer": "Evidence is incomplete; unresolved requirements: q2-access",
+              "requirements": [
+                {
+                  "requirement_id": "q2-access",
+                  "status": "missing",
+                  "evidence": null
+                },
+                {
+                  "requirement_id": "q2-water",
+                  "status": "satisfied",
+                  "evidence": {
+                    "value": "normal",
+                    "artifact_id": "report-water",
+                    "version_id": "version-1",
+                    "source_locator": "river table, row 2"
+                  }
+                }
+              ],
+              "citations": [
+                {
+                  "artifact_id": "report-water",
+                  "locator": "river table, row 2",
+                  "value": "normal",
+                  "version_id": "version-1"
+                }
+              ],
+              "revision_count": 2
+            },
+            "q-partial-1": {
+              "question": "Is this crossing passable?",
+              "initial_status": "pending",
+              "final_status": "pending",
+              "answer": "Evidence is incomplete; unresolved requirements: q-partial-1-missing",
+              "requirements": [
+                {
+                  "requirement_id": "q-partial-1-missing",
+                  "status": "missing",
+                  "evidence": null
+                }
+              ],
+              "citations": [],
+              "revision_count": 2
+            },
+            "q-partial-2": {
+              "question": "Is this crossing passable?",
+              "initial_status": "pending",
+              "final_status": "pending",
+              "answer": "Evidence is incomplete; unresolved requirements: q-partial-2-missing",
+              "requirements": [
+                {
+                  "requirement_id": "q-partial-2-missing",
+                  "status": "missing",
+                  "evidence": null
+                }
+              ],
+              "citations": [],
+              "revision_count": 2
+            },
+            "q-partial-3": {
+              "question": "Is this crossing passable?",
+              "initial_status": "pending",
+              "final_status": "pending",
+              "answer": "Evidence is incomplete; unresolved requirements: q-partial-3-missing",
+              "requirements": [
+                {
+                  "requirement_id": "q-partial-3-missing",
+                  "status": "missing",
+                  "evidence": null
+                }
+              ],
+              "citations": [],
+              "revision_count": 2
+            },
+            "q-partial-4": {
+              "question": "Is this crossing passable?",
+              "initial_status": "pending",
+              "final_status": "pending",
+              "answer": "Evidence is incomplete; unresolved requirements: q-partial-4-missing",
+              "requirements": [
+                {
+                  "requirement_id": "q-partial-4-missing",
+                  "status": "missing",
+                  "evidence": null
+                }
+              ],
+              "citations": [],
+              "revision_count": 2
+            },
+            "q-partial-5": {
+              "question": "Is this crossing passable?",
+              "initial_status": "pending",
+              "final_status": "pending",
+              "answer": "Evidence is incomplete; unresolved requirements: q-partial-5-missing",
+              "requirements": [
+                {
+                  "requirement_id": "q-partial-5-missing",
+                  "status": "missing",
+                  "evidence": null
+                }
+              ],
+              "citations": [],
+              "revision_count": 2
+            },
+            "q-impossible": {
+              "question": "Is tunnel 99 open?",
+              "initial_status": "pending",
+              "final_status": "pending",
+              "answer": "Evidence is incomplete; unresolved requirements: q-impossible-req",
+              "requirements": [
+                {
+                  "requirement_id": "q-impossible-req",
+                  "status": "missing",
+                  "evidence": null
+                }
+              ],
+              "citations": [],
+              "revision_count": 2
+            }
+          }
+        },
+        "singles_and_pairs": {
+          "bytes_used": 2010,
+          "byte_cap": 2085,
+          "stopping_reason": "no_feasible_update",
+          "recovered_with_citations": [
+            "q-complementary-1",
+            "q-complementary-2"
+          ],
+          "recovered_count": 2,
+          "transfers": [
+            {
+              "artifact_id": "report-access",
+              "bytes": 423,
+              "request_bytes": 73,
+              "artifact_bytes": 350
+            },
+            {
+              "artifact_id": "report-water",
+              "bytes": 422,
+              "request_bytes": 72,
+              "artifact_bytes": 350
+            }
+          ],
+          "pending": [
+            "q-impossible",
+            "q-partial-1",
+            "q-partial-2",
+            "q-partial-3",
+            "q-partial-4",
+            "q-partial-5"
+          ],
+          "question_results": {
+            "q-complementary-1": {
+              "question": "Is approach 1 safe to use?",
+              "initial_status": "pending",
+              "final_status": "answered",
+              "answer": "All declared requirements have verified evidence as of the stated time.",
+              "requirements": [
+                {
+                  "requirement_id": "q1-access",
+                  "status": "satisfied",
+                  "evidence": {
+                    "value": "open",
+                    "artifact_id": "report-access",
+                    "version_id": "version-1",
+                    "source_locator": "bridge table, row 1"
+                  }
+                },
+                {
+                  "requirement_id": "q1-water",
+                  "status": "satisfied",
+                  "evidence": {
+                    "value": "normal",
+                    "artifact_id": "report-water",
+                    "version_id": "version-1",
+                    "source_locator": "river table, row 1"
+                  }
+                }
+              ],
+              "citations": [
+                {
+                  "artifact_id": "report-access",
+                  "locator": "bridge table, row 1",
+                  "value": "open",
+                  "version_id": "version-1"
+                },
+                {
+                  "artifact_id": "report-water",
+                  "locator": "river table, row 1",
+                  "value": "normal",
+                  "version_id": "version-1"
+                }
+              ],
+              "revision_count": 2
+            },
+            "q-complementary-2": {
+              "question": "Is approach 2 safe to use?",
+              "initial_status": "pending",
+              "final_status": "answered",
+              "answer": "All declared requirements have verified evidence as of the stated time.",
+              "requirements": [
+                {
+                  "requirement_id": "q2-access",
+                  "status": "satisfied",
+                  "evidence": {
+                    "value": "open",
+                    "artifact_id": "report-access",
+                    "version_id": "version-1",
+                    "source_locator": "bridge table, row 2"
+                  }
+                },
+                {
+                  "requirement_id": "q2-water",
+                  "status": "satisfied",
+                  "evidence": {
+                    "value": "normal",
+                    "artifact_id": "report-water",
+                    "version_id": "version-1",
+                    "source_locator": "river table, row 2"
+                  }
+                }
+              ],
+              "citations": [
+                {
+                  "artifact_id": "report-access",
+                  "locator": "bridge table, row 2",
+                  "value": "open",
+                  "version_id": "version-1"
+                },
+                {
+                  "artifact_id": "report-water",
+                  "locator": "river table, row 2",
+                  "value": "normal",
+                  "version_id": "version-1"
+                }
+              ],
+              "revision_count": 2
+            },
+            "q-partial-1": {
+              "question": "Is this crossing passable?",
+              "initial_status": "pending",
+              "final_status": "pending",
+              "answer": "Evidence is incomplete; unresolved requirements: q-partial-1-observed, q-partial-1-missing",
+              "requirements": [
+                {
+                  "requirement_id": "q-partial-1-observed",
+                  "status": "missing",
+                  "evidence": null
+                },
+                {
+                  "requirement_id": "q-partial-1-missing",
+                  "status": "missing",
+                  "evidence": null
+                }
+              ],
+              "citations": [],
+              "revision_count": 2
+            },
+            "q-partial-2": {
+              "question": "Is this crossing passable?",
+              "initial_status": "pending",
+              "final_status": "pending",
+              "answer": "Evidence is incomplete; unresolved requirements: q-partial-2-observed, q-partial-2-missing",
+              "requirements": [
+                {
+                  "requirement_id": "q-partial-2-observed",
+                  "status": "missing",
+                  "evidence": null
+                },
+                {
+                  "requirement_id": "q-partial-2-missing",
+                  "status": "missing",
+                  "evidence": null
+                }
+              ],
+              "citations": [],
+              "revision_count": 2
+            },
+            "q-partial-3": {
+              "question": "Is this crossing passable?",
+              "initial_status": "pending",
+              "final_status": "pending",
+              "answer": "Evidence is incomplete; unresolved requirements: q-partial-3-observed, q-partial-3-missing",
+              "requirements": [
+                {
+                  "requirement_id": "q-partial-3-observed",
+                  "status": "missing",
+                  "evidence": null
+                },
+                {
+                  "requirement_id": "q-partial-3-missing",
+                  "status": "missing",
+                  "evidence": null
+                }
+              ],
+              "citations": [],
+              "revision_count": 2
+            },
+            "q-partial-4": {
+              "question": "Is this crossing passable?",
+              "initial_status": "pending",
+              "final_status": "pending",
+              "answer": "Evidence is incomplete; unresolved requirements: q-partial-4-observed, q-partial-4-missing",
+              "requirements": [
+                {
+                  "requirement_id": "q-partial-4-observed",
+                  "status": "missing",
+                  "evidence": null
+                },
+                {
+                  "requirement_id": "q-partial-4-missing",
+                  "status": "missing",
+                  "evidence": null
+                }
+              ],
+              "citations": [],
+              "revision_count": 2
+            },
+            "q-partial-5": {
+              "question": "Is this crossing passable?",
+              "initial_status": "pending",
+              "final_status": "pending",
+              "answer": "Evidence is incomplete; unresolved requirements: q-partial-5-observed, q-partial-5-missing",
+              "requirements": [
+                {
+                  "requirement_id": "q-partial-5-observed",
+                  "status": "missing",
+                  "evidence": null
+                },
+                {
+                  "requirement_id": "q-partial-5-missing",
+                  "status": "missing",
+                  "evidence": null
+                }
+              ],
+              "citations": [],
+              "revision_count": 2
+            },
+            "q-impossible": {
+              "question": "Is tunnel 99 open?",
+              "initial_status": "pending",
+              "final_status": "pending",
+              "answer": "Evidence is incomplete; unresolved requirements: q-impossible-req",
+              "requirements": [
+                {
+                  "requirement_id": "q-impossible-req",
+                  "status": "missing",
+                  "evidence": null
+                }
+              ],
+              "citations": [],
+              "revision_count": 2
+            }
+          }
+        }
+      }
+    },
+    "tie_and_unresolvable": {
+      "byte_cap": 2085,
+      "questions": [
+        {
+          "question_id": "q-tie-1",
+          "text": "Is shelter 7 open?",
+          "incident_id": "incident-demo",
+          "submitted_at": "2026-12-06T10:00:00Z",
+          "decision_rule": "all_requirements_satisfied",
+          "requirements": [
+            {
+              "requirement_id": "tie-a",
+              "predicate": "shelter_open",
+              "entity_id": "shelter-7",
+              "location": "river-district",
+              "allowed_source_classes": [],
+              "valid_for_seconds": null,
+              "context": {}
+            }
+          ]
+        },
+        {
+          "question_id": "q-tie-2",
+          "text": "Can shelter 7 receive people?",
+          "incident_id": "incident-demo",
+          "submitted_at": "2026-12-06T10:00:00Z",
+          "decision_rule": "all_requirements_satisfied",
+          "requirements": [
+            {
+              "requirement_id": "tie-b",
+              "predicate": "shelter_open",
+              "entity_id": "shelter-7",
+              "location": "river-district",
+              "allowed_source_classes": [],
+              "valid_for_seconds": null,
+              "context": {}
+            }
+          ]
+        },
+        {
+          "question_id": "q-tie-impossible",
+          "text": "Is the west clinic open?",
+          "incident_id": "incident-demo",
+          "submitted_at": "2026-12-06T10:00:00Z",
+          "decision_rule": "all_requirements_satisfied",
+          "requirements": [
+            {
+              "requirement_id": "tie-missing",
+              "predicate": "facility_open",
+              "entity_id": "clinic-4",
+              "location": "west-district",
+              "allowed_source_classes": [],
+              "valid_for_seconds": null,
+              "context": {}
+            }
+          ]
+        }
+      ],
+      "outcome_by_question": {
+        "q-tie-1": {
+          "freshness_first": "answered",
+          "adaptive_sequential": "answered",
+          "singles_and_pairs": "answered"
+        },
+        "q-tie-2": {
+          "freshness_first": "answered",
+          "adaptive_sequential": "answered",
+          "singles_and_pairs": "answered"
+        },
+        "q-tie-impossible": {
+          "freshness_first": "pending",
+          "adaptive_sequential": "pending",
+          "singles_and_pairs": "pending"
+        }
+      },
+      "tied_questions": [
+        "q-tie-1",
+        "q-tie-2",
+        "q-tie-impossible"
+      ],
+      "recovery_count_by_policy": {
+        "freshness_first": 2,
+        "adaptive_sequential": 2,
+        "singles_and_pairs": 2
+      },
+      "joint_minus_adaptive_recoveries": 0,
+      "policies": {
+        "freshness_first": {
+          "bytes_used": 785,
+          "byte_cap": 2085,
+          "stopping_reason": "no_feasible_update",
+          "recovered_with_citations": [
+            "q-tie-1",
+            "q-tie-2"
+          ],
+          "recovered_count": 2,
+          "transfers": [
+            {
+              "artifact_id": "shared-shelter-update",
+              "bytes": 429,
+              "request_bytes": 79,
+              "artifact_bytes": 350
+            }
+          ],
+          "pending": [
+            "q-tie-impossible"
+          ],
+          "question_results": {
+            "q-tie-1": {
+              "question": "Is shelter 7 open?",
+              "initial_status": "pending",
+              "final_status": "answered",
+              "answer": "All declared requirements have verified evidence as of the stated time.",
+              "requirements": [
+                {
+                  "requirement_id": "tie-a",
+                  "status": "satisfied",
+                  "evidence": {
+                    "value": "open",
+                    "artifact_id": "shared-shelter-update",
+                    "version_id": "version-1",
+                    "source_locator": "shelter register, row 7"
+                  }
+                }
+              ],
+              "citations": [
+                {
+                  "artifact_id": "shared-shelter-update",
+                  "locator": "shelter register, row 7",
+                  "value": "open",
+                  "version_id": "version-1"
+                }
+              ],
+              "revision_count": 1
+            },
+            "q-tie-2": {
+              "question": "Can shelter 7 receive people?",
+              "initial_status": "pending",
+              "final_status": "answered",
+              "answer": "All declared requirements have verified evidence as of the stated time.",
+              "requirements": [
+                {
+                  "requirement_id": "tie-b",
+                  "status": "satisfied",
+                  "evidence": {
+                    "value": "open",
+                    "artifact_id": "shared-shelter-update",
+                    "version_id": "version-1",
+                    "source_locator": "shelter register, row 7"
+                  }
+                }
+              ],
+              "citations": [
+                {
+                  "artifact_id": "shared-shelter-update",
+                  "locator": "shelter register, row 7",
+                  "value": "open",
+                  "version_id": "version-1"
+                }
+              ],
+              "revision_count": 1
+            },
+            "q-tie-impossible": {
+              "question": "Is the west clinic open?",
+              "initial_status": "pending",
+              "final_status": "pending",
+              "answer": "Evidence is incomplete; unresolved requirements: tie-missing",
+              "requirements": [
+                {
+                  "requirement_id": "tie-missing",
+                  "status": "missing",
+                  "evidence": null
+                }
+              ],
+              "citations": [],
+              "revision_count": 1
+            }
+          }
+        },
+        "adaptive_sequential": {
+          "bytes_used": 789,
+          "byte_cap": 2085,
+          "stopping_reason": "no_feasible_update",
+          "recovered_with_citations": [
+            "q-tie-1",
+            "q-tie-2"
+          ],
+          "recovered_count": 2,
+          "transfers": [
+            {
+              "artifact_id": "shared-shelter-update",
+              "bytes": 433,
+              "request_bytes": 83,
+              "artifact_bytes": 350
+            }
+          ],
+          "pending": [
+            "q-tie-impossible"
+          ],
+          "question_results": {
+            "q-tie-1": {
+              "question": "Is shelter 7 open?",
+              "initial_status": "pending",
+              "final_status": "answered",
+              "answer": "All declared requirements have verified evidence as of the stated time.",
+              "requirements": [
+                {
+                  "requirement_id": "tie-a",
+                  "status": "satisfied",
+                  "evidence": {
+                    "value": "open",
+                    "artifact_id": "shared-shelter-update",
+                    "version_id": "version-1",
+                    "source_locator": "shelter register, row 7"
+                  }
+                }
+              ],
+              "citations": [
+                {
+                  "artifact_id": "shared-shelter-update",
+                  "locator": "shelter register, row 7",
+                  "value": "open",
+                  "version_id": "version-1"
+                }
+              ],
+              "revision_count": 1
+            },
+            "q-tie-2": {
+              "question": "Can shelter 7 receive people?",
+              "initial_status": "pending",
+              "final_status": "answered",
+              "answer": "All declared requirements have verified evidence as of the stated time.",
+              "requirements": [
+                {
+                  "requirement_id": "tie-b",
+                  "status": "satisfied",
+                  "evidence": {
+                    "value": "open",
+                    "artifact_id": "shared-shelter-update",
+                    "version_id": "version-1",
+                    "source_locator": "shelter register, row 7"
+                  }
+                }
+              ],
+              "citations": [
+                {
+                  "artifact_id": "shared-shelter-update",
+                  "locator": "shelter register, row 7",
+                  "value": "open",
+                  "version_id": "version-1"
+                }
+              ],
+              "revision_count": 1
+            },
+            "q-tie-impossible": {
+              "question": "Is the west clinic open?",
+              "initial_status": "pending",
+              "final_status": "pending",
+              "answer": "Evidence is incomplete; unresolved requirements: tie-missing",
+              "requirements": [
+                {
+                  "requirement_id": "tie-missing",
+                  "status": "missing",
+                  "evidence": null
+                }
+              ],
+              "citations": [],
+              "revision_count": 1
+            }
+          }
+        },
+        "singles_and_pairs": {
+          "bytes_used": 787,
+          "byte_cap": 2085,
+          "stopping_reason": "no_feasible_update",
+          "recovered_with_citations": [
+            "q-tie-1",
+            "q-tie-2"
+          ],
+          "recovered_count": 2,
+          "transfers": [
+            {
+              "artifact_id": "shared-shelter-update",
+              "bytes": 431,
+              "request_bytes": 81,
+              "artifact_bytes": 350
+            }
+          ],
+          "pending": [
+            "q-tie-impossible"
+          ],
+          "question_results": {
+            "q-tie-1": {
+              "question": "Is shelter 7 open?",
+              "initial_status": "pending",
+              "final_status": "answered",
+              "answer": "All declared requirements have verified evidence as of the stated time.",
+              "requirements": [
+                {
+                  "requirement_id": "tie-a",
+                  "status": "satisfied",
+                  "evidence": {
+                    "value": "open",
+                    "artifact_id": "shared-shelter-update",
+                    "version_id": "version-1",
+                    "source_locator": "shelter register, row 7"
+                  }
+                }
+              ],
+              "citations": [
+                {
+                  "artifact_id": "shared-shelter-update",
+                  "locator": "shelter register, row 7",
+                  "value": "open",
+                  "version_id": "version-1"
+                }
+              ],
+              "revision_count": 1
+            },
+            "q-tie-2": {
+              "question": "Can shelter 7 receive people?",
+              "initial_status": "pending",
+              "final_status": "answered",
+              "answer": "All declared requirements have verified evidence as of the stated time.",
+              "requirements": [
+                {
+                  "requirement_id": "tie-b",
+                  "status": "satisfied",
+                  "evidence": {
+                    "value": "open",
+                    "artifact_id": "shared-shelter-update",
+                    "version_id": "version-1",
+                    "source_locator": "shelter register, row 7"
+                  }
+                }
+              ],
+              "citations": [
+                {
+                  "artifact_id": "shared-shelter-update",
+                  "locator": "shelter register, row 7",
+                  "value": "open",
+                  "version_id": "version-1"
+                }
+              ],
+              "revision_count": 1
+            },
+            "q-tie-impossible": {
+              "question": "Is the west clinic open?",
+              "initial_status": "pending",
+              "final_status": "pending",
+              "answer": "Evidence is incomplete; unresolved requirements: tie-missing",
+              "requirements": [
+                {
+                  "requirement_id": "tie-missing",
+                  "status": "missing",
+                  "evidence": null
+                }
+              ],
+              "citations": [],
+              "revision_count": 1
+            }
+          }
+        }
+      }
+    }
+  }
+}
