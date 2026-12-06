@@ -1,0 +1,503 @@
+{
+  "run_type": "synthetic_demo",
+  "as_of": "2026-12-06T10:00:00Z",
+  "byte_cap": 2400,
+  "note": "All entities and evidence are fictional; this validates mechanics, not disaster performance.",
+  "policies": {
+    "freshness_first": {
+      "policy": "freshness_first",
+      "bytes_used": 2027,
+      "byte_cap": 2400,
+      "stopping_reason": "no_feasible_update",
+      "decisions": {
+        "q-bridge": [
+          {
+            "answer": "Evidence is incomplete; unresolved requirements: route_status, water_level",
+            "as_of": "2026-12-06T10:00:00Z",
+            "citations": [],
+            "question_id": "q-bridge",
+            "requirements": [
+              {
+                "observation": null,
+                "reason": "missing",
+                "requirement_id": "route_status"
+              },
+              {
+                "observation": null,
+                "reason": "missing",
+                "requirement_id": "water_level"
+              }
+            ],
+            "revision": 0,
+            "status": "pending"
+          },
+          {
+            "answer": "Evidence is incomplete; unresolved requirements: route_status, water_level",
+            "as_of": "2026-12-06T10:00:00Z",
+            "citations": [],
+            "question_id": "q-bridge",
+            "requirements": [
+              {
+                "observation": null,
+                "reason": "missing",
+                "requirement_id": "route_status"
+              },
+              {
+                "observation": null,
+                "reason": "missing",
+                "requirement_id": "water_level"
+              }
+            ],
+            "revision": 1,
+            "status": "pending"
+          },
+          {
+            "answer": "Evidence is incomplete; unresolved requirements: route_status",
+            "as_of": "2026-12-06T10:00:00Z",
+            "citations": [
+              {
+                "artifact_id": "report-water",
+                "locator": "river table, row 4",
+                "value": "normal",
+                "version_id": "version-1"
+              }
+            ],
+            "question_id": "q-bridge",
+            "requirements": [
+              {
+                "observation": null,
+                "reason": "missing",
+                "requirement_id": "route_status"
+              },
+              {
+                "observation": {
+                  "artifact_id": "report-water",
+                  "context": {},
+                  "entity_id": "river-4",
+                  "incident_id": "incident-demo",
+                  "location": "north-road",
+                  "observed_at": "2026-12-06T02:00:00Z",
+                  "predicate": "water_level",
+                  "requirement_id": "water_level",
+                  "source_class": "synthetic_report",
+                  "source_locator": "river table, row 4",
+                  "value": "normal",
+                  "version_id": "version-1"
+                },
+                "reason": "satisfied",
+                "requirement_id": "water_level"
+              }
+            ],
+            "revision": 2,
+            "status": "pending"
+          }
+        ]
+      },
+      "events": [
+        {
+          "at": "2026-12-06T10:00:00Z",
+          "event_type": "catalog_received",
+          "incident_id": "incident-demo",
+          "policy": "freshness_first",
+          "question_id": null,
+          "artifact_id": null,
+          "bytes_delta": 1004,
+          "details": {
+            "entries": 3,
+            "catalog_bytes": 1004
+          }
+        },
+        {
+          "at": "2026-12-06T10:00:00Z",
+          "event_type": "artifact_transferred",
+          "incident_id": "incident-demo",
+          "policy": "freshness_first",
+          "question_id": null,
+          "artifact_id": "report-unrelated",
+          "bytes_delta": 606,
+          "details": {
+            "request_bytes": 74,
+            "artifact_bytes": 532
+          }
+        },
+        {
+          "at": "2026-12-06T10:00:00Z",
+          "event_type": "artifact_transferred",
+          "incident_id": "incident-demo",
+          "policy": "freshness_first",
+          "question_id": null,
+          "artifact_id": "report-water",
+          "bytes_delta": 417,
+          "details": {
+            "request_bytes": 70,
+            "artifact_bytes": 347
+          }
+        }
+      ]
+    },
+    "adaptive_sequential": {
+      "policy": "adaptive_sequential",
+      "bytes_used": 1848,
+      "byte_cap": 2400,
+      "stopping_reason": "all_questions_resolved",
+      "decisions": {
+        "q-bridge": [
+          {
+            "answer": "Evidence is incomplete; unresolved requirements: route_status, water_level",
+            "as_of": "2026-12-06T10:00:00Z",
+            "citations": [],
+            "question_id": "q-bridge",
+            "requirements": [
+              {
+                "observation": null,
+                "reason": "missing",
+                "requirement_id": "route_status"
+              },
+              {
+                "observation": null,
+                "reason": "missing",
+                "requirement_id": "water_level"
+              }
+            ],
+            "revision": 0,
+            "status": "pending"
+          },
+          {
+            "answer": "Evidence is incomplete; unresolved requirements: route_status",
+            "as_of": "2026-12-06T10:00:00Z",
+            "citations": [
+              {
+                "artifact_id": "report-water",
+                "locator": "river table, row 4",
+                "value": "normal",
+                "version_id": "version-1"
+              }
+            ],
+            "question_id": "q-bridge",
+            "requirements": [
+              {
+                "observation": null,
+                "reason": "missing",
+                "requirement_id": "route_status"
+              },
+              {
+                "observation": {
+                  "artifact_id": "report-water",
+                  "context": {},
+                  "entity_id": "river-4",
+                  "incident_id": "incident-demo",
+                  "location": "north-road",
+                  "observed_at": "2026-12-06T02:00:00Z",
+                  "predicate": "water_level",
+                  "requirement_id": "water_level",
+                  "source_class": "synthetic_report",
+                  "source_locator": "river table, row 4",
+                  "value": "normal",
+                  "version_id": "version-1"
+                },
+                "reason": "satisfied",
+                "requirement_id": "water_level"
+              }
+            ],
+            "revision": 1,
+            "status": "pending"
+          },
+          {
+            "answer": "All declared requirements have verified evidence as of the stated time.",
+            "as_of": "2026-12-06T10:00:00Z",
+            "citations": [
+              {
+                "artifact_id": "report-access",
+                "locator": "bridge table, row 17",
+                "value": "open",
+                "version_id": "version-1"
+              },
+              {
+                "artifact_id": "report-water",
+                "locator": "river table, row 4",
+                "value": "normal",
+                "version_id": "version-1"
+              }
+            ],
+            "question_id": "q-bridge",
+            "requirements": [
+              {
+                "observation": {
+                  "artifact_id": "report-access",
+                  "context": {},
+                  "entity_id": "bridge-17",
+                  "incident_id": "incident-demo",
+                  "location": "north-road",
+                  "observed_at": "2026-12-06T01:00:00Z",
+                  "predicate": "access_status",
+                  "requirement_id": "route_status",
+                  "source_class": "synthetic_report",
+                  "source_locator": "bridge table, row 17",
+                  "value": "open",
+                  "version_id": "version-1"
+                },
+                "reason": "satisfied",
+                "requirement_id": "route_status"
+              },
+              {
+                "observation": {
+                  "artifact_id": "report-water",
+                  "context": {},
+                  "entity_id": "river-4",
+                  "incident_id": "incident-demo",
+                  "location": "north-road",
+                  "observed_at": "2026-12-06T02:00:00Z",
+                  "predicate": "water_level",
+                  "requirement_id": "water_level",
+                  "source_class": "synthetic_report",
+                  "source_locator": "river table, row 4",
+                  "value": "normal",
+                  "version_id": "version-1"
+                },
+                "reason": "satisfied",
+                "requirement_id": "water_level"
+              }
+            ],
+            "revision": 2,
+            "status": "answered"
+          }
+        ]
+      },
+      "events": [
+        {
+          "at": "2026-12-06T10:00:00Z",
+          "event_type": "catalog_received",
+          "incident_id": "incident-demo",
+          "policy": "adaptive_sequential",
+          "question_id": null,
+          "artifact_id": null,
+          "bytes_delta": 1004,
+          "details": {
+            "entries": 3,
+            "catalog_bytes": 1004
+          }
+        },
+        {
+          "at": "2026-12-06T10:00:00Z",
+          "event_type": "artifact_transferred",
+          "incident_id": "incident-demo",
+          "policy": "adaptive_sequential",
+          "question_id": null,
+          "artifact_id": "report-water",
+          "bytes_delta": 421,
+          "details": {
+            "request_bytes": 74,
+            "artifact_bytes": 347
+          }
+        },
+        {
+          "at": "2026-12-06T10:00:00Z",
+          "event_type": "artifact_transferred",
+          "incident_id": "incident-demo",
+          "policy": "adaptive_sequential",
+          "question_id": null,
+          "artifact_id": "report-access",
+          "bytes_delta": 423,
+          "details": {
+            "request_bytes": 75,
+            "artifact_bytes": 348
+          }
+        },
+        {
+          "at": "2026-12-06T10:00:00Z",
+          "event_type": "question_recovered",
+          "incident_id": "incident-demo",
+          "policy": "adaptive_sequential",
+          "question_id": "q-bridge",
+          "artifact_id": "report-access",
+          "bytes_delta": 0,
+          "details": {
+            "revision": 2
+          }
+        }
+      ]
+    },
+    "singles_and_pairs": {
+      "policy": "singles_and_pairs",
+      "bytes_used": 1844,
+      "byte_cap": 2400,
+      "stopping_reason": "all_questions_resolved",
+      "decisions": {
+        "q-bridge": [
+          {
+            "answer": "Evidence is incomplete; unresolved requirements: route_status, water_level",
+            "as_of": "2026-12-06T10:00:00Z",
+            "citations": [],
+            "question_id": "q-bridge",
+            "requirements": [
+              {
+                "observation": null,
+                "reason": "missing",
+                "requirement_id": "route_status"
+              },
+              {
+                "observation": null,
+                "reason": "missing",
+                "requirement_id": "water_level"
+              }
+            ],
+            "revision": 0,
+            "status": "pending"
+          },
+          {
+            "answer": "Evidence is incomplete; unresolved requirements: route_status",
+            "as_of": "2026-12-06T10:00:00Z",
+            "citations": [
+              {
+                "artifact_id": "report-water",
+                "locator": "river table, row 4",
+                "value": "normal",
+                "version_id": "version-1"
+              }
+            ],
+            "question_id": "q-bridge",
+            "requirements": [
+              {
+                "observation": null,
+                "reason": "missing",
+                "requirement_id": "route_status"
+              },
+              {
+                "observation": {
+                  "artifact_id": "report-water",
+                  "context": {},
+                  "entity_id": "river-4",
+                  "incident_id": "incident-demo",
+                  "location": "north-road",
+                  "observed_at": "2026-12-06T02:00:00Z",
+                  "predicate": "water_level",
+                  "requirement_id": "water_level",
+                  "source_class": "synthetic_report",
+                  "source_locator": "river table, row 4",
+                  "value": "normal",
+                  "version_id": "version-1"
+                },
+                "reason": "satisfied",
+                "requirement_id": "water_level"
+              }
+            ],
+            "revision": 1,
+            "status": "pending"
+          },
+          {
+            "answer": "All declared requirements have verified evidence as of the stated time.",
+            "as_of": "2026-12-06T10:00:00Z",
+            "citations": [
+              {
+                "artifact_id": "report-access",
+                "locator": "bridge table, row 17",
+                "value": "open",
+                "version_id": "version-1"
+              },
+              {
+                "artifact_id": "report-water",
+                "locator": "river table, row 4",
+                "value": "normal",
+                "version_id": "version-1"
+              }
+            ],
+            "question_id": "q-bridge",
+            "requirements": [
+              {
+                "observation": {
+                  "artifact_id": "report-access",
+                  "context": {},
+                  "entity_id": "bridge-17",
+                  "incident_id": "incident-demo",
+                  "location": "north-road",
+                  "observed_at": "2026-12-06T01:00:00Z",
+                  "predicate": "access_status",
+                  "requirement_id": "route_status",
+                  "source_class": "synthetic_report",
+                  "source_locator": "bridge table, row 17",
+                  "value": "open",
+                  "version_id": "version-1"
+                },
+                "reason": "satisfied",
+                "requirement_id": "route_status"
+              },
+              {
+                "observation": {
+                  "artifact_id": "report-water",
+                  "context": {},
+                  "entity_id": "river-4",
+                  "incident_id": "incident-demo",
+                  "location": "north-road",
+                  "observed_at": "2026-12-06T02:00:00Z",
+                  "predicate": "water_level",
+                  "requirement_id": "water_level",
+                  "source_class": "synthetic_report",
+                  "source_locator": "river table, row 4",
+                  "value": "normal",
+                  "version_id": "version-1"
+                },
+                "reason": "satisfied",
+                "requirement_id": "water_level"
+              }
+            ],
+            "revision": 2,
+            "status": "answered"
+          }
+        ]
+      },
+      "events": [
+        {
+          "at": "2026-12-06T10:00:00Z",
+          "event_type": "catalog_received",
+          "incident_id": "incident-demo",
+          "policy": "singles_and_pairs",
+          "question_id": null,
+          "artifact_id": null,
+          "bytes_delta": 1004,
+          "details": {
+            "entries": 3,
+            "catalog_bytes": 1004
+          }
+        },
+        {
+          "at": "2026-12-06T10:00:00Z",
+          "event_type": "artifact_transferred",
+          "incident_id": "incident-demo",
+          "policy": "singles_and_pairs",
+          "question_id": null,
+          "artifact_id": "report-water",
+          "bytes_delta": 419,
+          "details": {
+            "request_bytes": 72,
+            "artifact_bytes": 347
+          }
+        },
+        {
+          "at": "2026-12-06T10:00:00Z",
+          "event_type": "artifact_transferred",
+          "incident_id": "incident-demo",
+          "policy": "singles_and_pairs",
+          "question_id": null,
+          "artifact_id": "report-access",
+          "bytes_delta": 421,
+          "details": {
+            "request_bytes": 73,
+            "artifact_bytes": 348
+          }
+        },
+        {
+          "at": "2026-12-06T10:00:00Z",
+          "event_type": "question_recovered",
+          "incident_id": "incident-demo",
+          "policy": "singles_and_pairs",
+          "question_id": "q-bridge",
+          "artifact_id": "report-access",
+          "bytes_delta": 0,
+          "details": {
+            "revision": 2
+          }
+        }
+      ]
+    }
+  }
+}
