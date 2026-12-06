@@ -1,0 +1,30 @@
+# Historical decision-sync pilot: TC Ramil
+
+This is a small source-grounded feasibility pilot, separate from `knowledge_base/` and the LanceDB index. The artifacts are NDRRMC-authored situation reports retrieved from the AHA Centre archive. The archive is the hosting source; NDRRMC is the report publisher.
+
+## What is included
+
+- Three dated NDRRMC situation report PDFs (#3, #4, #5) in `source_docs/`.
+- `source_manifest.json`: source URL, report timestamp, UTC conversion, local file size, SHA-256, extraction details, and table locators.
+- `historical_pilot.json`: two manually normalized road-status questions and their candidate evidence observations. It runs through the same replay CLI as the synthetic fixture.
+- `annotations.json`: evaluator-side expected statuses and citations, kept separate from catalog metadata and policy inputs.
+- `feasibility_screen.csv`: an initial hand-audited screen for meaningful transfer choices.
+
+## Run the historical pilot
+
+From the repository root:
+
+```powershell
+python -m decision_sync.cli replay --config research/decision_sync/historical_pilot.json --output-dir runs/ramil-historical
+python -m decision_sync.cli summarize --run-dir runs/ramil-historical
+```
+
+The byte cap is 1,100,000 application-layer bytes. The PDF is the transfer unit. Report #4 is too large for that window; reports #3 and #5 fit individually, but not together. Report #5 contains both the newly reported Junction Abbat-Guingin closure and the older Manglad bridge record.
+
+## Interpretation limits
+
+This is a manually extracted, single-incident pilot, not a validated benchmark. The report “as of” time is used as an availability-time proxy because the actual public posting time was not established. Each road row also has its own “date reported”; those values are retained as observation times. A 24-hour freshness window is a provisional pilot choice, not a safety standard. It makes the older Manglad row stale at the replay time while the newer Junction Abbat-Guingin row remains eligible. It must be frozen or changed before any final evaluation and disclosed.
+
+The first screen finds real named-segment evidence and a natural constrained-transfer decision, but no evidence yet that two independent report files are needed together to answer one question. In these snapshots, the latest report contains both target rows. This Ramil set can test real-source ingestion, citation, staleness, and single-update selection; by itself it does not support a claim that joint selection beats adaptive sequential retrieval. Keep pair selection as an ablation unless a broader screen finds genuine complementary artifacts.
+
+Redistribution terms for these PDFs were not established during collection. They are retained locally for analysis; confirm permission before publishing or redistributing them. No personal casualty details are copied into derived records.

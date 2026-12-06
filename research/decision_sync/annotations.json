@@ -1,0 +1,44 @@
+{
+  "dataset_id": "tc-ramil-ndrrmc-road-status-pilot-v1",
+  "annotation_version": 1,
+  "annotator_count": 1,
+  "independent_review": "Not yet completed; disclose single-annotator pilot until a second reviewer checks it.",
+  "freshness_rule": {
+    "predicate": "road_passability",
+    "valid_for_seconds": 86400,
+    "status": "provisional pilot rule, not a published safety standard",
+    "basis": "Chosen to make row-level observation time distinct from report as-of/availability time; freeze or revise before evaluation."
+  },
+  "records": [
+    {
+      "question_id": "ramil-q-manglad",
+      "incident_id": "tc-ramil-2025",
+      "question": "Does SitRep #5 support saying Manglad Overflow Bridge in Maddela, Quirino is currently passable to all vehicle types?",
+      "submitted_at_utc": "2025-10-20T00:30:00Z",
+      "evaluation_as_of_utc": "2025-10-20T22:00:00Z",
+      "expected_status": "pending",
+      "expected_answer_value": null,
+      "reason": "The report lists NPATV, but its row says the not-passable status was reported at 2025-10-19 09:20 PHT (2025-10-19T01:20:00Z), more than 24 hours before the replay horizon. The report's as-of time does not refresh the row-level observation time under the frozen pilot rule.",
+      "requirements": [
+        {"requirement_id": "manglad-passability", "predicate": "road_passability", "entity_id": "Manglad Overflow Bridge", "location": "Maddela, Quirino", "valid_for_seconds": 86400}
+      ],
+      "minimum_source": "ndrrmc-ramil-sitrep-05",
+      "citation": {"printed_page": "13/44", "pdf_page": 14, "table": "Roads and Bridges as of 21 October 2025 06:00", "row": "Maddela — Manglad Overflow Bridge; NPATV; not-passable report time 19 October 2025 09:20"}
+    },
+    {
+      "question_id": "ramil-q-junction-abbat-guingin",
+      "incident_id": "tc-ramil-2025",
+      "question": "What passability status does SitRep #5 list for Junction Abbat-Guingin in Wasid, Nagtipunan, Quirino?",
+      "submitted_at_utc": "2025-10-20T00:30:00Z",
+      "evaluation_as_of_utc": "2025-10-20T22:00:00Z",
+      "expected_status": "answered",
+      "expected_answer_value": "NPATV - NOT PASSABLE ALL TYPES VEHICLES",
+      "reason": "The report's named road row gives a not-passable report time of 20 October 2025 07:58 PHT (2025-10-19T23:58:00Z), within 24 hours of the report as-of horizon, and remarks say due to rockfall.",
+      "requirements": [
+        {"requirement_id": "junction-abbat-guingin-passability", "predicate": "road_passability", "entity_id": "Junction Abbat-Guingin", "location": "Wasid, Nagtipunan, Quirino", "valid_for_seconds": 86400}
+      ],
+      "minimum_source": "ndrrmc-ramil-sitrep-05",
+      "citation": {"printed_page": "14/44", "pdf_page": 15, "table": "Roads and Bridges as of 21 October 2025 06:00", "row": "Wasid — Junction Abbat-Guingin; NPATV; 20 October 2025 07:58; due to rockfall"}
+    }
+  ]
+}

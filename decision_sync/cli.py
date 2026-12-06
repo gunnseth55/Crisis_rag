@@ -244,13 +244,26 @@ def main(argv: list[str] | None = None) -> int:
             raw_result = ReconnectReplay(DecisionStore(db_path), policy_type()).run_window(
                 questions, catalog, payloads, at, cap)
             results[policy_type.name] = _summarize_policy(raw_result, question_map)
+        outcomes = {question.question_id: {
+            name: result["question_results"].get(question.question_id, {}).get("final_status", "unavailable")
+            for name, result in results.items()
+        } for question in questions}
+        recovery_counts = {name: result["recovered_count"] for name, result in results.items()}
+        tied_questions = sorted(qid for qid, values in outcomes.items() if len(set(values.values())) == 1)
         run = {"run_type": "configured_replay", "as_of": at,
                "data_basis": "Configured replay data supplied by the user.",
                "model_or_knowledge_base_used": False,
                "interpretation": "This command evaluates supplied observations and catalog metadata; it does not query the RAG knowledge base or a language model.",
                "policy_definitions": POLICY_EXPLANATIONS,
-               "scenarios": {"configured": {"byte_cap": cap, "questions": [_question_details(q) for q in questions],
-                                             "policies": results}}}
+               "scenarios": {"configured": {
+                   "byte_cap": cap,
+                   "questions": [_question_details(q) for q in questions],
+                   "outcome_by_question": outcomes,
+                   "tied_questions": tied_questions,
+                   "recovery_count_by_policy": recovery_counts,
+                   "joint_minus_adaptive_recoveries": recovery_counts["singles_and_pairs"] - recovery_counts["adaptive_sequential"],
+                   "policies": results,
+               }}}
         (out / "run.json").write_text(json.dumps(run, indent=2), encoding="utf-8")
         print(f"Replay written to {out / 'run.json'}")
         return 0

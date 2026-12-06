@@ -1,0 +1,151 @@
+{
+  "as_of": "2025-10-20T22:00:00Z",
+  "byte_cap": 1100000,
+  "questions": [
+    {
+      "question_id": "ramil-q-manglad",
+      "incident_id": "tc-ramil-2025",
+      "text": "Does SitRep #5 support saying Manglad Overflow Bridge in Maddela, Quirino is currently passable to all vehicle types?",
+      "submitted_at": "2025-10-20T00:30:00Z",
+      "rule": "all_requirements_satisfied",
+      "requirements": [
+        {
+          "requirement_id": "manglad-passability",
+          "predicate": "road_passability",
+          "entity_id": "Manglad Overflow Bridge",
+          "location": "Maddela, Quirino",
+          "allowed_source_classes": ["ndrrmc_sitrep"],
+          "valid_for_seconds": 86400,
+          "context": {}
+        }
+      ]
+    },
+    {
+      "question_id": "ramil-q-junction-abbat-guingin",
+      "incident_id": "tc-ramil-2025",
+      "text": "What passability status does SitRep #5 list for Junction Abbat-Guingin in Wasid, Nagtipunan, Quirino?",
+      "submitted_at": "2025-10-20T00:30:00Z",
+      "rule": "all_requirements_satisfied",
+      "requirements": [
+        {
+          "requirement_id": "junction-abbat-guingin-passability",
+          "predicate": "road_passability",
+          "entity_id": "Junction Abbat-Guingin",
+          "location": "Wasid, Nagtipunan, Quirino",
+          "allowed_source_classes": ["ndrrmc_sitrep"],
+          "valid_for_seconds": 86400,
+          "context": {}
+        }
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "content_path": "research/decision_sync/source_docs/ndrrmc_ramil_sitrep_03_2025-10-19.pdf",
+      "catalog": {
+        "artifact_id": "ndrrmc-ramil-sitrep-03",
+        "source_id": "ndrrmc-ramil-sitrep",
+        "version_id": "sitrep-03-asof-2025-10-19-2000-pht",
+        "incident_id": "tc-ramil-2025",
+        "available_at": "2025-10-19T12:00:00Z",
+        "source_class": "ndrrmc_sitrep",
+        "size_bytes": 797650,
+        "sha256": "2A988A294EDC27D0561998DAAFE075D959B2B8FF57DB876073453923B2B3F34D",
+        "coverage": [["road_passability", "Manglad Overflow Bridge", "Maddela, Quirino"]]
+      },
+      "observations": [
+        {
+          "artifact_id": "ndrrmc-ramil-sitrep-03",
+          "version_id": "sitrep-03-asof-2025-10-19-2000-pht",
+          "incident_id": "tc-ramil-2025",
+          "requirement_id": "manglad-passability",
+          "predicate": "road_passability",
+          "entity_id": "Manglad Overflow Bridge",
+          "location": "Maddela, Quirino",
+          "value": "NPATV - NOT PASSABLE ALL TYPES VEHICLES",
+          "observed_at": "2025-10-19T01:20:00Z",
+          "source_class": "ndrrmc_sitrep",
+          "source_locator": "SitRep #3, printed p. 6/19 (PDF p. 9), Roads and Bridges table, Maddela row",
+          "context": {}
+        }
+      ]
+    },
+    {
+      "content_path": "research/decision_sync/source_docs/ndrrmc_ramil_sitrep_04_2025-10-20.pdf",
+      "catalog": {
+        "artifact_id": "ndrrmc-ramil-sitrep-04",
+        "source_id": "ndrrmc-ramil-sitrep",
+        "version_id": "sitrep-04-asof-2025-10-20-0600-pht",
+        "incident_id": "tc-ramil-2025",
+        "available_at": "2025-10-19T22:00:00Z",
+        "source_class": "ndrrmc_sitrep",
+        "size_bytes": 3436749,
+        "sha256": "FA9B7BF6130BAA7E953623446D300B68F9AF71C26346D9D11A0C41F287A10253",
+        "coverage": [["road_passability", "Manglad Overflow Bridge", "Maddela, Quirino"]]
+      },
+      "observations": [
+        {
+          "artifact_id": "ndrrmc-ramil-sitrep-04",
+          "version_id": "sitrep-04-asof-2025-10-20-0600-pht",
+          "incident_id": "tc-ramil-2025",
+          "requirement_id": "manglad-passability",
+          "predicate": "road_passability",
+          "entity_id": "Manglad Overflow Bridge",
+          "location": "Maddela, Quirino",
+          "value": "NPATV - NOT PASSABLE ALL TYPES VEHICLES",
+          "observed_at": "2025-10-19T01:20:00Z",
+          "source_class": "ndrrmc_sitrep",
+          "source_locator": "SitRep #4, printed p. 9/28 (PDF p. 12), Roads and Bridges table, Maddela row",
+          "context": {}
+        }
+      ]
+    },
+    {
+      "content_path": "research/decision_sync/source_docs/ndrrmc_ramil_sitrep_05_2025-10-21.pdf",
+      "catalog": {
+        "artifact_id": "ndrrmc-ramil-sitrep-05",
+        "source_id": "ndrrmc-ramil-sitrep",
+        "version_id": "sitrep-05-asof-2025-10-21-0600-pht",
+        "incident_id": "tc-ramil-2025",
+        "available_at": "2025-10-20T22:00:00Z",
+        "source_class": "ndrrmc_sitrep",
+        "size_bytes": 944343,
+        "sha256": "D76EE67B0527BE6EEA562200FA91914B03DDD441F1763EBB95AC59D37FB597D5",
+        "coverage": [
+          ["road_passability", "Manglad Overflow Bridge", "Maddela, Quirino"],
+          ["road_passability", "Junction Abbat-Guingin", "Wasid, Nagtipunan, Quirino"]
+        ]
+      },
+      "observations": [
+        {
+          "artifact_id": "ndrrmc-ramil-sitrep-05",
+          "version_id": "sitrep-05-asof-2025-10-21-0600-pht",
+          "incident_id": "tc-ramil-2025",
+          "requirement_id": "manglad-passability",
+          "predicate": "road_passability",
+          "entity_id": "Manglad Overflow Bridge",
+          "location": "Maddela, Quirino",
+          "value": "NPATV - NOT PASSABLE ALL TYPES VEHICLES",
+          "observed_at": "2025-10-19T01:20:00Z",
+          "source_class": "ndrrmc_sitrep",
+          "source_locator": "SitRep #5, printed p. 13/44 (PDF p. 14), Roads and Bridges table, Maddela row",
+          "context": {}
+        },
+        {
+          "artifact_id": "ndrrmc-ramil-sitrep-05",
+          "version_id": "sitrep-05-asof-2025-10-21-0600-pht",
+          "incident_id": "tc-ramil-2025",
+          "requirement_id": "junction-abbat-guingin-passability",
+          "predicate": "road_passability",
+          "entity_id": "Junction Abbat-Guingin",
+          "location": "Wasid, Nagtipunan, Quirino",
+          "value": "NPATV - NOT PASSABLE ALL TYPES VEHICLES",
+          "observed_at": "2025-10-19T23:58:00Z",
+          "source_class": "ndrrmc_sitrep",
+          "source_locator": "SitRep #5, printed p. 14/44 (PDF p. 15), Roads and Bridges table, Wasid row; remarks: due to rockfall",
+          "context": {"remarks": "Due to rockfall"}
+        }
+      ]
+    }
+  ]
+}

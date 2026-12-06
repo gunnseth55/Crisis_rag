@@ -1,0 +1,65 @@
+{
+  "dataset_id": "tc-ramil-ndrrmc-road-status-pilot-v1",
+  "collected_on": "2026-12-06",
+  "incident": "Tropical Cyclone Ramil (2025)",
+  "publisher": "National Disaster Risk Reduction and Management Council (NDRRMC)",
+  "host_archive": "Asian Disaster Preparedness Center / AHA Centre ADInet supported-document archive",
+  "availability_time_semantics": "The report's stated as-of time is used as a proxy for public availability. Actual first-publication timestamps were not independently verified.",
+  "timezone": "Asia/Manila (PHT, UTC+08:00)",
+  "extraction": {
+    "method": "PyMuPDF page.get_text(), same basic text extraction method as phase_one/ingest.py",
+    "table_extraction": "Manual review of extracted PDF text and web-rendered text; rows normalized by hand",
+    "ocr_used": false
+  },
+  "files": [
+    {
+      "artifact_id": "ndrrmc-ramil-sitrep-03",
+      "version_id": "sitrep-03-asof-2025-10-19-2000-pht",
+      "filename": "source_docs/ndrrmc_ramil_sitrep_03_2025-10-19.pdf",
+      "source_url": "https://adinet.ahacentre.org/assets/uploads/supported_doc/20251019-SitRep_No_3_for_the_Effects_of_TC_RAMIL_2025.pdf",
+      "document_title": "Situational Report No. 3 for the Effects of Tropical Cyclone RAMIL (2025)",
+      "report_as_of_local": "2025-10-19T20:00:00+08:00",
+      "report_as_of_utc": "2025-10-19T12:00:00Z",
+      "bytes": 797650,
+      "sha256": "2A988A294EDC27D0561998DAAFE075D959B2B8FF57DB876073453923B2B3F34D",
+      "pdf_pages": 22,
+      "evidence_locators": [
+        {"pdf_page": 9, "printed_page": "6/19", "table": "Roads and Bridges as of 19 October 2025 20:00", "row": "Maddela — Manglad Overflow Bridge"}
+      ],
+      "distribution_terms": "Not established; local research copy only pending review."
+    },
+    {
+      "artifact_id": "ndrrmc-ramil-sitrep-04",
+      "version_id": "sitrep-04-asof-2025-10-20-0600-pht",
+      "filename": "source_docs/ndrrmc_ramil_sitrep_04_2025-10-20.pdf",
+      "source_url": "https://adinet.ahacentre.org/assets/uploads/supported_doc/20251020-SitRep_No_4_for_the_Effects_of_TC_RAMIL.pdf",
+      "document_title": "Situational Report No. 4 for the Effects of Tropical Cyclone RAMIL (2025)",
+      "report_as_of_local": "2025-10-20T06:00:00+08:00",
+      "report_as_of_utc": "2025-10-19T22:00:00Z",
+      "bytes": 3436749,
+      "sha256": "FA9B7BF6130BAA7E953623446D300B68F9AF71C26346D9D11A0C41F287A10253",
+      "pdf_pages": 85,
+      "evidence_locators": [
+        {"pdf_page": 12, "printed_page": "9/28", "table": "Roads and Bridges as of 20 October 2025 06:00", "row": "Maddela — Manglad Overflow Bridge"}
+      ],
+      "distribution_terms": "Not established; local research copy only pending review."
+    },
+    {
+      "artifact_id": "ndrrmc-ramil-sitrep-05",
+      "version_id": "sitrep-05-asof-2025-10-21-0600-pht",
+      "filename": "source_docs/ndrrmc_ramil_sitrep_05_2025-10-21.pdf",
+      "source_url": "https://adinet.ahacentre.org/assets/uploads/supported_doc/20251021-SitRep_No_5_for_the_Effects_of_TC_RAMIL_2025.pdf",
+      "document_title": "Situational Report No. 5 for the Effects of Tropical Cyclone RAMIL (2025)",
+      "report_as_of_local": "2025-10-21T06:00:00+08:00",
+      "report_as_of_utc": "2025-10-20T22:00:00Z",
+      "bytes": 944343,
+      "sha256": "D76EE67B0527BE6EEA562200FA91914B03DDD441F1763EBB95AC59D37FB597D5",
+      "pdf_pages": 45,
+      "evidence_locators": [
+        {"pdf_page": 14, "printed_page": "13/44", "table": "Roads and Bridges as of 21 October 2025 06:00", "row": "Maddela — Manglad Overflow Bridge"},
+        {"pdf_page": 15, "printed_page": "14/44", "table": "Roads and Bridges as of 21 October 2025 06:00", "row": "Nagtipunan, Wasid — Junction Abbat-Guingin"}
+      ],
+      "distribution_terms": "Not established; local research copy only pending review."
+    }
+  ]
+}
