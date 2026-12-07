@@ -9,6 +9,8 @@ This is a small source-grounded feasibility pilot, separate from `knowledge_base
 - `historical_pilot.json`: two manually normalized road-status questions and their candidate evidence observations. It runs through the same replay CLI as the synthetic fixture.
 - `annotations.json`: evaluator-side expected statuses and citations, kept separate from catalog metadata and policy inputs.
 - `feasibility_screen.csv`: an initial hand-audited screen for meaningful transfer choices.
+- `evaluation_protocol_v1.md`: frozen rules for re-analysis of this Ramil pilot.
+- `independent_review_packet.md`: blind source-row review form for a second annotator.
 
 ## Run the historical pilot
 
@@ -33,6 +35,6 @@ The byte cap is 1,100,000 application-layer bytes. The PDF is the transfer unit.
 
 This is a manually extracted, single-incident pilot, not a validated benchmark. The report “as of” time is used as an availability-time proxy because the actual public posting time was not established. Each road row also has its own “date reported”; those values are retained as observation times. A 24-hour freshness window is a provisional pilot choice, not a safety standard. It makes the older Manglad row stale at the replay time while the newer Junction Abbat-Guingin row remains eligible. It must be frozen or changed before any final evaluation and disclosed.
 
-The first screen finds real named-segment evidence and a natural constrained-transfer decision, but no evidence yet that two independent report files are needed together to answer one question. In these snapshots, the latest report contains both target rows. This Ramil set can test real-source ingestion, citation, staleness, and single-update selection; by itself it does not support a claim that joint selection beats adaptive sequential retrieval. Keep pair selection as a controlled experiment unless a broader screen finds genuine complementary artifacts.
+The first screen finds real named-segment evidence and a natural constrained-transfer decision, but no evidence yet that two independent report files are needed together to answer one question. In these snapshots, the latest report contains both target rows. This Ramil set can test real-source ingestion, citation, staleness, and single-update selection; by itself it does not support a claim that joint selection beats adaptive sequential retrieval. Keep pair selection as a controlled experiment unless a broader screen finds genuine complementary artifacts. The current re-analysis uses the frozen rules in `evaluation_protocol_v1.md`; the remaining human step is the independent review packet.
 
 Redistribution terms for these PDFs were not established during collection. They are retained locally for analysis; confirm permission before publishing or redistributing them. No personal casualty details are copied into derived records.

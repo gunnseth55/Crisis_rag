@@ -1,0 +1,429 @@
+{
+  "run_type": "configured_replay",
+  "as_of": "2025-10-20T22:00:00Z",
+  "data_basis": "Configured replay data supplied by the user.",
+  "model_or_knowledge_base_used": false,
+  "interpretation": "This command evaluates supplied observations and catalog metadata; it does not query the RAG knowledge base or a language model.",
+  "scoring_basis": "Evaluator annotations are applied after replay; expected labels do not enter policy selection.",
+  "policy_definitions": {
+    "freshness_first": "Selects the newest affordable update, then reassesses.",
+    "adaptive_sequential": "Selects one update using currently unmet requirement coverage per byte, then reranks after reassessment.",
+    "singles_and_pairs": "Compares affordable single updates and pairs, prioritizing estimated completed questions per byte; partial coverage breaks ties."
+  },
+  "scenarios": {
+    "configured": {
+      "byte_cap": 1100000,
+      "questions": [
+        {
+          "question_id": "ramil-q-manglad",
+          "text": "Does SitRep #5 support saying Manglad Overflow Bridge in Maddela, Quirino is currently passable to all vehicle types?",
+          "incident_id": "tc-ramil-2025",
+          "submitted_at": "2025-10-20T00:30:00Z",
+          "decision_rule": "all_requirements_satisfied",
+          "requirements": [
+            {
+              "requirement_id": "manglad-passability",
+              "predicate": "road_passability",
+              "entity_id": "Manglad Overflow Bridge",
+              "location": "Maddela, Quirino",
+              "allowed_source_classes": [
+                "ndrrmc_sitrep"
+              ],
+              "valid_for_seconds": 86400,
+              "context": {}
+            }
+          ]
+        },
+        {
+          "question_id": "ramil-q-junction-abbat-guingin",
+          "text": "What passability status does SitRep #5 list for Junction Abbat-Guingin in Wasid, Nagtipunan, Quirino?",
+          "incident_id": "tc-ramil-2025",
+          "submitted_at": "2025-10-20T00:30:00Z",
+          "decision_rule": "all_requirements_satisfied",
+          "requirements": [
+            {
+              "requirement_id": "junction-abbat-guingin-passability",
+              "predicate": "road_passability",
+              "entity_id": "Junction Abbat-Guingin",
+              "location": "Wasid, Nagtipunan, Quirino",
+              "allowed_source_classes": [
+                "ndrrmc_sitrep"
+              ],
+              "valid_for_seconds": 86400,
+              "context": {}
+            }
+          ]
+        }
+      ],
+      "outcome_by_question": {
+        "ramil-q-manglad": {
+          "freshness_first": "pending",
+          "adaptive_sequential": "pending",
+          "singles_and_pairs": "pending"
+        },
+        "ramil-q-junction-abbat-guingin": {
+          "freshness_first": "answered",
+          "adaptive_sequential": "answered",
+          "singles_and_pairs": "answered"
+        }
+      },
+      "tied_questions": [
+        "ramil-q-junction-abbat-guingin",
+        "ramil-q-manglad"
+      ],
+      "recovery_count_by_policy": {
+        "freshness_first": 1,
+        "adaptive_sequential": 1,
+        "singles_and_pairs": 1
+      },
+      "joint_minus_adaptive_recoveries": 0,
+      "policies": {
+        "freshness_first": {
+          "bytes_used": 945697,
+          "byte_cap": 1100000,
+          "stopping_reason": "no_feasible_update",
+          "recovered_with_citations": [
+            "ramil-q-junction-abbat-guingin"
+          ],
+          "recovered_count": 1,
+          "transfers": [
+            {
+              "artifact_id": "ndrrmc-ramil-sitrep-05",
+              "bytes": 944423,
+              "request_bytes": 80,
+              "artifact_bytes": 944343
+            }
+          ],
+          "pending": [
+            "ramil-q-manglad"
+          ],
+          "question_results": {
+            "ramil-q-manglad": {
+              "question": "Does SitRep #5 support saying Manglad Overflow Bridge in Maddela, Quirino is currently passable to all vehicle types?",
+              "initial_status": "pending",
+              "final_status": "pending",
+              "answer": "Evidence is incomplete; unresolved requirements: manglad-passability",
+              "requirements": [
+                {
+                  "requirement_id": "manglad-passability",
+                  "status": "stale",
+                  "evidence": null
+                }
+              ],
+              "citations": [],
+              "revision_count": 1
+            },
+            "ramil-q-junction-abbat-guingin": {
+              "question": "What passability status does SitRep #5 list for Junction Abbat-Guingin in Wasid, Nagtipunan, Quirino?",
+              "initial_status": "pending",
+              "final_status": "answered",
+              "answer": "All declared requirements have verified evidence as of the stated time.",
+              "requirements": [
+                {
+                  "requirement_id": "junction-abbat-guingin-passability",
+                  "status": "satisfied",
+                  "evidence": {
+                    "value": "NPATV - NOT PASSABLE ALL TYPES VEHICLES",
+                    "artifact_id": "ndrrmc-ramil-sitrep-05",
+                    "version_id": "sitrep-05-asof-2025-10-21-0600-pht",
+                    "source_locator": "SitRep #5, printed p. 14/44 (PDF p. 15), Roads and Bridges table, Wasid row; remarks: due to rockfall"
+                  }
+                }
+              ],
+              "citations": [
+                {
+                  "artifact_id": "ndrrmc-ramil-sitrep-05",
+                  "locator": "SitRep #5, printed p. 14/44 (PDF p. 15), Roads and Bridges table, Wasid row; remarks: due to rockfall",
+                  "value": "NPATV - NOT PASSABLE ALL TYPES VEHICLES",
+                  "version_id": "sitrep-05-asof-2025-10-21-0600-pht"
+                }
+              ],
+              "revision_count": 1
+            }
+          }
+        },
+        "adaptive_sequential": {
+          "bytes_used": 945701,
+          "byte_cap": 1100000,
+          "stopping_reason": "no_feasible_update",
+          "recovered_with_citations": [
+            "ramil-q-junction-abbat-guingin"
+          ],
+          "recovered_count": 1,
+          "transfers": [
+            {
+              "artifact_id": "ndrrmc-ramil-sitrep-05",
+              "bytes": 944427,
+              "request_bytes": 84,
+              "artifact_bytes": 944343
+            }
+          ],
+          "pending": [
+            "ramil-q-manglad"
+          ],
+          "question_results": {
+            "ramil-q-manglad": {
+              "question": "Does SitRep #5 support saying Manglad Overflow Bridge in Maddela, Quirino is currently passable to all vehicle types?",
+              "initial_status": "pending",
+              "final_status": "pending",
+              "answer": "Evidence is incomplete; unresolved requirements: manglad-passability",
+              "requirements": [
+                {
+                  "requirement_id": "manglad-passability",
+                  "status": "stale",
+                  "evidence": null
+                }
+              ],
+              "citations": [],
+              "revision_count": 1
+            },
+            "ramil-q-junction-abbat-guingin": {
+              "question": "What passability status does SitRep #5 list for Junction Abbat-Guingin in Wasid, Nagtipunan, Quirino?",
+              "initial_status": "pending",
+              "final_status": "answered",
+              "answer": "All declared requirements have verified evidence as of the stated time.",
+              "requirements": [
+                {
+                  "requirement_id": "junction-abbat-guingin-passability",
+                  "status": "satisfied",
+                  "evidence": {
+                    "value": "NPATV - NOT PASSABLE ALL TYPES VEHICLES",
+                    "artifact_id": "ndrrmc-ramil-sitrep-05",
+                    "version_id": "sitrep-05-asof-2025-10-21-0600-pht",
+                    "source_locator": "SitRep #5, printed p. 14/44 (PDF p. 15), Roads and Bridges table, Wasid row; remarks: due to rockfall"
+                  }
+                }
+              ],
+              "citations": [
+                {
+                  "artifact_id": "ndrrmc-ramil-sitrep-05",
+                  "locator": "SitRep #5, printed p. 14/44 (PDF p. 15), Roads and Bridges table, Wasid row; remarks: due to rockfall",
+                  "value": "NPATV - NOT PASSABLE ALL TYPES VEHICLES",
+                  "version_id": "sitrep-05-asof-2025-10-21-0600-pht"
+                }
+              ],
+              "revision_count": 1
+            }
+          }
+        },
+        "singles_and_pairs": {
+          "bytes_used": 945699,
+          "byte_cap": 1100000,
+          "stopping_reason": "no_feasible_update",
+          "recovered_with_citations": [
+            "ramil-q-junction-abbat-guingin"
+          ],
+          "recovered_count": 1,
+          "transfers": [
+            {
+              "artifact_id": "ndrrmc-ramil-sitrep-05",
+              "bytes": 944425,
+              "request_bytes": 82,
+              "artifact_bytes": 944343
+            }
+          ],
+          "pending": [
+            "ramil-q-manglad"
+          ],
+          "question_results": {
+            "ramil-q-manglad": {
+              "question": "Does SitRep #5 support saying Manglad Overflow Bridge in Maddela, Quirino is currently passable to all vehicle types?",
+              "initial_status": "pending",
+              "final_status": "pending",
+              "answer": "Evidence is incomplete; unresolved requirements: manglad-passability",
+              "requirements": [
+                {
+                  "requirement_id": "manglad-passability",
+                  "status": "stale",
+                  "evidence": null
+                }
+              ],
+              "citations": [],
+              "revision_count": 1
+            },
+            "ramil-q-junction-abbat-guingin": {
+              "question": "What passability status does SitRep #5 list for Junction Abbat-Guingin in Wasid, Nagtipunan, Quirino?",
+              "initial_status": "pending",
+              "final_status": "answered",
+              "answer": "All declared requirements have verified evidence as of the stated time.",
+              "requirements": [
+                {
+                  "requirement_id": "junction-abbat-guingin-passability",
+                  "status": "satisfied",
+                  "evidence": {
+                    "value": "NPATV - NOT PASSABLE ALL TYPES VEHICLES",
+                    "artifact_id": "ndrrmc-ramil-sitrep-05",
+                    "version_id": "sitrep-05-asof-2025-10-21-0600-pht",
+                    "source_locator": "SitRep #5, printed p. 14/44 (PDF p. 15), Roads and Bridges table, Wasid row; remarks: due to rockfall"
+                  }
+                }
+              ],
+              "citations": [
+                {
+                  "artifact_id": "ndrrmc-ramil-sitrep-05",
+                  "locator": "SitRep #5, printed p. 14/44 (PDF p. 15), Roads and Bridges table, Wasid row; remarks: due to rockfall",
+                  "value": "NPATV - NOT PASSABLE ALL TYPES VEHICLES",
+                  "version_id": "sitrep-05-asof-2025-10-21-0600-pht"
+                }
+              ],
+              "revision_count": 1
+            }
+          }
+        }
+      },
+      "annotation_scoring_by_policy": {
+        "freshness_first": {
+          "annotation_version": 1,
+          "protocol_version": 1,
+          "dataset_id": "tc-ramil-ndrrmc-road-status-pilot-v1",
+          "annotator_count": 1,
+          "scored_question_count": 2,
+          "status_correct_count": 2,
+          "status_accuracy": 1.0,
+          "answered_precision": 1.0,
+          "answered_recall": 1.0,
+          "grounded_recovery_count": 1,
+          "gold_status_counts": {
+            "pending": 1,
+            "answered": 1
+          },
+          "results": [
+            {
+              "question_id": "ramil-q-manglad",
+              "expected_status": "pending",
+              "actual_status": "pending",
+              "status_correct": true,
+              "expected_answer_value": null,
+              "observed_answer_values": [],
+              "answer_value_correct": null,
+              "required_artifact_id": "ndrrmc-ramil-sitrep-05",
+              "cited_artifact_ids": [],
+              "minimum_citation_correct": null,
+              "grounded_recovery": false
+            },
+            {
+              "question_id": "ramil-q-junction-abbat-guingin",
+              "expected_status": "answered",
+              "actual_status": "answered",
+              "status_correct": true,
+              "expected_answer_value": "NPATV - NOT PASSABLE ALL TYPES VEHICLES",
+              "observed_answer_values": [
+                "NPATV - NOT PASSABLE ALL TYPES VEHICLES"
+              ],
+              "answer_value_correct": true,
+              "required_artifact_id": "ndrrmc-ramil-sitrep-05",
+              "cited_artifact_ids": [
+                "ndrrmc-ramil-sitrep-05"
+              ],
+              "minimum_citation_correct": true,
+              "grounded_recovery": true
+            }
+          ]
+        },
+        "adaptive_sequential": {
+          "annotation_version": 1,
+          "protocol_version": 1,
+          "dataset_id": "tc-ramil-ndrrmc-road-status-pilot-v1",
+          "annotator_count": 1,
+          "scored_question_count": 2,
+          "status_correct_count": 2,
+          "status_accuracy": 1.0,
+          "answered_precision": 1.0,
+          "answered_recall": 1.0,
+          "grounded_recovery_count": 1,
+          "gold_status_counts": {
+            "pending": 1,
+            "answered": 1
+          },
+          "results": [
+            {
+              "question_id": "ramil-q-manglad",
+              "expected_status": "pending",
+              "actual_status": "pending",
+              "status_correct": true,
+              "expected_answer_value": null,
+              "observed_answer_values": [],
+              "answer_value_correct": null,
+              "required_artifact_id": "ndrrmc-ramil-sitrep-05",
+              "cited_artifact_ids": [],
+              "minimum_citation_correct": null,
+              "grounded_recovery": false
+            },
+            {
+              "question_id": "ramil-q-junction-abbat-guingin",
+              "expected_status": "answered",
+              "actual_status": "answered",
+              "status_correct": true,
+              "expected_answer_value": "NPATV - NOT PASSABLE ALL TYPES VEHICLES",
+              "observed_answer_values": [
+                "NPATV - NOT PASSABLE ALL TYPES VEHICLES"
+              ],
+              "answer_value_correct": true,
+              "required_artifact_id": "ndrrmc-ramil-sitrep-05",
+              "cited_artifact_ids": [
+                "ndrrmc-ramil-sitrep-05"
+              ],
+              "minimum_citation_correct": true,
+              "grounded_recovery": true
+            }
+          ]
+        },
+        "singles_and_pairs": {
+          "annotation_version": 1,
+          "protocol_version": 1,
+          "dataset_id": "tc-ramil-ndrrmc-road-status-pilot-v1",
+          "annotator_count": 1,
+          "scored_question_count": 2,
+          "status_correct_count": 2,
+          "status_accuracy": 1.0,
+          "answered_precision": 1.0,
+          "answered_recall": 1.0,
+          "grounded_recovery_count": 1,
+          "gold_status_counts": {
+            "pending": 1,
+            "answered": 1
+          },
+          "results": [
+            {
+              "question_id": "ramil-q-manglad",
+              "expected_status": "pending",
+              "actual_status": "pending",
+              "status_correct": true,
+              "expected_answer_value": null,
+              "observed_answer_values": [],
+              "answer_value_correct": null,
+              "required_artifact_id": "ndrrmc-ramil-sitrep-05",
+              "cited_artifact_ids": [],
+              "minimum_citation_correct": null,
+              "grounded_recovery": false
+            },
+            {
+              "question_id": "ramil-q-junction-abbat-guingin",
+              "expected_status": "answered",
+              "actual_status": "answered",
+              "status_correct": true,
+              "expected_answer_value": "NPATV - NOT PASSABLE ALL TYPES VEHICLES",
+              "observed_answer_values": [
+                "NPATV - NOT PASSABLE ALL TYPES VEHICLES"
+              ],
+              "answer_value_correct": true,
+              "required_artifact_id": "ndrrmc-ramil-sitrep-05",
+              "cited_artifact_ids": [
+                "ndrrmc-ramil-sitrep-05"
+              ],
+              "minimum_citation_correct": true,
+              "grounded_recovery": true
+            }
+          ]
+        }
+      },
+      "annotation_dataset": {
+        "dataset_id": "tc-ramil-ndrrmc-road-status-pilot-v1",
+        "annotation_version": 1,
+        "protocol_version": 1,
+        "annotator_count": 1,
+        "independent_review": "Not yet completed; disclose single-annotator pilot until a second reviewer checks it."
+      }
+    }
+  }
+}

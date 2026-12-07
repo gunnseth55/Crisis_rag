@@ -59,6 +59,7 @@ def score_policy(policy_result: dict, annotations: dict) -> dict:
     correctly_answered = sum(row["status_correct"] and row["expected_status"] == "answered" for row in scored)
     return {
         "annotation_version": annotations.get("annotation_version"),
+        "protocol_version": annotations.get("protocol_version"),
         "dataset_id": annotations.get("dataset_id"),
         "annotator_count": annotations.get("annotator_count"),
         "scored_question_count": count,

@@ -1,13 +1,14 @@
 {
   "dataset_id": "tc-ramil-ndrrmc-road-status-pilot-v1",
   "annotation_version": 1,
+  "protocol_version": 1,
   "annotator_count": 1,
   "independent_review": "Not yet completed; disclose single-annotator pilot until a second reviewer checks it.",
   "freshness_rule": {
     "predicate": "road_passability",
     "valid_for_seconds": 86400,
-    "status": "provisional pilot rule, not a published safety standard",
-    "basis": "Chosen to make row-level observation time distinct from report as-of/availability time; freeze or revise before evaluation."
+    "status": "frozen for evaluation protocol v1; not a published safety standard",
+    "basis": "Uses row-level observation time rather than report as-of/availability time. Any change requires a protocol version bump and full replay."
   },
   "records": [
     {

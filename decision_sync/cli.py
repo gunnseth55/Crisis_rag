@@ -276,6 +276,7 @@ def main(argv: list[str] | None = None) -> int:
                    **({"annotation_scoring_by_policy": scoring,
                       "annotation_dataset": {"dataset_id": annotations.get("dataset_id"),
                                              "annotation_version": annotations.get("annotation_version"),
+                                             "protocol_version": annotations.get("protocol_version"),
                                              "annotator_count": annotations.get("annotator_count"),
                                              "independent_review": annotations.get("independent_review")}}
                       if scoring is not None else {}),
