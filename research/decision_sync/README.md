@@ -31,6 +31,10 @@ python -m decision_sync.cli replay --config research/decision_sync/historical_pi
 
 The resulting `run.json` includes per-policy status accuracy, answered precision/recall, exact normalized answer-value checks, required-artifact citation checks, and grounded recovery count. Pending gold labels are scored on status only.
 
+## Mirasol Natablaan reassessment
+
+The Mirasol-Nando-Opong reports add a real-source reassessment case for Natablaan K0344+990. See `mirasol/README.md` for the frozen replay commands, source manifest, snapshot annotations, and the row-level screen for an adaptive-versus-freshness historical case. The current screen found no qualifying historical policy-separation opportunity in SitReps #10, #17, and #29 under the 24-hour road-status rule; joint selection remains a synthetic comparison.
+
 ## Controlled adaptive-selection behavior checks
 
 These synthetic cases isolate the two intended adaptive behaviors and log a per-round `selection_trace`:

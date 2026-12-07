@@ -1,0 +1,438 @@
+{
+  "run_type": "configured_replay",
+  "as_of": "2025-09-23T22:00:00Z",
+  "data_basis": "Configured replay data supplied by the user.",
+  "study": {
+    "study_id": "mirasol-natablaan-reassessment-v1",
+    "incident": "Mirasol-Nando-Opong",
+    "snapshot": "SitRep #10",
+    "interpretation": "Reassessment replay only: a single report is the only candidate in each snapshot. Policy ties are not an adaptive-selection comparison. The historical reopening-time fact has no freshness expiry; current passability uses the frozen 24-hour pilot rule."
+  },
+  "model_or_knowledge_base_used": false,
+  "interpretation": "This command evaluates supplied observations and catalog metadata; it does not query the RAG knowledge base or a language model.",
+  "scoring_basis": "Evaluator annotations are applied after replay; expected labels do not enter policy selection.",
+  "policy_definitions": {
+    "freshness_first": "Selects the newest affordable update, then reassesses.",
+    "adaptive_sequential": "Selects one update using currently unmet requirement coverage per byte, then reranks after reassessment.",
+    "singles_and_pairs": "Compares affordable single updates and pairs, prioritizing estimated completed questions per byte; partial coverage breaks ties."
+  },
+  "scenarios": {
+    "configured": {
+      "byte_cap": 1764444,
+      "questions": [
+        {
+          "question_id": "mirasol-natablaan-reopening-time",
+          "text": "What reopening time was reported for K0344+990 in Natablaan?",
+          "incident_id": "mirasol-nando-opong-2025",
+          "submitted_at": "2025-09-23T12:00:00Z",
+          "decision_rule": "all_requirements_satisfied",
+          "requirements": [
+            {
+              "requirement_id": "natablaan-reopening-time",
+              "predicate": "reported_reopening_time",
+              "entity_id": "K0344+990",
+              "location": "Natablaan, Santa Lucia, Ilocos Sur",
+              "allowed_source_classes": [
+                "ndrrmc_sitrep"
+              ],
+              "valid_for_seconds": null,
+              "context": {}
+            }
+          ]
+        },
+        {
+          "question_id": "mirasol-natablaan-current-passability",
+          "text": "Was K0344+990 in Natablaan passable at this report's as-of time?",
+          "incident_id": "mirasol-nando-opong-2025",
+          "submitted_at": "2025-09-23T12:00:00Z",
+          "decision_rule": "all_requirements_satisfied",
+          "requirements": [
+            {
+              "requirement_id": "natablaan-current-passability",
+              "predicate": "road_passability",
+              "entity_id": "K0344+990",
+              "location": "Natablaan, Santa Lucia, Ilocos Sur",
+              "allowed_source_classes": [
+                "ndrrmc_sitrep"
+              ],
+              "valid_for_seconds": 86400,
+              "context": {}
+            }
+          ]
+        }
+      ],
+      "outcome_by_question": {
+        "mirasol-natablaan-reopening-time": {
+          "freshness_first": "pending",
+          "adaptive_sequential": "pending",
+          "singles_and_pairs": "pending"
+        },
+        "mirasol-natablaan-current-passability": {
+          "freshness_first": "pending",
+          "adaptive_sequential": "pending",
+          "singles_and_pairs": "pending"
+        }
+      },
+      "tied_questions": [
+        "mirasol-natablaan-current-passability",
+        "mirasol-natablaan-reopening-time"
+      ],
+      "recovery_count_by_policy": {
+        "freshness_first": 0,
+        "adaptive_sequential": 0,
+        "singles_and_pairs": 0
+      },
+      "joint_minus_adaptive_recoveries": 0,
+      "policies": {
+        "freshness_first": {
+          "bytes_used": 1744953,
+          "byte_cap": 1764444,
+          "stopping_reason": "no_feasible_update",
+          "recovered_with_citations": [],
+          "recovered_count": 0,
+          "transfers": [
+            {
+              "artifact_id": "ahacentre-mirasol-sitrep-10",
+              "bytes": 1744529,
+              "request_bytes": 85,
+              "artifact_bytes": 1744444
+            }
+          ],
+          "selection_trace": [
+            {
+              "round": 1,
+              "pending_question_ids": [
+                "mirasol-natablaan-current-passability",
+                "mirasol-natablaan-reopening-time"
+              ],
+              "unmet_requirement_ids": [
+                "natablaan-current-passability",
+                "natablaan-reopening-time"
+              ],
+              "candidate_artifact_ids": [
+                "ahacentre-mirasol-sitrep-10"
+              ],
+              "selected_artifact_ids": [
+                "ahacentre-mirasol-sitrep-10"
+              ]
+            }
+          ],
+          "pending": [
+            "mirasol-natablaan-current-passability",
+            "mirasol-natablaan-reopening-time"
+          ],
+          "question_results": {
+            "mirasol-natablaan-reopening-time": {
+              "question": "What reopening time was reported for K0344+990 in Natablaan?",
+              "initial_status": "pending",
+              "final_status": "pending",
+              "answer": "Evidence is incomplete; unresolved requirements: natablaan-reopening-time",
+              "requirements": [
+                {
+                  "requirement_id": "natablaan-reopening-time",
+                  "status": "missing",
+                  "evidence": null
+                }
+              ],
+              "citations": [],
+              "revision_count": 1
+            },
+            "mirasol-natablaan-current-passability": {
+              "question": "Was K0344+990 in Natablaan passable at this report's as-of time?",
+              "initial_status": "pending",
+              "final_status": "pending",
+              "answer": "Evidence is incomplete; unresolved requirements: natablaan-current-passability",
+              "requirements": [
+                {
+                  "requirement_id": "natablaan-current-passability",
+                  "status": "stale",
+                  "evidence": null
+                }
+              ],
+              "citations": [],
+              "revision_count": 1
+            }
+          }
+        },
+        "adaptive_sequential": {
+          "bytes_used": 1744957,
+          "byte_cap": 1764444,
+          "stopping_reason": "no_feasible_update",
+          "recovered_with_citations": [],
+          "recovered_count": 0,
+          "transfers": [
+            {
+              "artifact_id": "ahacentre-mirasol-sitrep-10",
+              "bytes": 1744533,
+              "request_bytes": 89,
+              "artifact_bytes": 1744444
+            }
+          ],
+          "selection_trace": [
+            {
+              "round": 1,
+              "pending_question_ids": [
+                "mirasol-natablaan-current-passability",
+                "mirasol-natablaan-reopening-time"
+              ],
+              "unmet_requirement_ids": [
+                "natablaan-current-passability",
+                "natablaan-reopening-time"
+              ],
+              "candidate_artifact_ids": [
+                "ahacentre-mirasol-sitrep-10"
+              ],
+              "selected_artifact_ids": [
+                "ahacentre-mirasol-sitrep-10"
+              ]
+            }
+          ],
+          "pending": [
+            "mirasol-natablaan-current-passability",
+            "mirasol-natablaan-reopening-time"
+          ],
+          "question_results": {
+            "mirasol-natablaan-reopening-time": {
+              "question": "What reopening time was reported for K0344+990 in Natablaan?",
+              "initial_status": "pending",
+              "final_status": "pending",
+              "answer": "Evidence is incomplete; unresolved requirements: natablaan-reopening-time",
+              "requirements": [
+                {
+                  "requirement_id": "natablaan-reopening-time",
+                  "status": "missing",
+                  "evidence": null
+                }
+              ],
+              "citations": [],
+              "revision_count": 1
+            },
+            "mirasol-natablaan-current-passability": {
+              "question": "Was K0344+990 in Natablaan passable at this report's as-of time?",
+              "initial_status": "pending",
+              "final_status": "pending",
+              "answer": "Evidence is incomplete; unresolved requirements: natablaan-current-passability",
+              "requirements": [
+                {
+                  "requirement_id": "natablaan-current-passability",
+                  "status": "stale",
+                  "evidence": null
+                }
+              ],
+              "citations": [],
+              "revision_count": 1
+            }
+          }
+        },
+        "singles_and_pairs": {
+          "bytes_used": 1744955,
+          "byte_cap": 1764444,
+          "stopping_reason": "no_feasible_update",
+          "recovered_with_citations": [],
+          "recovered_count": 0,
+          "transfers": [
+            {
+              "artifact_id": "ahacentre-mirasol-sitrep-10",
+              "bytes": 1744531,
+              "request_bytes": 87,
+              "artifact_bytes": 1744444
+            }
+          ],
+          "selection_trace": [
+            {
+              "round": 1,
+              "pending_question_ids": [
+                "mirasol-natablaan-current-passability",
+                "mirasol-natablaan-reopening-time"
+              ],
+              "unmet_requirement_ids": [
+                "natablaan-current-passability",
+                "natablaan-reopening-time"
+              ],
+              "candidate_artifact_ids": [
+                "ahacentre-mirasol-sitrep-10"
+              ],
+              "selected_artifact_ids": [
+                "ahacentre-mirasol-sitrep-10"
+              ]
+            }
+          ],
+          "pending": [
+            "mirasol-natablaan-current-passability",
+            "mirasol-natablaan-reopening-time"
+          ],
+          "question_results": {
+            "mirasol-natablaan-reopening-time": {
+              "question": "What reopening time was reported for K0344+990 in Natablaan?",
+              "initial_status": "pending",
+              "final_status": "pending",
+              "answer": "Evidence is incomplete; unresolved requirements: natablaan-reopening-time",
+              "requirements": [
+                {
+                  "requirement_id": "natablaan-reopening-time",
+                  "status": "missing",
+                  "evidence": null
+                }
+              ],
+              "citations": [],
+              "revision_count": 1
+            },
+            "mirasol-natablaan-current-passability": {
+              "question": "Was K0344+990 in Natablaan passable at this report's as-of time?",
+              "initial_status": "pending",
+              "final_status": "pending",
+              "answer": "Evidence is incomplete; unresolved requirements: natablaan-current-passability",
+              "requirements": [
+                {
+                  "requirement_id": "natablaan-current-passability",
+                  "status": "stale",
+                  "evidence": null
+                }
+              ],
+              "citations": [],
+              "revision_count": 1
+            }
+          }
+        }
+      },
+      "annotation_scoring_by_policy": {
+        "freshness_first": {
+          "annotation_version": 1,
+          "protocol_version": 1,
+          "dataset_id": "mirasol-natablaan-reassessment-sitrep-10-v1",
+          "annotator_count": 1,
+          "scored_question_count": 2,
+          "status_correct_count": 2,
+          "status_accuracy": 1.0,
+          "answered_precision": null,
+          "answered_recall": null,
+          "grounded_recovery_count": 0,
+          "gold_status_counts": {
+            "pending": 2
+          },
+          "results": [
+            {
+              "question_id": "mirasol-natablaan-reopening-time",
+              "expected_status": "pending",
+              "actual_status": "pending",
+              "status_correct": true,
+              "expected_answer_value": null,
+              "observed_answer_values": [],
+              "answer_value_correct": null,
+              "required_artifact_id": null,
+              "cited_artifact_ids": [],
+              "minimum_citation_correct": null,
+              "grounded_recovery": false
+            },
+            {
+              "question_id": "mirasol-natablaan-current-passability",
+              "expected_status": "pending",
+              "actual_status": "pending",
+              "status_correct": true,
+              "expected_answer_value": null,
+              "observed_answer_values": [],
+              "answer_value_correct": null,
+              "required_artifact_id": null,
+              "cited_artifact_ids": [],
+              "minimum_citation_correct": null,
+              "grounded_recovery": false
+            }
+          ]
+        },
+        "adaptive_sequential": {
+          "annotation_version": 1,
+          "protocol_version": 1,
+          "dataset_id": "mirasol-natablaan-reassessment-sitrep-10-v1",
+          "annotator_count": 1,
+          "scored_question_count": 2,
+          "status_correct_count": 2,
+          "status_accuracy": 1.0,
+          "answered_precision": null,
+          "answered_recall": null,
+          "grounded_recovery_count": 0,
+          "gold_status_counts": {
+            "pending": 2
+          },
+          "results": [
+            {
+              "question_id": "mirasol-natablaan-reopening-time",
+              "expected_status": "pending",
+              "actual_status": "pending",
+              "status_correct": true,
+              "expected_answer_value": null,
+              "observed_answer_values": [],
+              "answer_value_correct": null,
+              "required_artifact_id": null,
+              "cited_artifact_ids": [],
+              "minimum_citation_correct": null,
+              "grounded_recovery": false
+            },
+            {
+              "question_id": "mirasol-natablaan-current-passability",
+              "expected_status": "pending",
+              "actual_status": "pending",
+              "status_correct": true,
+              "expected_answer_value": null,
+              "observed_answer_values": [],
+              "answer_value_correct": null,
+              "required_artifact_id": null,
+              "cited_artifact_ids": [],
+              "minimum_citation_correct": null,
+              "grounded_recovery": false
+            }
+          ]
+        },
+        "singles_and_pairs": {
+          "annotation_version": 1,
+          "protocol_version": 1,
+          "dataset_id": "mirasol-natablaan-reassessment-sitrep-10-v1",
+          "annotator_count": 1,
+          "scored_question_count": 2,
+          "status_correct_count": 2,
+          "status_accuracy": 1.0,
+          "answered_precision": null,
+          "answered_recall": null,
+          "grounded_recovery_count": 0,
+          "gold_status_counts": {
+            "pending": 2
+          },
+          "results": [
+            {
+              "question_id": "mirasol-natablaan-reopening-time",
+              "expected_status": "pending",
+              "actual_status": "pending",
+              "status_correct": true,
+              "expected_answer_value": null,
+              "observed_answer_values": [],
+              "answer_value_correct": null,
+              "required_artifact_id": null,
+              "cited_artifact_ids": [],
+              "minimum_citation_correct": null,
+              "grounded_recovery": false
+            },
+            {
+              "question_id": "mirasol-natablaan-current-passability",
+              "expected_status": "pending",
+              "actual_status": "pending",
+              "status_correct": true,
+              "expected_answer_value": null,
+              "observed_answer_values": [],
+              "answer_value_correct": null,
+              "required_artifact_id": null,
+              "cited_artifact_ids": [],
+              "minimum_citation_correct": null,
+              "grounded_recovery": false
+            }
+          ]
+        }
+      },
+      "annotation_dataset": {
+        "dataset_id": "mirasol-natablaan-reassessment-sitrep-10-v1",
+        "annotation_version": 1,
+        "protocol_version": 1,
+        "annotator_count": 1,
+        "independent_review": "Pending second reviewer; disclose single-annotator pilot until reviewed."
+      }
+    }
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "dataset_id": "mirasol-natablaan-reassessment-sitrep-17-v1",
+  "annotation_version": 1,
+  "protocol_version": 1,
+  "annotator_count": 1,
+  "independent_review": "Pending second reviewer; disclose single-annotator pilot until reviewed.",
+  "freshness_rule": {
+    "predicate": "road_passability",
+    "valid_for_seconds": 86400,
+    "status": "frozen pilot convention, not a safety standard",
+    "basis": "Row-level status observation time, not report as-of/availability time."
+  },
+  "records": [
+    {
+      "question_id": "mirasol-natablaan-reopening-time",
+      "incident_id": "mirasol-nando-opong-2025",
+      "question": "What reopening time was reported for K0344+990 in Natablaan?",
+      "submitted_at_utc": "2025-09-23T12:00:00Z",
+      "evaluation_as_of_utc": "2025-09-25T22:00:00Z",
+      "expected_status": "answered",
+      "expected_answer_value": "2025-09-23 07:00 PHT",
+      "reason": "The row records the reopening at 23 September 2025 07:00 PHT. This is a historical event time; it is not a current passability observation.",
+      "requirements": [
+        {
+          "requirement_id": "natablaan-reopening-time",
+          "predicate": "reported_reopening_time",
+          "entity_id": "K0344+990",
+          "location": "Natablaan, Santa Lucia, Ilocos Sur",
+          "allowed_source_classes": [
+            "ndrrmc_sitrep"
+          ],
+          "valid_for_seconds": null,
+          "context": {}
+        }
+      ],
+      "minimum_source": "ahacentre-mirasol-sitrep-17",
+      "citation": {
+        "printed_page": "69/230",
+        "pdf_page": 73,
+        "table": "Roads and Bridges",
+        "row": "Santa Lucia / Natablaan / K0344+990; passable 23 September 2025 07:00; remarks identify water subsidence"
+      }
+    },
+    {
+      "question_id": "mirasol-natablaan-current-passability",
+      "incident_id": "mirasol-nando-opong-2025",
+      "question": "Was K0344+990 in Natablaan passable at this report's as-of time?",
+      "submitted_at_utc": "2025-09-23T12:00:00Z",
+      "evaluation_as_of_utc": "2025-09-25T22:00:00Z",
+      "expected_status": "pending",
+      "expected_answer_value": null,
+      "reason": "The status row's observation time is older than 24 hours at this report's as-of horizon. SitRep #17 does not refresh the observation time merely by repeating the row.",
+      "requirements": [
+        {
+          "requirement_id": "natablaan-current-passability",
+          "predicate": "road_passability",
+          "entity_id": "K0344+990",
+          "location": "Natablaan, Santa Lucia, Ilocos Sur",
+          "allowed_source_classes": [
+            "ndrrmc_sitrep"
+          ],
+          "valid_for_seconds": 86400,
+          "context": {}
+        }
+      ],
+      "minimum_source": null,
+      "citation": null
+    }
+  ]
+}

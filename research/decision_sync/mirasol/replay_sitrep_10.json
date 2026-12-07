@@ -1,0 +1,90 @@
+{
+  "as_of": "2025-09-23T22:00:00Z",
+  "byte_cap": 1764444,
+  "study": {
+    "study_id": "mirasol-natablaan-reassessment-v1",
+    "incident": "Mirasol-Nando-Opong",
+    "snapshot": "SitRep #10",
+    "interpretation": "Reassessment replay only: a single report is the only candidate in each snapshot. Policy ties are not an adaptive-selection comparison. The historical reopening-time fact has no freshness expiry; current passability uses the frozen 24-hour pilot rule."
+  },
+  "questions": [
+    {
+      "question_id": "mirasol-natablaan-reopening-time",
+      "incident_id": "mirasol-nando-opong-2025",
+      "text": "What reopening time was reported for K0344+990 in Natablaan?",
+      "submitted_at": "2025-09-23T12:00:00Z",
+      "rule": "all_requirements_satisfied",
+      "requirements": [
+        {
+          "requirement_id": "natablaan-reopening-time",
+          "predicate": "reported_reopening_time",
+          "entity_id": "K0344+990",
+          "location": "Natablaan, Santa Lucia, Ilocos Sur",
+          "allowed_source_classes": [
+            "ndrrmc_sitrep"
+          ],
+          "valid_for_seconds": null,
+          "context": {}
+        }
+      ]
+    },
+    {
+      "question_id": "mirasol-natablaan-current-passability",
+      "incident_id": "mirasol-nando-opong-2025",
+      "text": "Was K0344+990 in Natablaan passable at this report's as-of time?",
+      "submitted_at": "2025-09-23T12:00:00Z",
+      "rule": "all_requirements_satisfied",
+      "requirements": [
+        {
+          "requirement_id": "natablaan-current-passability",
+          "predicate": "road_passability",
+          "entity_id": "K0344+990",
+          "location": "Natablaan, Santa Lucia, Ilocos Sur",
+          "allowed_source_classes": [
+            "ndrrmc_sitrep"
+          ],
+          "valid_for_seconds": 86400,
+          "context": {}
+        }
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "content_path": "research/decision_sync/mirasol/source_docs/sitrep_10_2025-09-24.pdf",
+      "catalog": {
+        "artifact_id": "ahacentre-mirasol-sitrep-10",
+        "source_id": "ndrrmc-mirasol-sitrep",
+        "version_id": "sitrep-10-asof-2025-09-23T22:00:00Z",
+        "incident_id": "mirasol-nando-opong-2025",
+        "available_at": "2025-09-23T22:00:00Z",
+        "source_class": "ndrrmc_sitrep",
+        "size_bytes": 1744444,
+        "sha256": "38d6dac1d0a548a8068dc77146901414f530201285a37ffbac542de19a624afd",
+        "coverage": [
+          [
+            "road_passability",
+            "K0344+990",
+            "Natablaan, Santa Lucia, Ilocos Sur"
+          ]
+        ]
+      },
+      "observations": [
+        {
+          "artifact_id": "ahacentre-mirasol-sitrep-10",
+          "version_id": "sitrep-10-asof-2025-09-23T22:00:00Z",
+          "incident_id": "mirasol-nando-opong-2025",
+          "requirement_id": "natablaan-current-passability",
+          "predicate": "road_passability",
+          "entity_id": "K0344+990",
+          "location": "Natablaan, Santa Lucia, Ilocos Sur",
+          "value": "NPATV - NOT PASSABLE ALL TYPES VEHICLES",
+          "observed_at": "2025-09-22T00:00:00Z",
+          "source_class": "ndrrmc_sitrep",
+          "source_locator": "SitRep #10, Page 51/141 (PDF p. 54), Roads and Bridges table, Natablaan K0344+990 row",
+          "context": {}
+        }
+      ]
+    }
+  ]
+}
