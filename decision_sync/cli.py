@@ -97,7 +97,8 @@ def _question_details(question: Question) -> dict:
             "requirements": [{"requirement_id": r.requirement_id, "predicate": r.predicate,
                               "entity_id": r.entity_id, "location": r.location,
                               "allowed_source_classes": list(r.allowed_source_classes),
-                              "valid_for_seconds": r.valid_for_seconds, "context": r.context}
+                              "valid_for_seconds": r.valid_for_seconds, "context": r.context,
+                              "answer_label": r.answer_label}
                              for r in question.requirements]}
 
 

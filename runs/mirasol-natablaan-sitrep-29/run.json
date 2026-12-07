@@ -36,7 +36,8 @@
                 "ndrrmc_sitrep"
               ],
               "valid_for_seconds": null,
-              "context": {}
+              "context": {},
+              "answer_label": "Reported reopening time"
             }
           ]
         },
@@ -56,7 +57,8 @@
                 "ndrrmc_sitrep"
               ],
               "valid_for_seconds": 86400,
-              "context": {}
+              "context": {},
+              "answer_label": null
             }
           ]
         }
@@ -127,7 +129,7 @@
               "question": "What reopening time was reported for K0344+990 in Natablaan?",
               "initial_status": "pending",
               "final_status": "answered",
-              "answer": "All declared requirements have verified evidence as of the stated time.",
+              "answer": "Reported reopening time: 2025-09-23 07:00 PHT.",
               "requirements": [
                 {
                   "requirement_id": "natablaan-reopening-time",
@@ -210,7 +212,7 @@
               "question": "What reopening time was reported for K0344+990 in Natablaan?",
               "initial_status": "pending",
               "final_status": "answered",
-              "answer": "All declared requirements have verified evidence as of the stated time.",
+              "answer": "Reported reopening time: 2025-09-23 07:00 PHT.",
               "requirements": [
                 {
                   "requirement_id": "natablaan-reopening-time",
@@ -293,7 +295,7 @@
               "question": "What reopening time was reported for K0344+990 in Natablaan?",
               "initial_status": "pending",
               "final_status": "answered",
-              "answer": "All declared requirements have verified evidence as of the stated time.",
+              "answer": "Reported reopening time: 2025-09-23 07:00 PHT.",
               "requirements": [
                 {
                   "requirement_id": "natablaan-reopening-time",
@@ -362,6 +364,8 @@
               ],
               "answer_value_correct": true,
               "required_artifact_id": "ahacentre-mirasol-sitrep-29",
+              "acceptable_citations": null,
+              "matched_acceptable_citations": [],
               "cited_artifact_ids": [
                 "ahacentre-mirasol-sitrep-29"
               ],
@@ -377,6 +381,8 @@
               "observed_answer_values": [],
               "answer_value_correct": null,
               "required_artifact_id": null,
+              "acceptable_citations": null,
+              "matched_acceptable_citations": [],
               "cited_artifact_ids": [],
               "minimum_citation_correct": null,
               "grounded_recovery": false
@@ -410,6 +416,8 @@
               ],
               "answer_value_correct": true,
               "required_artifact_id": "ahacentre-mirasol-sitrep-29",
+              "acceptable_citations": null,
+              "matched_acceptable_citations": [],
               "cited_artifact_ids": [
                 "ahacentre-mirasol-sitrep-29"
               ],
@@ -425,6 +433,8 @@
               "observed_answer_values": [],
               "answer_value_correct": null,
               "required_artifact_id": null,
+              "acceptable_citations": null,
+              "matched_acceptable_citations": [],
               "cited_artifact_ids": [],
               "minimum_citation_correct": null,
               "grounded_recovery": false
@@ -458,6 +468,8 @@
               ],
               "answer_value_correct": true,
               "required_artifact_id": "ahacentre-mirasol-sitrep-29",
+              "acceptable_citations": null,
+              "matched_acceptable_citations": [],
               "cited_artifact_ids": [
                 "ahacentre-mirasol-sitrep-29"
               ],
@@ -473,6 +485,8 @@
               "observed_answer_values": [],
               "answer_value_correct": null,
               "required_artifact_id": null,
+              "acceptable_citations": null,
+              "matched_acceptable_citations": [],
               "cited_artifact_ids": [],
               "minimum_citation_correct": null,
               "grounded_recovery": false

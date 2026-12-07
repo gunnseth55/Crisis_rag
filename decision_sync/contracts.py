@@ -33,6 +33,7 @@ class Requirement:
     allowed_source_classes: tuple[str, ...] = ()
     valid_for_seconds: int | None = None
     context: dict[str, str] = field(default_factory=dict)
+    answer_label: str | None = None
 
 
 @dataclass(frozen=True)

@@ -80,17 +80,29 @@ def evaluate_question(
             results.append(RequirementResult(requirement.requirement_id, "stale" if stale_seen else "missing"))
 
     satisfied = [r for r in results if r.reason == "satisfied"]
+    requirement_by_id = {requirement.requirement_id: requirement for requirement in question.requirements}
+
+    def render_visible_values(selected_results: list[RequirementResult]) -> str | None:
+        labeled = []
+        for result in selected_results:
+            if not result.observation:
+                continue
+            label = requirement_by_id[result.requirement_id].answer_label
+            if label:
+                labeled.append(f"{label}: {result.observation.value}")
+        return "; ".join(labeled) + "." if labeled else None
+
     blocked = [r for r in satisfied if r.observation and r.observation.value.lower() in {"closed", "blocked", "unsafe", "unavailable", "false"}]
     complete = len(satisfied) == len(question.requirements)
 
     if question.rule == "any_blocking_fact" and blocked:
         status = "answered"
-        answer = "A cited source reports a blocking condition as of the stated time."
         selected = blocked
+        answer = render_visible_values(selected) or "A cited source reports a blocking condition as of the stated time."
     elif complete:
         status = "answered"
-        answer = "All declared requirements have verified evidence as of the stated time."
         selected = satisfied
+        answer = render_visible_values(selected) or "All declared requirements have verified evidence as of the stated time."
     else:
         status = "pending"
         unmet = [r.requirement_id for r in results if r.reason != "satisfied"]

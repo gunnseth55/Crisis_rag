@@ -24,7 +24,8 @@
             "ndrrmc_sitrep"
           ],
           "valid_for_seconds": null,
-          "context": {}
+          "context": {},
+          "answer_label": "Reported reopening time"
         }
       ]
     },

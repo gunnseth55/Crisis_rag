@@ -36,7 +36,8 @@
                 "ndrrmc_sitrep"
               ],
               "valid_for_seconds": null,
-              "context": {}
+              "context": {},
+              "answer_label": "Reported reopening time"
             }
           ]
         },
@@ -56,7 +57,8 @@
                 "ndrrmc_sitrep"
               ],
               "valid_for_seconds": 86400,
-              "context": {}
+              "context": {},
+              "answer_label": null
             }
           ]
         }
@@ -320,6 +322,8 @@
               "observed_answer_values": [],
               "answer_value_correct": null,
               "required_artifact_id": null,
+              "acceptable_citations": null,
+              "matched_acceptable_citations": [],
               "cited_artifact_ids": [],
               "minimum_citation_correct": null,
               "grounded_recovery": false
@@ -333,6 +337,8 @@
               "observed_answer_values": [],
               "answer_value_correct": null,
               "required_artifact_id": null,
+              "acceptable_citations": null,
+              "matched_acceptable_citations": [],
               "cited_artifact_ids": [],
               "minimum_citation_correct": null,
               "grounded_recovery": false
@@ -363,6 +369,8 @@
               "observed_answer_values": [],
               "answer_value_correct": null,
               "required_artifact_id": null,
+              "acceptable_citations": null,
+              "matched_acceptable_citations": [],
               "cited_artifact_ids": [],
               "minimum_citation_correct": null,
               "grounded_recovery": false
@@ -376,6 +384,8 @@
               "observed_answer_values": [],
               "answer_value_correct": null,
               "required_artifact_id": null,
+              "acceptable_citations": null,
+              "matched_acceptable_citations": [],
               "cited_artifact_ids": [],
               "minimum_citation_correct": null,
               "grounded_recovery": false
@@ -406,6 +416,8 @@
               "observed_answer_values": [],
               "answer_value_correct": null,
               "required_artifact_id": null,
+              "acceptable_citations": null,
+              "matched_acceptable_citations": [],
               "cited_artifact_ids": [],
               "minimum_citation_correct": null,
               "grounded_recovery": false
@@ -419,6 +431,8 @@
               "observed_answer_values": [],
               "answer_value_correct": null,
               "required_artifact_id": null,
+              "acceptable_citations": null,
+              "matched_acceptable_citations": [],
               "cited_artifact_ids": [],
               "minimum_citation_correct": null,
               "grounded_recovery": false

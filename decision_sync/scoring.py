@@ -34,9 +34,23 @@ def score_policy(policy_result: dict, annotations: dict) -> dict:
 
         required_artifact = record.get("minimum_source")
         citations = (actual or {}).get("citations", [])
-        citation_correct = (None if expected_status != "answered"
-                            else any(citation.get("artifact_id") == required_artifact
-                                     for citation in citations))
+        acceptable_citations = record.get("valid_citations")
+        citation_matches = []
+        if expected_status == "answered":
+            if acceptable_citations is not None:
+                citation_matches = [
+                    expected for expected in acceptable_citations
+                    if any(citation.get("artifact_id") == expected.get("artifact_id")
+                           and citation.get("version_id") == expected.get("version_id")
+                           and citation.get("locator") == expected.get("locator")
+                           for citation in citations)
+                ]
+                citation_correct = bool(citation_matches)
+            else:
+                citation_correct = any(citation.get("artifact_id") == required_artifact
+                                        for citation in citations)
+        else:
+            citation_correct = None
         grounded_recovery = (expected_status == "answered" and actual_status == "answered"
                              and value_correct and citation_correct)
         scored.append({
@@ -48,6 +62,11 @@ def score_policy(policy_result: dict, annotations: dict) -> dict:
             "observed_answer_values": actual_values,
             "answer_value_correct": value_correct,
             "required_artifact_id": required_artifact,
+            "acceptable_citations": acceptable_citations,
+            "matched_acceptable_citations": citation_matches,
+            "citation_match_rule": ("exact_artifact_id_version_id_and_locator"
+                                    if acceptable_citations is not None
+                                    else "artifact_id"),
             "cited_artifact_ids": sorted({c.get("artifact_id") for c in citations if c.get("artifact_id")}),
             "minimum_citation_correct": citation_correct,
             "grounded_recovery": grounded_recovery,
