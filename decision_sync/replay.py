@@ -55,6 +55,7 @@ class ReconnectReplay:
 
         remaining_catalog = [e for e in visible if e.artifact_id not in self.store.evidence_snapshot()[0]]
         stop_reason = "no_feasible_update"
+        selection_round = 0
         while remaining_catalog:
             unresolved = []
             for question in questions:
@@ -86,6 +87,21 @@ class ReconnectReplay:
             if not chosen:
                 stop_reason = "no_feasible_update"
                 break
+            selection_round += 1
+            self.events.append(ReplayEvent(
+                at, "policy_selected", ",".join(sorted(incidents)), self.policy.name,
+                details={
+                    "round": selection_round,
+                    "pending_question_ids": sorted(question.question_id for question, _ in unresolved),
+                    "unmet_requirement_ids": sorted({
+                        requirement.requirement_id
+                        for planning_question in planning_questions
+                        for requirement in planning_question.requirements
+                    }),
+                    "candidate_artifact_ids": sorted(entry.artifact_id for entry in candidates),
+                    "selected_artifact_ids": [entry.artifact_id for entry in chosen],
+                },
+            ))
             for position, entry in enumerate(chosen):
                 request = wire_bytes({"policy": self.policy.name, "action": "request", "ids": [entry.artifact_id]})
                 body, observations = payloads[entry.artifact_id]

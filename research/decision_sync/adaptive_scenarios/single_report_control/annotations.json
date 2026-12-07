@@ -1,0 +1,14 @@
+{
+  "dataset_id": "single_report_control-labels-v1",
+  "annotation_version": 1,
+  "protocol_version": 1,
+  "annotator_count": 0,
+  "records": [
+    {
+      "question_id": "q-single-complete",
+      "expected_status": "answered",
+      "expected_answer_value": "open",
+      "minimum_source": "complete-report"
+    }
+  ]
+}

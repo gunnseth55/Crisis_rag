@@ -1,0 +1,435 @@
+{
+  "run_type": "configured_replay",
+  "as_of": "2026-12-06T10:00:00Z",
+  "data_basis": "Constructed synthetic fixture. No real incident, knowledge base, training data, or model is used.",
+  "study": {
+    "scenario_id": "single_report_control",
+    "data_basis": "Constructed synthetic fixture. No real incident, knowledge base, training data, or model is used.",
+    "purpose": "Single-report control: one report alone contains all usable facts, so bundling should add no recovery.",
+    "fixture_generation": "python research/decision_sync/adaptive_scenarios/generate_fixtures.py"
+  },
+  "model_or_knowledge_base_used": false,
+  "interpretation": "This command evaluates supplied observations and catalog metadata; it does not query the RAG knowledge base or a language model.",
+  "scoring_basis": "Evaluator annotations are applied after replay; expected labels do not enter policy selection.",
+  "policy_definitions": {
+    "freshness_first": "Selects the newest affordable update, then reassesses.",
+    "adaptive_sequential": "Selects one update using currently unmet requirement coverage per byte, then reranks after reassessment.",
+    "singles_and_pairs": "Compares affordable single updates and pairs, prioritizing estimated completed questions per byte; partial coverage breaks ties."
+  },
+  "scenarios": {
+    "configured": {
+      "byte_cap": 1346,
+      "questions": [
+        {
+          "question_id": "q-single-complete",
+          "text": "Are Route 10 and Bridge 10 both open?",
+          "incident_id": "synthetic-adaptive-control-1",
+          "submitted_at": "2026-12-06T09:00:00Z",
+          "decision_rule": "all_requirements_satisfied",
+          "requirements": [
+            {
+              "requirement_id": "control-a",
+              "predicate": "lifeline_status",
+              "entity_id": "route-10",
+              "location": "north-district",
+              "allowed_source_classes": [
+                "synthetic_fixture"
+              ],
+              "valid_for_seconds": null,
+              "context": {}
+            },
+            {
+              "requirement_id": "control-b",
+              "predicate": "lifeline_status",
+              "entity_id": "bridge-10",
+              "location": "north-district",
+              "allowed_source_classes": [
+                "synthetic_fixture"
+              ],
+              "valid_for_seconds": null,
+              "context": {}
+            }
+          ]
+        }
+      ],
+      "outcome_by_question": {
+        "q-single-complete": {
+          "freshness_first": "answered",
+          "adaptive_sequential": "answered",
+          "singles_and_pairs": "answered"
+        }
+      },
+      "tied_questions": [
+        "q-single-complete"
+      ],
+      "recovery_count_by_policy": {
+        "freshness_first": 1,
+        "adaptive_sequential": 1,
+        "singles_and_pairs": 1
+      },
+      "joint_minus_adaptive_recoveries": 0,
+      "policies": {
+        "freshness_first": {
+          "bytes_used": 1341,
+          "byte_cap": 1346,
+          "stopping_reason": "all_questions_resolved",
+          "recovered_with_citations": [
+            "q-single-complete"
+          ],
+          "recovered_count": 1,
+          "transfers": [
+            {
+              "artifact_id": "complete-report",
+              "bytes": 585,
+              "request_bytes": 73,
+              "artifact_bytes": 512
+            }
+          ],
+          "selection_trace": [
+            {
+              "round": 1,
+              "pending_question_ids": [
+                "q-single-complete"
+              ],
+              "unmet_requirement_ids": [
+                "control-a",
+                "control-b"
+              ],
+              "candidate_artifact_ids": [
+                "complete-report",
+                "partial-report"
+              ],
+              "selected_artifact_ids": [
+                "complete-report"
+              ]
+            }
+          ],
+          "pending": [],
+          "question_results": {
+            "q-single-complete": {
+              "question": "Are Route 10 and Bridge 10 both open?",
+              "initial_status": "pending",
+              "final_status": "answered",
+              "answer": "All declared requirements have verified evidence as of the stated time.",
+              "requirements": [
+                {
+                  "requirement_id": "control-a",
+                  "status": "satisfied",
+                  "evidence": {
+                    "value": "open",
+                    "artifact_id": "complete-report",
+                    "version_id": "v1",
+                    "source_locator": "lifelines, Route 10"
+                  }
+                },
+                {
+                  "requirement_id": "control-b",
+                  "status": "satisfied",
+                  "evidence": {
+                    "value": "open",
+                    "artifact_id": "complete-report",
+                    "version_id": "v1",
+                    "source_locator": "lifelines, Bridge 10"
+                  }
+                }
+              ],
+              "citations": [
+                {
+                  "artifact_id": "complete-report",
+                  "locator": "lifelines, Route 10",
+                  "value": "open",
+                  "version_id": "v1"
+                },
+                {
+                  "artifact_id": "complete-report",
+                  "locator": "lifelines, Bridge 10",
+                  "value": "open",
+                  "version_id": "v1"
+                }
+              ],
+              "revision_count": 1
+            }
+          }
+        },
+        "adaptive_sequential": {
+          "bytes_used": 1345,
+          "byte_cap": 1346,
+          "stopping_reason": "all_questions_resolved",
+          "recovered_with_citations": [
+            "q-single-complete"
+          ],
+          "recovered_count": 1,
+          "transfers": [
+            {
+              "artifact_id": "complete-report",
+              "bytes": 589,
+              "request_bytes": 77,
+              "artifact_bytes": 512
+            }
+          ],
+          "selection_trace": [
+            {
+              "round": 1,
+              "pending_question_ids": [
+                "q-single-complete"
+              ],
+              "unmet_requirement_ids": [
+                "control-a",
+                "control-b"
+              ],
+              "candidate_artifact_ids": [
+                "complete-report",
+                "partial-report"
+              ],
+              "selected_artifact_ids": [
+                "complete-report"
+              ]
+            }
+          ],
+          "pending": [],
+          "question_results": {
+            "q-single-complete": {
+              "question": "Are Route 10 and Bridge 10 both open?",
+              "initial_status": "pending",
+              "final_status": "answered",
+              "answer": "All declared requirements have verified evidence as of the stated time.",
+              "requirements": [
+                {
+                  "requirement_id": "control-a",
+                  "status": "satisfied",
+                  "evidence": {
+                    "value": "open",
+                    "artifact_id": "complete-report",
+                    "version_id": "v1",
+                    "source_locator": "lifelines, Route 10"
+                  }
+                },
+                {
+                  "requirement_id": "control-b",
+                  "status": "satisfied",
+                  "evidence": {
+                    "value": "open",
+                    "artifact_id": "complete-report",
+                    "version_id": "v1",
+                    "source_locator": "lifelines, Bridge 10"
+                  }
+                }
+              ],
+              "citations": [
+                {
+                  "artifact_id": "complete-report",
+                  "locator": "lifelines, Route 10",
+                  "value": "open",
+                  "version_id": "v1"
+                },
+                {
+                  "artifact_id": "complete-report",
+                  "locator": "lifelines, Bridge 10",
+                  "value": "open",
+                  "version_id": "v1"
+                }
+              ],
+              "revision_count": 1
+            }
+          }
+        },
+        "singles_and_pairs": {
+          "bytes_used": 1343,
+          "byte_cap": 1346,
+          "stopping_reason": "all_questions_resolved",
+          "recovered_with_citations": [
+            "q-single-complete"
+          ],
+          "recovered_count": 1,
+          "transfers": [
+            {
+              "artifact_id": "complete-report",
+              "bytes": 587,
+              "request_bytes": 75,
+              "artifact_bytes": 512
+            }
+          ],
+          "selection_trace": [
+            {
+              "round": 1,
+              "pending_question_ids": [
+                "q-single-complete"
+              ],
+              "unmet_requirement_ids": [
+                "control-a",
+                "control-b"
+              ],
+              "candidate_artifact_ids": [
+                "complete-report",
+                "partial-report"
+              ],
+              "selected_artifact_ids": [
+                "complete-report"
+              ]
+            }
+          ],
+          "pending": [],
+          "question_results": {
+            "q-single-complete": {
+              "question": "Are Route 10 and Bridge 10 both open?",
+              "initial_status": "pending",
+              "final_status": "answered",
+              "answer": "All declared requirements have verified evidence as of the stated time.",
+              "requirements": [
+                {
+                  "requirement_id": "control-a",
+                  "status": "satisfied",
+                  "evidence": {
+                    "value": "open",
+                    "artifact_id": "complete-report",
+                    "version_id": "v1",
+                    "source_locator": "lifelines, Route 10"
+                  }
+                },
+                {
+                  "requirement_id": "control-b",
+                  "status": "satisfied",
+                  "evidence": {
+                    "value": "open",
+                    "artifact_id": "complete-report",
+                    "version_id": "v1",
+                    "source_locator": "lifelines, Bridge 10"
+                  }
+                }
+              ],
+              "citations": [
+                {
+                  "artifact_id": "complete-report",
+                  "locator": "lifelines, Route 10",
+                  "value": "open",
+                  "version_id": "v1"
+                },
+                {
+                  "artifact_id": "complete-report",
+                  "locator": "lifelines, Bridge 10",
+                  "value": "open",
+                  "version_id": "v1"
+                }
+              ],
+              "revision_count": 1
+            }
+          }
+        }
+      },
+      "annotation_scoring_by_policy": {
+        "freshness_first": {
+          "annotation_version": 1,
+          "protocol_version": 1,
+          "dataset_id": "single_report_control-labels-v1",
+          "annotator_count": 0,
+          "scored_question_count": 1,
+          "status_correct_count": 1,
+          "status_accuracy": 1.0,
+          "answered_precision": 1.0,
+          "answered_recall": 1.0,
+          "grounded_recovery_count": 1,
+          "gold_status_counts": {
+            "answered": 1
+          },
+          "results": [
+            {
+              "question_id": "q-single-complete",
+              "expected_status": "answered",
+              "actual_status": "answered",
+              "status_correct": true,
+              "expected_answer_value": "open",
+              "observed_answer_values": [
+                "open",
+                "open"
+              ],
+              "answer_value_correct": true,
+              "required_artifact_id": "complete-report",
+              "cited_artifact_ids": [
+                "complete-report"
+              ],
+              "minimum_citation_correct": true,
+              "grounded_recovery": true
+            }
+          ]
+        },
+        "adaptive_sequential": {
+          "annotation_version": 1,
+          "protocol_version": 1,
+          "dataset_id": "single_report_control-labels-v1",
+          "annotator_count": 0,
+          "scored_question_count": 1,
+          "status_correct_count": 1,
+          "status_accuracy": 1.0,
+          "answered_precision": 1.0,
+          "answered_recall": 1.0,
+          "grounded_recovery_count": 1,
+          "gold_status_counts": {
+            "answered": 1
+          },
+          "results": [
+            {
+              "question_id": "q-single-complete",
+              "expected_status": "answered",
+              "actual_status": "answered",
+              "status_correct": true,
+              "expected_answer_value": "open",
+              "observed_answer_values": [
+                "open",
+                "open"
+              ],
+              "answer_value_correct": true,
+              "required_artifact_id": "complete-report",
+              "cited_artifact_ids": [
+                "complete-report"
+              ],
+              "minimum_citation_correct": true,
+              "grounded_recovery": true
+            }
+          ]
+        },
+        "singles_and_pairs": {
+          "annotation_version": 1,
+          "protocol_version": 1,
+          "dataset_id": "single_report_control-labels-v1",
+          "annotator_count": 0,
+          "scored_question_count": 1,
+          "status_correct_count": 1,
+          "status_accuracy": 1.0,
+          "answered_precision": 1.0,
+          "answered_recall": 1.0,
+          "grounded_recovery_count": 1,
+          "gold_status_counts": {
+            "answered": 1
+          },
+          "results": [
+            {
+              "question_id": "q-single-complete",
+              "expected_status": "answered",
+              "actual_status": "answered",
+              "status_correct": true,
+              "expected_answer_value": "open",
+              "observed_answer_values": [
+                "open",
+                "open"
+              ],
+              "answer_value_correct": true,
+              "required_artifact_id": "complete-report",
+              "cited_artifact_ids": [
+                "complete-report"
+              ],
+              "minimum_citation_correct": true,
+              "grounded_recovery": true
+            }
+          ]
+        }
+      },
+      "annotation_dataset": {
+        "dataset_id": "single_report_control-labels-v1",
+        "annotation_version": 1,
+        "protocol_version": 1,
+        "annotator_count": 0,
+        "independent_review": null
+      }
+    }
+  }
+}

@@ -1,0 +1,245 @@
+{
+  "study": {
+    "scenario_id": "replan_after_verification",
+    "data_basis": "Constructed synthetic fixture. No real incident, knowledge base, training data, or model is used.",
+    "purpose": "Tests whether a first verified transfer removes already-satisfied needs so the policy changes its second report choice.",
+    "fixture_generation": "python research/decision_sync/adaptive_scenarios/generate_fixtures.py"
+  },
+  "as_of": "2026-12-06T10:00:00Z",
+  "byte_cap": 2360,
+  "questions": [
+    {
+      "question_id": "q-route-pair",
+      "incident_id": "synthetic-adaptive-window-2",
+      "text": "Are both Route A and Route B passable?",
+      "submitted_at": "2026-12-06T09:00:00Z",
+      "requirements": [
+        {
+          "requirement_id": "route-a",
+          "predicate": "route_status",
+          "entity_id": "route-a",
+          "location": "east-district",
+          "allowed_source_classes": [
+            "synthetic_fixture"
+          ],
+          "valid_for_seconds": null,
+          "context": {}
+        },
+        {
+          "requirement_id": "route-b",
+          "predicate": "route_status",
+          "entity_id": "route-b",
+          "location": "east-district",
+          "allowed_source_classes": [
+            "synthetic_fixture"
+          ],
+          "valid_for_seconds": null,
+          "context": {}
+        }
+      ],
+      "rule": "all_requirements_satisfied",
+      "valid_until": null,
+      "scope": {}
+    },
+    {
+      "question_id": "q-sector-pair",
+      "incident_id": "synthetic-adaptive-window-2",
+      "text": "Are both Sector C and Sector D operational?",
+      "submitted_at": "2026-12-06T09:00:00Z",
+      "requirements": [
+        {
+          "requirement_id": "sector-c",
+          "predicate": "sector_status",
+          "entity_id": "sector-c",
+          "location": "central-district",
+          "allowed_source_classes": [
+            "synthetic_fixture"
+          ],
+          "valid_for_seconds": null,
+          "context": {}
+        },
+        {
+          "requirement_id": "sector-d",
+          "predicate": "sector_status",
+          "entity_id": "sector-d",
+          "location": "central-district",
+          "allowed_source_classes": [
+            "synthetic_fixture"
+          ],
+          "valid_for_seconds": null,
+          "context": {}
+        }
+      ],
+      "rule": "all_requirements_satisfied",
+      "valid_until": null,
+      "scope": {}
+    }
+  ],
+  "artifacts": [
+    {
+      "content_path": "research/decision_sync/adaptive_scenarios/replan_after_verification/artifacts/report-c-final.bin",
+      "catalog": {
+        "artifact_id": "report-c-final",
+        "source_id": "report-c-final",
+        "version_id": "v1",
+        "incident_id": "synthetic-adaptive-window-2",
+        "available_at": "2026-12-06T09:00:00Z",
+        "source_class": "synthetic_fixture",
+        "size_bytes": 512,
+        "sha256": "8f4395bf6a494a4022e91dc4fb0528daa088c5d3a43cff3e929536917554712f",
+        "coverage": [
+          [
+            "sector_status",
+            "sector-d",
+            "central-district"
+          ]
+        ]
+      },
+      "observations": [
+        {
+          "artifact_id": "report-c-final",
+          "version_id": "v1",
+          "incident_id": "synthetic-adaptive-window-2",
+          "requirement_id": "sector-d",
+          "predicate": "sector_status",
+          "entity_id": "sector-d",
+          "location": "central-district",
+          "value": "operational",
+          "observed_at": "2026-12-06T09:00:00Z",
+          "source_class": "synthetic_fixture",
+          "source_locator": "facility table, Sector D",
+          "context": {}
+        }
+      ]
+    },
+    {
+      "content_path": "research/decision_sync/adaptive_scenarios/replan_after_verification/artifacts/report-a-multi.bin",
+      "catalog": {
+        "artifact_id": "report-a-multi",
+        "source_id": "report-a-multi",
+        "version_id": "v1",
+        "incident_id": "synthetic-adaptive-window-2",
+        "available_at": "2026-12-06T09:30:00Z",
+        "source_class": "synthetic_fixture",
+        "size_bytes": 512,
+        "sha256": "6dfbffd1d1af04d707347748fd3f81845da819e5153d974e159f78d850a2f1b3",
+        "coverage": [
+          [
+            "route_status",
+            "route-a",
+            "east-district"
+          ],
+          [
+            "route_status",
+            "route-b",
+            "east-district"
+          ],
+          [
+            "sector_status",
+            "sector-c",
+            "central-district"
+          ]
+        ]
+      },
+      "observations": [
+        {
+          "artifact_id": "report-a-multi",
+          "version_id": "v1",
+          "incident_id": "synthetic-adaptive-window-2",
+          "requirement_id": "route-a",
+          "predicate": "route_status",
+          "entity_id": "route-a",
+          "location": "east-district",
+          "value": "passable",
+          "observed_at": "2026-12-06T09:30:00Z",
+          "source_class": "synthetic_fixture",
+          "source_locator": "road table, Route A",
+          "context": {}
+        },
+        {
+          "artifact_id": "report-a-multi",
+          "version_id": "v1",
+          "incident_id": "synthetic-adaptive-window-2",
+          "requirement_id": "route-b",
+          "predicate": "route_status",
+          "entity_id": "route-b",
+          "location": "east-district",
+          "value": "passable",
+          "observed_at": "2026-12-06T09:30:00Z",
+          "source_class": "synthetic_fixture",
+          "source_locator": "road table, Route B",
+          "context": {}
+        },
+        {
+          "artifact_id": "report-a-multi",
+          "version_id": "v1",
+          "incident_id": "synthetic-adaptive-window-2",
+          "requirement_id": "sector-c",
+          "predicate": "sector_status",
+          "entity_id": "sector-c",
+          "location": "central-district",
+          "value": "operational",
+          "observed_at": "2026-12-06T09:30:00Z",
+          "source_class": "synthetic_fixture",
+          "source_locator": "facility table, Sector C",
+          "context": {}
+        }
+      ]
+    },
+    {
+      "content_path": "research/decision_sync/adaptive_scenarios/replan_after_verification/artifacts/report-b-newer.bin",
+      "catalog": {
+        "artifact_id": "report-b-newer",
+        "source_id": "report-b-newer",
+        "version_id": "v1",
+        "incident_id": "synthetic-adaptive-window-2",
+        "available_at": "2026-12-06T09:50:00Z",
+        "source_class": "synthetic_fixture",
+        "size_bytes": 512,
+        "sha256": "5a3c342e191be2b74b4a347b2a31ab5ddfa800e988fa196b5a9f72761a603642",
+        "coverage": [
+          [
+            "route_status",
+            "route-a",
+            "east-district"
+          ],
+          [
+            "sector_status",
+            "sector-c",
+            "central-district"
+          ]
+        ]
+      },
+      "observations": [
+        {
+          "artifact_id": "report-b-newer",
+          "version_id": "v1",
+          "incident_id": "synthetic-adaptive-window-2",
+          "requirement_id": "route-a",
+          "predicate": "route_status",
+          "entity_id": "route-a",
+          "location": "east-district",
+          "value": "passable",
+          "observed_at": "2026-12-06T09:50:00Z",
+          "source_class": "synthetic_fixture",
+          "source_locator": "road table, Route A",
+          "context": {}
+        },
+        {
+          "artifact_id": "report-b-newer",
+          "version_id": "v1",
+          "incident_id": "synthetic-adaptive-window-2",
+          "requirement_id": "sector-c",
+          "predicate": "sector_status",
+          "entity_id": "sector-c",
+          "location": "central-district",
+          "value": "operational",
+          "observed_at": "2026-12-06T09:50:00Z",
+          "source_class": "synthetic_fixture",
+          "source_locator": "facility table, Sector C",
+          "context": {}
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "study": {
+    "scenario_id": "no_resolving_report_control",
+    "data_basis": "Constructed synthetic fixture. No real incident, knowledge base, training data, or model is used.",
+    "purpose": "Unresolvable control: the required Bridge 22 fact is absent from every available file, so no download set can settle the question.",
+    "fixture_generation": "python research/decision_sync/adaptive_scenarios/generate_fixtures.py"
+  },
+  "as_of": "2026-12-06T10:00:00Z",
+  "byte_cap": 1916,
+  "questions": [
+    {
+      "question_id": "q-no-complete-evidence",
+      "incident_id": "synthetic-adaptive-control-2",
+      "text": "Are Road 22 and Bridge 22 both open?",
+      "submitted_at": "2026-12-06T09:00:00Z",
+      "requirements": [
+        {
+          "requirement_id": "known-fact",
+          "predicate": "road_status",
+          "entity_id": "road-22",
+          "location": "west-district",
+          "allowed_source_classes": [
+            "synthetic_fixture"
+          ],
+          "valid_for_seconds": null,
+          "context": {}
+        },
+        {
+          "requirement_id": "absent-fact",
+          "predicate": "bridge_status",
+          "entity_id": "bridge-22",
+          "location": "west-district",
+          "allowed_source_classes": [
+            "synthetic_fixture"
+          ],
+          "valid_for_seconds": null,
+          "context": {}
+        }
+      ],
+      "rule": "all_requirements_satisfied",
+      "valid_until": null,
+      "scope": {}
+    }
+  ],
+  "artifacts": [
+    {
+      "content_path": "research/decision_sync/adaptive_scenarios/no_resolving_report_control/artifacts/partial-known-report.bin",
+      "catalog": {
+        "artifact_id": "partial-known-report",
+        "source_id": "partial-known-report",
+        "version_id": "v1",
+        "incident_id": "synthetic-adaptive-control-2",
+        "available_at": "2026-12-06T09:15:00Z",
+        "source_class": "synthetic_fixture",
+        "size_bytes": 512,
+        "sha256": "d80d9229ef94434328dc09a81803ab4e5e5bd466e0e58e9e7dc57bfaf5b08922",
+        "coverage": [
+          [
+            "road_status",
+            "road-22",
+            "west-district"
+          ]
+        ]
+      },
+      "observations": [
+        {
+          "artifact_id": "partial-known-report",
+          "version_id": "v1",
+          "incident_id": "synthetic-adaptive-control-2",
+          "requirement_id": "known-fact",
+          "predicate": "road_status",
+          "entity_id": "road-22",
+          "location": "west-district",
+          "value": "open",
+          "observed_at": "2026-12-06T09:15:00Z",
+          "source_class": "synthetic_fixture",
+          "source_locator": "lifelines, Road 22",
+          "context": {}
+        }
+      ]
+    },
+    {
+      "content_path": "research/decision_sync/adaptive_scenarios/no_resolving_report_control/artifacts/newer-unrelated-report.bin",
+      "catalog": {
+        "artifact_id": "newer-unrelated-report",
+        "source_id": "newer-unrelated-report",
+        "version_id": "v1",
+        "incident_id": "synthetic-adaptive-control-2",
+        "available_at": "2026-12-06T09:45:00Z",
+        "source_class": "synthetic_fixture",
+        "size_bytes": 512,
+        "sha256": "080905da27088cf9dbd37ac6a5e18db3cd73ae99a299a2575c4941a2935ed211",
+        "coverage": [
+          [
+            "wind_status",
+            "station-3",
+            "west-district"
+          ]
+        ]
+      },
+      "observations": [
+        {
+          "artifact_id": "newer-unrelated-report",
+          "version_id": "v1",
+          "incident_id": "synthetic-adaptive-control-2",
+          "requirement_id": "unrelated-wind",
+          "predicate": "wind_status",
+          "entity_id": "station-3",
+          "location": "west-district",
+          "value": "high",
+          "observed_at": "2026-12-06T09:45:00Z",
+          "source_class": "synthetic_fixture",
+          "source_locator": "weather, station 3",
+          "context": {}
+        }
+      ]
+    }
+  ]
+}

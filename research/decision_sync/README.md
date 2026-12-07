@@ -11,6 +11,8 @@ This is a small source-grounded feasibility pilot, separate from `knowledge_base
 - `feasibility_screen.csv`: an initial hand-audited screen for meaningful transfer choices.
 - `evaluation_protocol_v1.md`: frozen rules for re-analysis of this Ramil pilot.
 - `independent_review_packet.md`: blind source-row review form for a second annotator.
+- `claim_criteria.md`: prospective rules for interpreting adaptive, joint-selection, tie, and synthetic-fixture results.
+- `adaptive_scenarios/`: two explicitly synthetic controlled cases for evidence-first selection and post-verification replanning, plus single-report and unresolvable controls. They are behavior checks, not added historical evidence.
 
 ## Run the historical pilot
 
@@ -28,6 +30,18 @@ python -m decision_sync.cli replay --config research/decision_sync/historical_pi
 ```
 
 The resulting `run.json` includes per-policy status accuracy, answered precision/recall, exact normalized answer-value checks, required-artifact citation checks, and grounded recovery count. Pending gold labels are scored on status only.
+
+## Controlled adaptive-selection behavior checks
+
+These synthetic cases isolate the two intended adaptive behaviors and log a per-round `selection_trace`:
+
+```powershell
+python research/decision_sync/adaptive_scenarios/generate_fixtures.py
+python -m decision_sync.cli replay --config research/decision_sync/adaptive_scenarios/evidence_over_freshness/replay.json --annotations research/decision_sync/adaptive_scenarios/evidence_over_freshness/annotations.json --output-dir runs/adaptive-evidence-over-freshness
+python -m decision_sync.cli replay --config research/decision_sync/adaptive_scenarios/replan_after_verification/replay.json --annotations research/decision_sync/adaptive_scenarios/replan_after_verification/annotations.json --output-dir runs/adaptive-replan-after-verification
+```
+
+See `adaptive_scenarios/README.md` for the expected policy choices and the synthetic-data limits.
 
 The byte cap is 1,100,000 application-layer bytes. The PDF is the transfer unit. Report #4 is too large for that window; reports #3 and #5 fit individually, but not together. Report #5 contains both the newly reported Junction Abbat-Guingin closure and the older Manglad bridge record.
 

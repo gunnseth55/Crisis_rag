@@ -1,0 +1,421 @@
+{
+  "run_type": "configured_replay",
+  "as_of": "2026-12-06T10:00:00Z",
+  "data_basis": "Constructed synthetic fixture. No real incident, knowledge base, training data, or model is used.",
+  "study": {
+    "scenario_id": "no_resolving_report_control",
+    "data_basis": "Constructed synthetic fixture. No real incident, knowledge base, training data, or model is used.",
+    "purpose": "Unresolvable control: the required Bridge 22 fact is absent from every available file, so no download set can settle the question.",
+    "fixture_generation": "python research/decision_sync/adaptive_scenarios/generate_fixtures.py"
+  },
+  "model_or_knowledge_base_used": false,
+  "interpretation": "This command evaluates supplied observations and catalog metadata; it does not query the RAG knowledge base or a language model.",
+  "scoring_basis": "Evaluator annotations are applied after replay; expected labels do not enter policy selection.",
+  "policy_definitions": {
+    "freshness_first": "Selects the newest affordable update, then reassesses.",
+    "adaptive_sequential": "Selects one update using currently unmet requirement coverage per byte, then reranks after reassessment.",
+    "singles_and_pairs": "Compares affordable single updates and pairs, prioritizing estimated completed questions per byte; partial coverage breaks ties."
+  },
+  "scenarios": {
+    "configured": {
+      "byte_cap": 1916,
+      "questions": [
+        {
+          "question_id": "q-no-complete-evidence",
+          "text": "Are Road 22 and Bridge 22 both open?",
+          "incident_id": "synthetic-adaptive-control-2",
+          "submitted_at": "2026-12-06T09:00:00Z",
+          "decision_rule": "all_requirements_satisfied",
+          "requirements": [
+            {
+              "requirement_id": "known-fact",
+              "predicate": "road_status",
+              "entity_id": "road-22",
+              "location": "west-district",
+              "allowed_source_classes": [
+                "synthetic_fixture"
+              ],
+              "valid_for_seconds": null,
+              "context": {}
+            },
+            {
+              "requirement_id": "absent-fact",
+              "predicate": "bridge_status",
+              "entity_id": "bridge-22",
+              "location": "west-district",
+              "allowed_source_classes": [
+                "synthetic_fixture"
+              ],
+              "valid_for_seconds": null,
+              "context": {}
+            }
+          ]
+        }
+      ],
+      "outcome_by_question": {
+        "q-no-complete-evidence": {
+          "freshness_first": "pending",
+          "adaptive_sequential": "pending",
+          "singles_and_pairs": "pending"
+        }
+      },
+      "tied_questions": [
+        "q-no-complete-evidence"
+      ],
+      "recovery_count_by_policy": {
+        "freshness_first": 0,
+        "adaptive_sequential": 0,
+        "singles_and_pairs": 0
+      },
+      "joint_minus_adaptive_recoveries": 0,
+      "policies": {
+        "freshness_first": {
+          "bytes_used": 1905,
+          "byte_cap": 1916,
+          "stopping_reason": "no_feasible_update",
+          "recovered_with_citations": [],
+          "recovered_count": 0,
+          "transfers": [
+            {
+              "artifact_id": "newer-unrelated-report",
+              "bytes": 592,
+              "request_bytes": 80,
+              "artifact_bytes": 512
+            },
+            {
+              "artifact_id": "partial-known-report",
+              "bytes": 590,
+              "request_bytes": 78,
+              "artifact_bytes": 512
+            }
+          ],
+          "selection_trace": [
+            {
+              "round": 1,
+              "pending_question_ids": [
+                "q-no-complete-evidence"
+              ],
+              "unmet_requirement_ids": [
+                "absent-fact",
+                "known-fact"
+              ],
+              "candidate_artifact_ids": [
+                "newer-unrelated-report",
+                "partial-known-report"
+              ],
+              "selected_artifact_ids": [
+                "newer-unrelated-report"
+              ]
+            },
+            {
+              "round": 2,
+              "pending_question_ids": [
+                "q-no-complete-evidence"
+              ],
+              "unmet_requirement_ids": [
+                "absent-fact",
+                "known-fact"
+              ],
+              "candidate_artifact_ids": [
+                "partial-known-report"
+              ],
+              "selected_artifact_ids": [
+                "partial-known-report"
+              ]
+            }
+          ],
+          "pending": [
+            "q-no-complete-evidence"
+          ],
+          "question_results": {
+            "q-no-complete-evidence": {
+              "question": "Are Road 22 and Bridge 22 both open?",
+              "initial_status": "pending",
+              "final_status": "pending",
+              "answer": "Evidence is incomplete; unresolved requirements: absent-fact",
+              "requirements": [
+                {
+                  "requirement_id": "known-fact",
+                  "status": "satisfied",
+                  "evidence": {
+                    "value": "open",
+                    "artifact_id": "partial-known-report",
+                    "version_id": "v1",
+                    "source_locator": "lifelines, Road 22"
+                  }
+                },
+                {
+                  "requirement_id": "absent-fact",
+                  "status": "missing",
+                  "evidence": null
+                }
+              ],
+              "citations": [
+                {
+                  "artifact_id": "partial-known-report",
+                  "locator": "lifelines, Road 22",
+                  "value": "open",
+                  "version_id": "v1"
+                }
+              ],
+              "revision_count": 2
+            }
+          }
+        },
+        "adaptive_sequential": {
+          "bytes_used": 1317,
+          "byte_cap": 1916,
+          "stopping_reason": "no_feasible_update",
+          "recovered_with_citations": [],
+          "recovered_count": 0,
+          "transfers": [
+            {
+              "artifact_id": "partial-known-report",
+              "bytes": 594,
+              "request_bytes": 82,
+              "artifact_bytes": 512
+            }
+          ],
+          "selection_trace": [
+            {
+              "round": 1,
+              "pending_question_ids": [
+                "q-no-complete-evidence"
+              ],
+              "unmet_requirement_ids": [
+                "absent-fact",
+                "known-fact"
+              ],
+              "candidate_artifact_ids": [
+                "newer-unrelated-report",
+                "partial-known-report"
+              ],
+              "selected_artifact_ids": [
+                "partial-known-report"
+              ]
+            }
+          ],
+          "pending": [
+            "q-no-complete-evidence"
+          ],
+          "question_results": {
+            "q-no-complete-evidence": {
+              "question": "Are Road 22 and Bridge 22 both open?",
+              "initial_status": "pending",
+              "final_status": "pending",
+              "answer": "Evidence is incomplete; unresolved requirements: absent-fact",
+              "requirements": [
+                {
+                  "requirement_id": "known-fact",
+                  "status": "satisfied",
+                  "evidence": {
+                    "value": "open",
+                    "artifact_id": "partial-known-report",
+                    "version_id": "v1",
+                    "source_locator": "lifelines, Road 22"
+                  }
+                },
+                {
+                  "requirement_id": "absent-fact",
+                  "status": "missing",
+                  "evidence": null
+                }
+              ],
+              "citations": [
+                {
+                  "artifact_id": "partial-known-report",
+                  "locator": "lifelines, Road 22",
+                  "value": "open",
+                  "version_id": "v1"
+                }
+              ],
+              "revision_count": 1
+            }
+          }
+        },
+        "singles_and_pairs": {
+          "bytes_used": 1315,
+          "byte_cap": 1916,
+          "stopping_reason": "no_feasible_update",
+          "recovered_with_citations": [],
+          "recovered_count": 0,
+          "transfers": [
+            {
+              "artifact_id": "partial-known-report",
+              "bytes": 592,
+              "request_bytes": 80,
+              "artifact_bytes": 512
+            }
+          ],
+          "selection_trace": [
+            {
+              "round": 1,
+              "pending_question_ids": [
+                "q-no-complete-evidence"
+              ],
+              "unmet_requirement_ids": [
+                "absent-fact",
+                "known-fact"
+              ],
+              "candidate_artifact_ids": [
+                "newer-unrelated-report",
+                "partial-known-report"
+              ],
+              "selected_artifact_ids": [
+                "partial-known-report"
+              ]
+            }
+          ],
+          "pending": [
+            "q-no-complete-evidence"
+          ],
+          "question_results": {
+            "q-no-complete-evidence": {
+              "question": "Are Road 22 and Bridge 22 both open?",
+              "initial_status": "pending",
+              "final_status": "pending",
+              "answer": "Evidence is incomplete; unresolved requirements: absent-fact",
+              "requirements": [
+                {
+                  "requirement_id": "known-fact",
+                  "status": "satisfied",
+                  "evidence": {
+                    "value": "open",
+                    "artifact_id": "partial-known-report",
+                    "version_id": "v1",
+                    "source_locator": "lifelines, Road 22"
+                  }
+                },
+                {
+                  "requirement_id": "absent-fact",
+                  "status": "missing",
+                  "evidence": null
+                }
+              ],
+              "citations": [
+                {
+                  "artifact_id": "partial-known-report",
+                  "locator": "lifelines, Road 22",
+                  "value": "open",
+                  "version_id": "v1"
+                }
+              ],
+              "revision_count": 1
+            }
+          }
+        }
+      },
+      "annotation_scoring_by_policy": {
+        "freshness_first": {
+          "annotation_version": 1,
+          "protocol_version": 1,
+          "dataset_id": "no_resolving_report_control-labels-v1",
+          "annotator_count": 0,
+          "scored_question_count": 1,
+          "status_correct_count": 1,
+          "status_accuracy": 1.0,
+          "answered_precision": null,
+          "answered_recall": null,
+          "grounded_recovery_count": 0,
+          "gold_status_counts": {
+            "pending": 1
+          },
+          "results": [
+            {
+              "question_id": "q-no-complete-evidence",
+              "expected_status": "pending",
+              "actual_status": "pending",
+              "status_correct": true,
+              "expected_answer_value": null,
+              "observed_answer_values": [
+                "open"
+              ],
+              "answer_value_correct": null,
+              "required_artifact_id": null,
+              "cited_artifact_ids": [
+                "partial-known-report"
+              ],
+              "minimum_citation_correct": null,
+              "grounded_recovery": false
+            }
+          ]
+        },
+        "adaptive_sequential": {
+          "annotation_version": 1,
+          "protocol_version": 1,
+          "dataset_id": "no_resolving_report_control-labels-v1",
+          "annotator_count": 0,
+          "scored_question_count": 1,
+          "status_correct_count": 1,
+          "status_accuracy": 1.0,
+          "answered_precision": null,
+          "answered_recall": null,
+          "grounded_recovery_count": 0,
+          "gold_status_counts": {
+            "pending": 1
+          },
+          "results": [
+            {
+              "question_id": "q-no-complete-evidence",
+              "expected_status": "pending",
+              "actual_status": "pending",
+              "status_correct": true,
+              "expected_answer_value": null,
+              "observed_answer_values": [
+                "open"
+              ],
+              "answer_value_correct": null,
+              "required_artifact_id": null,
+              "cited_artifact_ids": [
+                "partial-known-report"
+              ],
+              "minimum_citation_correct": null,
+              "grounded_recovery": false
+            }
+          ]
+        },
+        "singles_and_pairs": {
+          "annotation_version": 1,
+          "protocol_version": 1,
+          "dataset_id": "no_resolving_report_control-labels-v1",
+          "annotator_count": 0,
+          "scored_question_count": 1,
+          "status_correct_count": 1,
+          "status_accuracy": 1.0,
+          "answered_precision": null,
+          "answered_recall": null,
+          "grounded_recovery_count": 0,
+          "gold_status_counts": {
+            "pending": 1
+          },
+          "results": [
+            {
+              "question_id": "q-no-complete-evidence",
+              "expected_status": "pending",
+              "actual_status": "pending",
+              "status_correct": true,
+              "expected_answer_value": null,
+              "observed_answer_values": [
+                "open"
+              ],
+              "answer_value_correct": null,
+              "required_artifact_id": null,
+              "cited_artifact_ids": [
+                "partial-known-report"
+              ],
+              "minimum_citation_correct": null,
+              "grounded_recovery": false
+            }
+          ]
+        }
+      },
+      "annotation_dataset": {
+        "dataset_id": "no_resolving_report_control-labels-v1",
+        "annotation_version": 1,
+        "protocol_version": 1,
+        "annotator_count": 0,
+        "independent_review": null
+      }
+    }
+  }
+}

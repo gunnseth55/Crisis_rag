@@ -43,7 +43,9 @@ class AdaptiveSequential(UpdatePolicy):
     name = "adaptive_sequential"
 
     def choose(self, candidates, questions, remaining):
-        feasible = [entry for entry in candidates if _transfer_cost(entry, self.name) <= remaining]
+        feasible = [entry for entry in candidates
+                    if _transfer_cost(entry, self.name) <= remaining
+                    and matching_requirements(entry, questions)]
         if not feasible:
             return []
         return [max(feasible, key=lambda e: (
@@ -57,10 +59,12 @@ class SinglesAndPairs(UpdatePolicy):
     shortlist_limit = 12
 
     def choose(self, candidates, questions, remaining):
-        ranked = sorted(candidates, key=lambda e: (
+        ranked = sorted((entry for entry in candidates if matching_requirements(entry, questions)), key=lambda e: (
             -len(matching_requirements(e, questions)) / max(1, _transfer_cost(e, self.name)),
             e.artifact_id,
         ))[:self.shortlist_limit]
+        if not ranked:
+            return []
         bundles = [(entry,) for entry in ranked]
         bundles.extend(combinations(ranked, 2))
         feasible = [bundle for bundle in bundles

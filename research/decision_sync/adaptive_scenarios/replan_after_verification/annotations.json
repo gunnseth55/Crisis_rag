@@ -1,0 +1,20 @@
+{
+  "dataset_id": "replan_after_verification-labels-v1",
+  "annotation_version": 1,
+  "protocol_version": 1,
+  "annotator_count": 0,
+  "records": [
+    {
+      "question_id": "q-route-pair",
+      "expected_status": "answered",
+      "expected_answer_value": "passable",
+      "minimum_source": "report-a-multi"
+    },
+    {
+      "question_id": "q-sector-pair",
+      "expected_status": "answered",
+      "expected_answer_value": "operational",
+      "minimum_source": "report-c-final"
+    }
+  ]
+}

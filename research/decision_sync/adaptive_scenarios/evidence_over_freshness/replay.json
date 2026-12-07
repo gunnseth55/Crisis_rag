@@ -1,0 +1,108 @@
+{
+  "study": {
+    "scenario_id": "evidence_over_freshness",
+    "data_basis": "Constructed synthetic fixture. No real incident, knowledge base, training data, or model is used.",
+    "purpose": "Tests whether evidence need can beat freshness when the byte cap allows only one of two individually affordable reports.",
+    "fixture_generation": "python research/decision_sync/adaptive_scenarios/generate_fixtures.py"
+  },
+  "as_of": "2026-12-06T10:00:00Z",
+  "byte_cap": 1269,
+  "questions": [
+    {
+      "question_id": "q-bridge-17",
+      "incident_id": "synthetic-adaptive-window-1",
+      "text": "Does the evidence show Bridge 17 open at the reconnect time?",
+      "submitted_at": "2026-12-06T09:00:00Z",
+      "requirements": [
+        {
+          "requirement_id": "bridge-17-open",
+          "predicate": "bridge_status",
+          "entity_id": "bridge-17",
+          "location": "north-road",
+          "allowed_source_classes": [
+            "synthetic_fixture"
+          ],
+          "valid_for_seconds": null,
+          "context": {}
+        }
+      ],
+      "rule": "all_requirements_satisfied",
+      "valid_until": null,
+      "scope": {}
+    }
+  ],
+  "artifacts": [
+    {
+      "content_path": "research/decision_sync/adaptive_scenarios/evidence_over_freshness/artifacts/older-evidence.bin",
+      "catalog": {
+        "artifact_id": "older-evidence",
+        "source_id": "older-evidence",
+        "version_id": "v1",
+        "incident_id": "synthetic-adaptive-window-1",
+        "available_at": "2026-12-06T08:30:00Z",
+        "source_class": "synthetic_fixture",
+        "size_bytes": 512,
+        "sha256": "1c0a82951cce1977af34780056de4039fc24b60b422e163876db71971aeb376c",
+        "coverage": [
+          [
+            "bridge_status",
+            "bridge-17",
+            "north-road"
+          ]
+        ]
+      },
+      "observations": [
+        {
+          "artifact_id": "older-evidence",
+          "version_id": "v1",
+          "incident_id": "synthetic-adaptive-window-1",
+          "requirement_id": "bridge-17-open",
+          "predicate": "bridge_status",
+          "entity_id": "bridge-17",
+          "location": "north-road",
+          "value": "open",
+          "observed_at": "2026-12-06T08:30:00Z",
+          "source_class": "synthetic_fixture",
+          "source_locator": "bridge table, row 17",
+          "context": {}
+        }
+      ]
+    },
+    {
+      "content_path": "research/decision_sync/adaptive_scenarios/evidence_over_freshness/artifacts/newer-decoy.bin",
+      "catalog": {
+        "artifact_id": "newer-decoy",
+        "source_id": "newer-decoy",
+        "version_id": "v1",
+        "incident_id": "synthetic-adaptive-window-1",
+        "available_at": "2026-12-06T09:45:00Z",
+        "source_class": "synthetic_fixture",
+        "size_bytes": 512,
+        "sha256": "445602d64727d71539905daea49e8ad77d9e6fd7b1a7014de944925004219fd1",
+        "coverage": [
+          [
+            "rainfall",
+            "gauge-2",
+            "north-road"
+          ]
+        ]
+      },
+      "observations": [
+        {
+          "artifact_id": "newer-decoy",
+          "version_id": "v1",
+          "incident_id": "synthetic-adaptive-window-1",
+          "requirement_id": "unrelated-rainfall",
+          "predicate": "rainfall",
+          "entity_id": "gauge-2",
+          "location": "north-road",
+          "value": "heavy",
+          "observed_at": "2026-12-06T09:45:00Z",
+          "source_class": "synthetic_fixture",
+          "source_locator": "weather table, row 2",
+          "context": {}
+        }
+      ]
+    }
+  ]
+}

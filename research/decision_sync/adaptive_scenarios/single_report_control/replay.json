@@ -1,0 +1,138 @@
+{
+  "study": {
+    "scenario_id": "single_report_control",
+    "data_basis": "Constructed synthetic fixture. No real incident, knowledge base, training data, or model is used.",
+    "purpose": "Single-report control: one report alone contains all usable facts, so bundling should add no recovery.",
+    "fixture_generation": "python research/decision_sync/adaptive_scenarios/generate_fixtures.py"
+  },
+  "as_of": "2026-12-06T10:00:00Z",
+  "byte_cap": 1346,
+  "questions": [
+    {
+      "question_id": "q-single-complete",
+      "incident_id": "synthetic-adaptive-control-1",
+      "text": "Are Route 10 and Bridge 10 both open?",
+      "submitted_at": "2026-12-06T09:00:00Z",
+      "requirements": [
+        {
+          "requirement_id": "control-a",
+          "predicate": "lifeline_status",
+          "entity_id": "route-10",
+          "location": "north-district",
+          "allowed_source_classes": [
+            "synthetic_fixture"
+          ],
+          "valid_for_seconds": null,
+          "context": {}
+        },
+        {
+          "requirement_id": "control-b",
+          "predicate": "lifeline_status",
+          "entity_id": "bridge-10",
+          "location": "north-district",
+          "allowed_source_classes": [
+            "synthetic_fixture"
+          ],
+          "valid_for_seconds": null,
+          "context": {}
+        }
+      ],
+      "rule": "all_requirements_satisfied",
+      "valid_until": null,
+      "scope": {}
+    }
+  ],
+  "artifacts": [
+    {
+      "content_path": "research/decision_sync/adaptive_scenarios/single_report_control/artifacts/partial-report.bin",
+      "catalog": {
+        "artifact_id": "partial-report",
+        "source_id": "partial-report",
+        "version_id": "v1",
+        "incident_id": "synthetic-adaptive-control-1",
+        "available_at": "2026-12-06T09:15:00Z",
+        "source_class": "synthetic_fixture",
+        "size_bytes": 512,
+        "sha256": "1d2c4cd81052cd8be654eb6ab280be7d58721496aa4f5d59f56bdc33a391a70a",
+        "coverage": [
+          [
+            "lifeline_status",
+            "route-10",
+            "north-district"
+          ]
+        ]
+      },
+      "observations": [
+        {
+          "artifact_id": "partial-report",
+          "version_id": "v1",
+          "incident_id": "synthetic-adaptive-control-1",
+          "requirement_id": "control-a",
+          "predicate": "lifeline_status",
+          "entity_id": "route-10",
+          "location": "north-district",
+          "value": "open",
+          "observed_at": "2026-12-06T09:15:00Z",
+          "source_class": "synthetic_fixture",
+          "source_locator": "lifelines, Route 10",
+          "context": {}
+        }
+      ]
+    },
+    {
+      "content_path": "research/decision_sync/adaptive_scenarios/single_report_control/artifacts/complete-report.bin",
+      "catalog": {
+        "artifact_id": "complete-report",
+        "source_id": "complete-report",
+        "version_id": "v1",
+        "incident_id": "synthetic-adaptive-control-1",
+        "available_at": "2026-12-06T09:45:00Z",
+        "source_class": "synthetic_fixture",
+        "size_bytes": 512,
+        "sha256": "f3058b71481f7d8eae6251738cefc3e0d4d779111d3f44d89c4aa11fb99f05f6",
+        "coverage": [
+          [
+            "lifeline_status",
+            "bridge-10",
+            "north-district"
+          ],
+          [
+            "lifeline_status",
+            "route-10",
+            "north-district"
+          ]
+        ]
+      },
+      "observations": [
+        {
+          "artifact_id": "complete-report",
+          "version_id": "v1",
+          "incident_id": "synthetic-adaptive-control-1",
+          "requirement_id": "control-a",
+          "predicate": "lifeline_status",
+          "entity_id": "route-10",
+          "location": "north-district",
+          "value": "open",
+          "observed_at": "2026-12-06T09:45:00Z",
+          "source_class": "synthetic_fixture",
+          "source_locator": "lifelines, Route 10",
+          "context": {}
+        },
+        {
+          "artifact_id": "complete-report",
+          "version_id": "v1",
+          "incident_id": "synthetic-adaptive-control-1",
+          "requirement_id": "control-b",
+          "predicate": "lifeline_status",
+          "entity_id": "bridge-10",
+          "location": "north-district",
+          "value": "open",
+          "observed_at": "2026-12-06T09:45:00Z",
+          "source_class": "synthetic_fixture",
+          "source_locator": "lifelines, Bridge 10",
+          "context": {}
+        }
+      ]
+    }
+  ]
+}

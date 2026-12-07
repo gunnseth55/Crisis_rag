@@ -133,10 +133,12 @@ def _summarize_policy(result: dict, questions_by_id: dict[str, Question]) -> dic
                   "request_bytes": event["details"]["request_bytes"],
                   "artifact_bytes": event["details"]["artifact_bytes"]}
                  for event in result.get("events", []) if event["event_type"] == "artifact_transferred"]
+    selection_trace = [event["details"] for event in result.get("events", [])
+                       if event["event_type"] == "policy_selected"]
     return {"bytes_used": result["bytes_used"], "byte_cap": result["byte_cap"],
             "stopping_reason": result["stopping_reason"], "recovered_with_citations": recovered,
             "recovered_count": len(recovered),
-            "transfers": transfers,
+            "transfers": transfers, "selection_trace": selection_trace,
             "pending": sorted(qid for qid, decision in final.items() if decision["status"] == "pending"),
             "question_results": readable_results}
 
@@ -186,7 +188,7 @@ def _run(output_dir: Path, cap_override: int | None):
     return run
 
 
-def _load_replay_config(config_path: Path) -> tuple[str, list[Question], list[CatalogEntry], dict, int]:
+def _load_replay_config(config_path: Path) -> tuple[str, list[Question], list[CatalogEntry], dict, int, dict]:
     raw = json.loads(config_path.read_text(encoding="utf-8"))
     questions = []
     for q in raw["questions"]:
@@ -199,7 +201,7 @@ def _load_replay_config(config_path: Path) -> tuple[str, list[Question], list[Ca
         observations = [Observation(**obs) for obs in item.get("observations", [])]
         entries.append(entry)
         payloads[entry.artifact_id] = (content, observations)
-    return raw["as_of"], questions, entries, payloads, int(raw["byte_cap"])
+    return raw["as_of"], questions, entries, payloads, int(raw["byte_cap"]), raw.get("study", {})
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -236,7 +238,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"Full replay written to {out / 'run.json'}")
         return 0
     if args.command == "replay":
-        at, questions, catalog, payloads, cap = _load_replay_config(Path(args.config))
+        at, questions, catalog, payloads, cap, study = _load_replay_config(Path(args.config))
         out.mkdir(parents=True, exist_ok=True)
         results = {}
         question_map = {q.question_id: q for q in questions}
@@ -259,7 +261,8 @@ def main(argv: list[str] | None = None) -> int:
         recovery_counts = {name: result["recovered_count"] for name, result in results.items()}
         tied_questions = sorted(qid for qid, values in outcomes.items() if len(set(values.values())) == 1)
         run = {"run_type": "configured_replay", "as_of": at,
-               "data_basis": "Configured replay data supplied by the user.",
+               "data_basis": study.get("data_basis", "Configured replay data supplied by the user."),
+               **({"study": study} if study else {}),
                "model_or_knowledge_base_used": False,
                "interpretation": "This command evaluates supplied observations and catalog metadata; it does not query the RAG knowledge base or a language model.",
                "scoring_basis": ("Evaluator annotations are applied after replay; expected labels do not enter policy selection."
@@ -298,7 +301,8 @@ def main(argv: list[str] | None = None) -> int:
                           "policies": {name: {"bytes_used": value["bytes_used"],
                                               "recovered_count": value["recovered_count"],
                                               "recovered_with_citations": value["recovered_with_citations"],
-                                              "transfers": value["transfers"], "pending": value["pending"]}
+                                              "transfers": value["transfers"], "pending": value["pending"],
+                                              "selection_trace": value.get("selection_trace", [])}
                                        for name, value in item["policies"].items()}}
                for scenario, item in run["scenarios"].items()}
     print(json.dumps(compact, indent=2))
