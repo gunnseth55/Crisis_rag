@@ -60,8 +60,16 @@ def render_decision_sync_replay() -> None:
     byte_cap = st.number_input(
         "Shared byte cap", min_value=0, max_value=12_000_000,
         value=default_cap, step=100_000, format="%d",
-        help="All three policies receive this same cap. The cap includes the catalog and request bodies.",
+        help="The cap includes the catalog, request bodies, and transferred PDFs.",
     )
+    policy_options = {
+        "Compare all policies": "all",
+        "Freshness first": "freshness_first",
+        "Adaptive sequential": "adaptive_sequential",
+        "Singles and pairs": "singles_and_pairs",
+    }
+    policy_label = st.selectbox("Update policy", list(policy_options))
+    policy_selection = policy_options[policy_label]
     st.dataframe([
         {"Report": entry["artifact_id"], "Available at": entry["available_at"],
          "PDF bytes": entry["size_bytes"],
@@ -73,16 +81,23 @@ def render_decision_sync_replay() -> None:
         "The #29 shared window is the scored comparison. Earlier horizons are shown for "
         "reassessment, but are not scored against the #29 labels."
     )
-    if st.button("Run all three policies", type="primary"):
-        with st.spinner("Replaying the same window and cap for each policy…"):
+    button_label = "Compare all policies" if policy_selection == "all" else "Simulate reconnect"
+    if st.button(button_label, type="primary"):
+        with st.spinner(f"Replaying {policy_label.lower()} under the selected cap…"):
             try:
-                st.session_state["decision_sync_result"] = run_comparison(snapshot_label, int(byte_cap))
-                st.session_state["decision_sync_result_key"] = (snapshot_label, int(byte_cap))
+                st.session_state["decision_sync_result"] = run_comparison(
+                    snapshot_label, int(byte_cap), policy_selection
+                )
+                st.session_state["decision_sync_result_key"] = (
+                    snapshot_label, int(byte_cap), policy_selection
+                )
             except Exception as exc:
                 st.error(f"Replay could not complete: {exc}")
 
     result = st.session_state.get("decision_sync_result")
-    if not result or st.session_state.get("decision_sync_result_key") != (snapshot_label, int(byte_cap)):
+    if not result or st.session_state.get("decision_sync_result_key") != (
+        snapshot_label, int(byte_cap), policy_selection
+    ):
         return
 
     policy_rows = []
@@ -98,7 +113,7 @@ def render_decision_sync_replay() -> None:
                 if result["annotation_scores"] else "not scored"
             ),
         })
-    st.subheader("Policy comparison")
+    st.subheader("Policy comparison" if len(policy_rows) > 1 else "Selected policy result")
     st.dataframe(policy_rows, use_container_width=True, hide_index=True)
 
     if result["annotation_scores"]:
@@ -107,7 +122,7 @@ def render_decision_sync_replay() -> None:
         st.caption("No snapshot-specific annotations are applied at this earlier horizon.")
 
     for name, policy in result["policies"].items():
-        with st.expander(name, expanded=(name == "adaptive_sequential")):
+        with st.expander(name, expanded=True):
             for question_id, answer in policy["question_results"].items():
                 st.markdown(f"**{answer['question']}**")
                 st.write(f"Status: **{answer['final_status']}** · {answer['answer']}")

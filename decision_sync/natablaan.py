@@ -230,21 +230,33 @@ def preview_snapshot(snapshot_label: str) -> dict:
     }
 
 
-def run_comparison(snapshot_label: str, byte_cap: int) -> dict:
-    """Replay all policies under one cap, then apply annotations after selection."""
+def run_comparison(
+    snapshot_label: str,
+    byte_cap: int,
+    policy_selection: str = "all",
+) -> dict:
+    """Replay a selected policy or all policies, then apply labels after selection."""
     artifact_id = SNAPSHOTS[snapshot_label]
     as_of, catalog, payloads = _build_available(artifact_id)
     annotations_path = CASE_DIR / "annotations_shared_window.json"
     annotations = json.loads(annotations_path.read_text(encoding="utf-8"))
     question_map = {question.question_id: question for question in QUESTIONS}
     policy_results: dict[str, dict] = {}
+    if policy_selection == "all":
+        selected_policies = POLICIES
+    else:
+        selected_policies = tuple(
+            policy_type for policy_type in POLICIES if policy_type.name == policy_selection
+        )
+        if not selected_policies:
+            raise ValueError(f"Unknown policy selection: {policy_selection}")
 
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     # Each click gets fresh stores; retries and concurrent sessions cannot reuse old evidence.
     with _RUN_LOCK:
         run_dir = DATA_DIR / uuid4().hex
         run_dir.mkdir(parents=True, exist_ok=False)
-        for policy_type in POLICIES:
+        for policy_type in selected_policies:
             store = DecisionStore(run_dir / f"{policy_type.name}.sqlite3")
             run = partial(
                 ReconnectReplay(store, policy_type()).run_window,
@@ -261,6 +273,7 @@ def run_comparison(snapshot_label: str, byte_cap: int) -> dict:
                          if snapshot_label == "SitRep #29 (shared window)" else None)
     return {
         "snapshot": snapshot_label,
+        "policy_selection": policy_selection,
         "as_of": as_of,
         "byte_cap": int(byte_cap),
         "catalog": [
