@@ -1,0 +1,45 @@
+{
+  "dataset_id": "tc-kristine-leon-ndrrmc-repeated-observation-source-set-v1",
+  "incident": "Combined Effects of TCs Kristine and Leon (2024)",
+  "publisher": "National Disaster Risk Reduction and Management Council (NDRRMC)",
+  "host_archive": "AHA Centre ADInet",
+  "timezone": "Asia/Manila (PHT, UTC+08:00)",
+  "files": [
+    {
+      "artifact_id": "ndrrmc-kristine-leon-sitrep-29",
+      "filename": "knowledge_base/ndrrmc_kristine_leon_sitrep_29_2024.pdf",
+      "source_url": "https://adinet.ahacentre.org/assets/uploads/supported_doc/20241105-SitRep_No._29_for_Combined_Effects_of_TCs_KRISTINE_and_LEON_2024.pdf",
+      "report_as_of_local": "2024-11-05T08:00:00+08:00",
+      "pdf_pages": 835,
+      "bytes": 9368168,
+      "sha256": "01CC0B77A2F756C05045172303EE56481F461B8898D71CBCA4BF49A0DCF902B2",
+      "evidence_locator": {
+        "pdf_page": 188,
+        "row": "Rizal — Rizal-Sto. Tomas Overflow Bridge",
+        "status": "PATV - PASSABLE ALL TYPES VEHICLES",
+        "reported_passable_local": "2024-10-25T16:00:00+08:00",
+        "reported_not_passable_local": "2024-10-24T09:30:00+08:00",
+        "remarks": "Flooded"
+      }
+    },
+    {
+      "artifact_id": "ndrrmc-kristine-leon-sitrep-35",
+      "filename": "knowledge_base/ndrrmc_kristine_leon_sitrep_35_2024.pdf",
+      "source_url": "https://adinet.ahacentre.org/assets/uploads/supported_doc/20241111-SitRep_No_35_for_Combined_Effects_of_TCs_KRISTINE_and_LEON_2024-%281%29.pdf",
+      "archive_filename_date": "2024-11-11",
+      "report_as_of_local": "2024-11-10T08:00:00+08:00",
+      "pdf_pages": 840,
+      "bytes": 9552061,
+      "sha256": "B4F8A7F0C095538A97C845F72A7C39E327A42C36D9ED7CA133BED597960097A9",
+      "evidence_locator": {
+        "pdf_page": 191,
+        "row": "Rizal — Rizal-Sto. Tomas Overflow Bridge",
+        "status": "PATV - PASSABLE ALL TYPES VEHICLES",
+        "reported_passable_local": "2024-10-25T16:00:00+08:00",
+        "reported_not_passable_local": "2024-10-24T09:30:00+08:00",
+        "remarks": "Flooded"
+      }
+    }
+  ],
+  "screening_status": "Source documents and repeated row verified locally; not yet an adaptive-selection fixture."
+}

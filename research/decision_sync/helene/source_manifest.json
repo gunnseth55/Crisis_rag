@@ -1,0 +1,39 @@
+{
+  "dataset_id": "ncdot-hurricane-helene-cross-format-source-set-v1",
+  "incident": "Hurricane Helene in North Carolina (2024)",
+  "publisher": "North Carolina Department of Transportation (NCDOT)",
+  "collected_on": "2026-12-08",
+  "timezone": "Source timestamps are UTC in the incident history layer; advisory dates retain the displayed local date.",
+  "files": [
+    {
+      "artifact_id": "ncdot-helene-special-alert-history",
+      "filename": "knowledge_base/ncdot_hurricane_helene_special_alert_history_2024.pdf",
+      "source_url": "https://www.ncdot.gov/TIMS/Helene%20Special%20Alerts%20and%20Affected%20Areas%20Final_.pdf",
+      "bytes": 715685,
+      "sha256": "26644C69264526488E2DCEBD493A5F3C491466B4FB76EB41B382F4404A24D0EF",
+      "pdf_pages": 6,
+      "coverage": "Dated DriveNC special alert messages from 2024-09-27 through 2024-12-11"
+    },
+    {
+      "artifact_id": "ncdot-helene-incident-history-readable",
+      "filename": "knowledge_base/ncdot_hurricane_helene_incident_history_2024.md",
+      "source_url": "https://services.arcgis.com/NuWFvHYDMVmmxMeM/ArcGIS/rest/services/NCDOT_TIMSIncidentsHistory/FeatureServer/0/query",
+      "query": "EventName LIKE '%Helene%'",
+      "record_count": 1612,
+      "bytes": 363212,
+      "sha256": "26DD1B9145B79FF63CC05A88A459BD88ADC344BB4B7A5F85077692DF0984C9C9",
+      "timestamp_semantics": "Preserves source StartDateTime and EndDateTime fields as archive timestamps; EndDateTime is not annotated as expected or confirmed reopening without additional source verification."
+    },
+    {
+      "artifact_id": "ncdot-helene-incident-history-raw-snapshot",
+      "filename": "source_docs/ncdot_helene_incident_history_snapshot_2026-12-08.json",
+      "source_url": "https://services.arcgis.com/NuWFvHYDMVmmxMeM/ArcGIS/rest/services/NCDOT_TIMSIncidentsHistory/FeatureServer/0/query",
+      "query": "EventName LIKE '%Helene%'",
+      "record_count": 1612,
+      "bytes": 1574861,
+      "sha256": "7D14A2C892C8A03B97D366A24490E1C2921EE162D31C8389E420FD22A450B52D",
+      "return_geometry": false
+    }
+  ],
+  "scope_limit": "The DriveNC PDF is the dated special-alert history, not a collection of every row-level advisory. Missing incident rows do not establish an open road; NCDOT warned some closures were absent while affected areas could not report."
+}

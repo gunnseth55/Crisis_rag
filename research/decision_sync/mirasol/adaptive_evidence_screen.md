@@ -7,7 +7,7 @@ No qualifying adaptive-sequential versus freshness-first case was confirmed in t
 ## Reviewed candidate: Natablaan K0344+990
 
 - SitRep #10 (as of 24 Sep 2025 06:00 PHT) records NPATV; not-passable report time 22 Sep 2025 08:00 PHT. Locator: printed p. 51/141 (PDF p. 54).
-- SitRep #17 (as of 26 Sep 2025 06:00 PHT) records PATV; passable time 23 Sep 2025 07:00 PHT; remarks say water subsided at that time. Locator: printed p. 69/230 (PDF p. 73).
+- SitRep #17 (as of 26 Sep 2025 06:00 PHT) records PATV; passable time 23 Sep 2025 07:00 PHT; remarks say water subsided at that time. Locator: printed p. 69/230 (PDF p. 72). The local PDF page number was corrected after checking the exact source page.
 - SitRep #29 (as of 29 Sep 2025 06:00 PHT) repeats the same passable time and remarks. Locator: printed p. 117/390 (PDF p. 120).
 - The reopening observation is 71 hours old at #17's as-of horizon and 143 hours old at #29's. It answers the question "What reopening time was reported?" as a historical fact, but fails the 24-hour rule for current passability at both horizons. #29 does not refresh the observation by repeating it.
 

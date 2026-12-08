@@ -40,6 +40,100 @@ def load_sync_manager(db_path: str) -> SyncManager:
     return manager
 
 
+def render_decision_sync_replay() -> None:
+    """Show the model-free, byte-capped historical replay beside the chat app."""
+    from decision_sync.natablaan import SNAPSHOTS, preview_snapshot, run_comparison
+
+    st.title("Historical decision-sync replay")
+    st.caption("Natablaan road-status reassessment across NDRRMC SitReps #10, #17, and #29.")
+    st.info(
+        "This page replays the policy engine against the saved report PDFs. The shared byte cap "
+        "counts the catalog, request JSON, and transferred PDF bytes. It does not cap ordinary "
+        "chat or the background sync button. No language model or vector search is used here."
+    )
+
+    snapshot_label = st.selectbox("Report availability horizon", list(SNAPSHOTS))
+    preview = preview_snapshot(snapshot_label)
+    st.caption(f"As of: {preview['as_of']} · Catalog transfer: {preview['catalog_bytes']:,} bytes")
+
+    default_cap = 3_500_000
+    byte_cap = st.number_input(
+        "Shared byte cap", min_value=0, max_value=12_000_000,
+        value=default_cap, step=100_000, format="%d",
+        help="All three policies receive this same cap. The cap includes the catalog and request bodies.",
+    )
+    st.dataframe([
+        {"Report": entry["artifact_id"], "Available at": entry["available_at"],
+         "PDF bytes": entry["size_bytes"],
+         "Coverage hints": ", ".join(item[0] for item in entry["coverage"])}
+        for entry in preview["entries"]
+    ], use_container_width=True, hide_index=True)
+
+    st.caption(
+        "The #29 shared window is the scored comparison. Earlier horizons are shown for "
+        "reassessment, but are not scored against the #29 labels."
+    )
+    if st.button("Run all three policies", type="primary"):
+        with st.spinner("Replaying the same window and cap for each policy…"):
+            try:
+                st.session_state["decision_sync_result"] = run_comparison(snapshot_label, int(byte_cap))
+                st.session_state["decision_sync_result_key"] = (snapshot_label, int(byte_cap))
+            except Exception as exc:
+                st.error(f"Replay could not complete: {exc}")
+
+    result = st.session_state.get("decision_sync_result")
+    if not result or st.session_state.get("decision_sync_result_key") != (snapshot_label, int(byte_cap)):
+        return
+
+    policy_rows = []
+    for name, policy in result["policies"].items():
+        transfers = ", ".join(item["artifact_id"] for item in policy["transfers"]) or "none"
+        policy_rows.append({
+            "Policy": name,
+            "Bytes used": f"{policy['bytes_used']:,}",
+            "Cap remaining": f"{max(0, result['byte_cap'] - policy['bytes_used']):,}",
+            "Transferred reports": transfers,
+            "Grounded recoveries": (
+                result["annotation_scores"][name]["grounded_recovery_count"]
+                if result["annotation_scores"] else "not scored"
+            ),
+        })
+    st.subheader("Policy comparison")
+    st.dataframe(policy_rows, use_container_width=True, hide_index=True)
+
+    if result["annotation_scores"]:
+        st.caption("Grounded recovery requires the expected answer value and an accepted artifact/version/row citation.")
+    else:
+        st.caption("No snapshot-specific annotations are applied at this earlier horizon.")
+
+    for name, policy in result["policies"].items():
+        with st.expander(name, expanded=(name == "adaptive_sequential")):
+            for question_id, answer in policy["question_results"].items():
+                st.markdown(f"**{answer['question']}**")
+                st.write(f"Status: **{answer['final_status']}** · {answer['answer']}")
+                for requirement in answer["requirements"]:
+                    evidence = requirement.get("evidence")
+                    value = evidence["value"] if evidence else "No eligible evidence"
+                    st.write(f"{requirement['requirement_id']}: {requirement['status']} — {value}")
+                if answer["citations"]:
+                    st.write("Citations:")
+                    for citation in answer["citations"]:
+                        st.caption(
+                            f"{citation['artifact_id']} · {citation['version_id']} · "
+                            f"{citation['locator']}"
+                        )
+            st.write("Selection rounds:")
+            st.json(policy["selection_trace"])
+            st.write("Transfers:")
+            st.json(policy["transfers"])
+
+
+workspace_view = st.sidebar.radio("Workspace", ("Crisis assistant", "Decision-sync replay"))
+if workspace_view == "Decision-sync replay":
+    render_decision_sync_replay()
+    st.stop()
+
+
 #sidebar
 with st.sidebar:
     st.header("Setup")

@@ -87,7 +87,7 @@
           "value": "2025-09-23 07:00 PHT",
           "observed_at": "2025-09-22T23:00:00Z",
           "source_class": "ndrrmc_sitrep",
-          "source_locator": "SitRep #17, Page 69/230 (PDF p. 73), Roads and Bridges table, K0344+990 row; passable 23 September 2025 07:00; remarks: Water Subsided as of September 23, 2025, 7:00 AM",
+          "source_locator": "SitRep #17, Page 69/230 (PDF p. 72), Roads and Bridges table, K0344+990 row; passable 23 September 2025 07:00; remarks: Water Subsided as of September 23, 2025, 7:00 AM",
           "context": {}
         },
         {
@@ -101,7 +101,7 @@
           "value": "PATV - PASSABLE ALL TYPES VEHICLES",
           "observed_at": "2025-09-22T23:00:00Z",
           "source_class": "ndrrmc_sitrep",
-          "source_locator": "SitRep #17, Page 69/230 (PDF p. 73), Roads and Bridges table, Natablaan K0344+990 row",
+          "source_locator": "SitRep #17, Page 69/230 (PDF p. 72), Roads and Bridges table, Natablaan K0344+990 row",
           "context": {}
         }
       ]

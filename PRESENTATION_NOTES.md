@@ -205,6 +205,12 @@ C:\Users\gunn\models\Phi-3-mini-4k-instruct-q4.gguf
 
 Keep the database path as `data/lancedb`, then load the assistant.
 
+To inspect the byte-capped historical comparison, choose **Decision-sync replay**
+in the sidebar. Select a Natablaan report horizon, set the shared cap, and run
+the three policies. SitRep #29's shared window is the scored comparison; the
+earlier horizons are descriptive reassessment views. This replay uses the saved
+report PDFs and does not limit chat or background-sync downloads.
+
 CLI alternative:
 
 ```powershell
