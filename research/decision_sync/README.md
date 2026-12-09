@@ -8,8 +8,11 @@ This is a small source-grounded feasibility pilot, separate from `knowledge_base
 - `source_manifest.json`: source URL, report timestamp, UTC conversion, local file size, SHA-256, extraction details, and table locators.
 - `historical_pilot.json`: two manually normalized road-status questions and their candidate evidence observations. It runs through the same replay CLI as the synthetic fixture.
 - `annotations.json`: evaluator-side expected statuses and citations, kept separate from catalog metadata and policy inputs.
+- `kristine_leon/`: reviewed two-report replay fixture for repeated observations, exact citation flexibility, and stale-status deferral.
+- `historical_policy_separator_screen_v1.md`: source screen for a real older-resolver/newer-decoy policy comparison; no qualifying case was found in the reviewed local sources.
 - `feasibility_screen.csv`: an initial hand-audited screen for meaningful transfer choices.
-- `evaluation_protocol_v1.md`: frozen rules for re-analysis of this Ramil pilot.
+- `evaluation_protocol_v1.md`: archived original Ramil scoring rules; superseded for pooling.
+- `evaluation_protocol_v2.md`: current Ramil protocol, requiring exact artifact, version, and row-locator citation matches.
 - `independent_review_packet.md`: blind source-row review form for a second annotator.
 - `claim_criteria.md`: prospective rules for interpreting adaptive, joint-selection, tie, and synthetic-fixture results.
 - `adaptive_scenarios/`: two explicitly synthetic controlled cases for evidence-first selection and post-verification replanning, plus single-report and unresolvable controls. They are behavior checks, not added historical evidence.
@@ -29,7 +32,7 @@ To score the replay against the evaluator labels after all policies finish (labe
 python -m decision_sync.cli replay --config research/decision_sync/historical_pilot.json --annotations research/decision_sync/annotations.json --output-dir runs/ramil-historical-scored
 ```
 
-The resulting `run.json` includes per-policy status accuracy, answered precision/recall, exact normalized answer-value checks, required-artifact citation checks, and grounded recovery count. Pending gold labels are scored on status only.
+The resulting `run.json` includes per-policy status accuracy, answered precision/recall, normalized answer-value checks, exact artifact/version/row-locator citation checks, and grounded recovery count. Pending gold labels are scored on status only. The current annotations remain single-annotator pending a blind second review; do not pool these scores yet. Rerun the replay after the review and any adjudication.
 
 ## Mirasol Natablaan reassessment
 
@@ -53,6 +56,6 @@ The byte cap is 1,100,000 application-layer bytes. The PDF is the transfer unit.
 
 This is a manually extracted, single-incident pilot, not a validated benchmark. The report “as of” time is used as an availability-time proxy because the actual public posting time was not established. Each road row also has its own “date reported”; those values are retained as observation times. A 24-hour freshness window is a provisional pilot choice, not a safety standard. It makes the older Manglad row stale at the replay time while the newer Junction Abbat-Guingin row remains eligible. It must be frozen or changed before any final evaluation and disclosed.
 
-The first screen finds real named-segment evidence and a natural constrained-transfer decision, but no evidence yet that two independent report files are needed together to answer one question. In these snapshots, the latest report contains both target rows. This Ramil set can test real-source ingestion, citation, staleness, and single-update selection; by itself it does not support a claim that joint selection beats adaptive sequential retrieval. Keep pair selection as a controlled experiment unless a broader screen finds genuine complementary artifacts. The current re-analysis uses the frozen rules in `evaluation_protocol_v1.md`; the remaining human step is the independent review packet.
+The first screen finds real named-segment evidence and a natural constrained-transfer decision, but no evidence yet that two independent report files are needed together to answer one question. In these snapshots, the latest report contains both target rows. This Ramil set can test real-source ingestion, citation, staleness, and single-update selection; by itself it does not support a claim that joint selection beats adaptive sequential retrieval. Keep pair selection as a controlled experiment unless a broader screen finds genuine complementary artifacts. Protocol v2 is current; a blind second review and rerun with exact citation scoring remain required before pooling.
 
 Redistribution terms for these PDFs were not established during collection. They are retained locally for analysis; confirm permission before publishing or redistributing them. No personal casualty details are copied into derived records.

@@ -38,20 +38,28 @@ class ReconnectReplay:
         visible = sorted((e for e in catalog if utc_datetime(e.available_at) <= now),
                          key=lambda e: (e.available_at, e.artifact_id))
         catalog_wire = wire_bytes([asdict(e) for e in visible])
-        used = len(catalog_wire)
-        self.events = [ReplayEvent(at, "catalog_received", questions[0].incident_id if questions else "",
-                                   self.policy.name, bytes_delta=used,
-                                   details={"entries": len(visible), "catalog_bytes": used})]
-        if used > byte_cap:
-            return {"policy": self.policy.name, "bytes_used": used, "byte_cap": byte_cap,
-                    "stopping_reason": "catalog_exceeds_budget", "decisions": [], "events": self.events}
-
+        catalog_cost = len(catalog_wire)
+        catalog_fits = catalog_cost <= byte_cap
+        used = catalog_cost if catalog_fits else 0
+        self.events = [ReplayEvent(
+            at, "catalog_received" if catalog_fits else "catalog_rejected",
+            questions[0].incident_id if questions else "", self.policy.name,
+            bytes_delta=used,
+            details={"entries": len(visible), "catalog_bytes": catalog_cost,
+                     **({} if catalog_fits else {"reason": "catalog_exceeds_budget"})},
+        )]
         for question in questions:
             self.store.save_question(question)
             current_catalog, current_observations = self.store.evidence_snapshot()
             result = evaluate_question(question, current_observations, current_catalog, at,
                                        self.store.next_revision(question.question_id))
             self.store.record_decision(result)
+
+        if not catalog_fits:
+            return {"policy": self.policy.name, "bytes_used": used, "byte_cap": byte_cap,
+                    "stopping_reason": "catalog_exceeds_budget",
+                    "decisions": {q.question_id: self.store.decisions(q.question_id) for q in questions},
+                    "events": [asdict(event) for event in self.events]}
 
         remaining_catalog = [e for e in visible if e.artifact_id not in self.store.evidence_snapshot()[0]]
         stop_reason = "no_feasible_update"

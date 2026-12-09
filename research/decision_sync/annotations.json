@@ -1,9 +1,9 @@
 {
   "dataset_id": "tc-ramil-ndrrmc-road-status-pilot-v1",
-  "annotation_version": 1,
-  "protocol_version": 1,
+  "annotation_version": 2,
+  "protocol_version": 2,
   "annotator_count": 1,
-  "independent_review": "Not yet completed; disclose single-annotator pilot until a second reviewer checks it.",
+  "independent_review": "Pending blind second reviewer. Assistant source-page cross-check completed after viewing v1 labels; this is not an independent blind review. Do not pool scores until reviewer packet is completed and any disagreements are adjudicated.",
   "freshness_rule": {
     "predicate": "road_passability",
     "valid_for_seconds": 86400,
@@ -24,6 +24,13 @@
         {"requirement_id": "manglad-passability", "predicate": "road_passability", "entity_id": "Manglad Overflow Bridge", "location": "Maddela, Quirino", "valid_for_seconds": 86400}
       ],
       "minimum_source": "ndrrmc-ramil-sitrep-05",
+      "valid_citations": [
+        {
+          "artifact_id": "ndrrmc-ramil-sitrep-05",
+          "version_id": "sitrep-05-asof-2025-10-21-0600-pht",
+          "locator": "SitRep #5, printed p. 13/44 (PDF p. 14), Roads and Bridges table, Maddela row"
+        }
+      ],
       "citation": {"printed_page": "13/44", "pdf_page": 14, "table": "Roads and Bridges as of 21 October 2025 06:00", "row": "Maddela — Manglad Overflow Bridge; NPATV; not-passable report time 19 October 2025 09:20"}
     },
     {
@@ -39,6 +46,13 @@
         {"requirement_id": "junction-abbat-guingin-passability", "predicate": "road_passability", "entity_id": "Junction Abbat-Guingin", "location": "Wasid, Nagtipunan, Quirino", "valid_for_seconds": 86400}
       ],
       "minimum_source": "ndrrmc-ramil-sitrep-05",
+      "valid_citations": [
+        {
+          "artifact_id": "ndrrmc-ramil-sitrep-05",
+          "version_id": "sitrep-05-asof-2025-10-21-0600-pht",
+          "locator": "SitRep #5, printed p. 14/44 (PDF p. 15), Roads and Bridges table, Wasid row; remarks: due to rockfall"
+        }
+      ],
       "citation": {"printed_page": "14/44", "pdf_page": 15, "table": "Roads and Bridges as of 21 October 2025 06:00", "row": "Wasid — Junction Abbat-Guingin; NPATV; 20 October 2025 07:58; due to rockfall"}
     }
   ]

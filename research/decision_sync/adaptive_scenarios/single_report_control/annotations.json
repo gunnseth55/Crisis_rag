@@ -8,7 +8,19 @@
       "question_id": "q-single-complete",
       "expected_status": "answered",
       "expected_answer_value": "open",
-      "minimum_source": "complete-report"
+      "minimum_source": "complete-report",
+      "valid_citations": [
+        {
+          "artifact_id": "complete-report",
+          "version_id": "v1",
+          "locator": "lifelines, Route 10"
+        },
+        {
+          "artifact_id": "complete-report",
+          "version_id": "v1",
+          "locator": "lifelines, Bridge 10"
+        }
+      ]
     }
   ]
 }

@@ -35,6 +35,13 @@
         }
       ],
       "minimum_source": "ahacentre-mirasol-sitrep-29",
+      "valid_citations": [
+        {
+          "artifact_id": "ahacentre-mirasol-sitrep-29",
+          "version_id": "sitrep-29-asof-2025-09-28T22:00:00Z",
+          "locator": "SitRep #29, Page 117/390 (PDF p. 120), Roads and Bridges table, K0344+990 row; passable 23 September 2025 07:00; remarks: Water Subsided as of September 23, 2025, 7:00 AM"
+        }
+      ],
       "citation": {
         "printed_page": "117/390",
         "pdf_page": 120,

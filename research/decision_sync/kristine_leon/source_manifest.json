@@ -41,5 +41,5 @@
       }
     }
   ],
-  "screening_status": "Source documents and repeated row verified locally; not yet an adaptive-selection fixture."
+  "screening_status": "Source documents and repeated row independently reviewed; machine-readable repeated-observation replay fixture added. This case does not separate answer-recovery policies."
 }

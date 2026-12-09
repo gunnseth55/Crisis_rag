@@ -1,5 +1,7 @@
 # Decision-sync evaluation protocol v1
 
+> Superseded for pooled scoring by `evaluation_protocol_v2.md`, which requires exact artifact/version/row citation matches. Protocol v1 is retained to document the original pilot scoring rule.
+
 **Scope:** fixed re-analysis of the two-question TC Ramil pilot only. This is not a crisis-safety freshness standard, a general benchmark, or a model-answer evaluation.
 
 ## Frozen replay conditions

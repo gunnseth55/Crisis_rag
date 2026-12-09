@@ -8,13 +8,32 @@
       "question_id": "q-route-pair",
       "expected_status": "answered",
       "expected_answer_value": "passable",
-      "minimum_source": "report-a-multi"
+      "minimum_source": "report-a-multi",
+      "valid_citations": [
+        {
+          "artifact_id": "report-a-multi",
+          "version_id": "v1",
+          "locator": "road table, Route A"
+        },
+        {
+          "artifact_id": "report-a-multi",
+          "version_id": "v1",
+          "locator": "road table, Route B"
+        }
+      ]
     },
     {
       "question_id": "q-sector-pair",
       "expected_status": "answered",
       "expected_answer_value": "operational",
-      "minimum_source": "report-c-final"
+      "minimum_source": "report-c-final",
+      "valid_citations": [
+        {
+          "artifact_id": "report-c-final",
+          "version_id": "v1",
+          "locator": "facility table, Sector D"
+        }
+      ]
     }
   ]
 }

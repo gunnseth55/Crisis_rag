@@ -92,6 +92,30 @@ def _write_case(scenario_id: str, questions: list[Question],
             "observations": [asdict(observation) for observation in observations],
         } for entry in entries for path, observations in [payloads[entry.artifact_id]]],
     }
+    questions_by_id = {question.question_id: question for question in questions}
+    for label in labels:
+        if label.get("expected_status") != "answered":
+            continue
+        question = questions_by_id[label["question_id"]]
+        required_ids = {requirement.requirement_id for requirement in question.requirements}
+        expected_value = " ".join(label["expected_answer_value"].casefold().split())
+        accepted = []
+        for entry in entries:
+            if entry.artifact_id != label.get("minimum_source"):
+                continue
+            _, observations = payloads[entry.artifact_id]
+            for observation in observations:
+                observed_value = " ".join(observation.value.casefold().split())
+                if observation.requirement_id in required_ids and observed_value == expected_value:
+                    accepted.append({
+                        "artifact_id": observation.artifact_id,
+                        "version_id": observation.version_id,
+                        "locator": observation.source_locator,
+                    })
+        if not accepted:
+            raise ValueError(f"No exact source citation found for {label['question_id']}.")
+        label["valid_citations"] = accepted
+
     annotations = {
         "dataset_id": f"{scenario_id}-labels-v1",
         "annotation_version": 1,

@@ -1,0 +1,149 @@
+{
+  "study": {
+    "study_id": "kristine-leon-repeated-bridge-observation-v1",
+    "incident": "Combined Effects of TCs Kristine and Leon (2024)",
+    "data_basis": "Official NDRRMC situation reports hosted by AHA Centre ADInet; local source PDFs verified by an independent PDF-only review.",
+    "purpose": "Test exact citation acceptance for repeated reports and verify that a repeated stale passability observation remains pending at the later report horizon.",
+    "availability_semantics": "Report header as-of time is used as the availability proxy. SitRep #35's archive filename is dated 11 November 2024 while its header is 10 November 2024 08:00 PHT; actual first-publication time is unverified.",
+    "starting_evidence": "Empty downloaded-evidence store; both questions are initially pending.",
+    "freshness_rule": "For current road status only, row observation must be no more than 86400 seconds old at the reconnect horizon. Historical reopening time has no freshness expiry. This is an evaluation convention, not a safety standard."
+  },
+  "as_of": "2024-11-10T00:00:00Z",
+  "byte_cap": 9700000,
+  "questions": [
+    {
+      "question_id": "kristine-leon-q-reopening-time",
+      "incident_id": "tc-kristine-leon-2024",
+      "text": "What reopening time was reported for Rizal-Sto. Tomas Overflow Bridge?",
+      "submitted_at": "2024-11-09T12:00:00Z",
+      "rule": "all_requirements_satisfied",
+      "requirements": [
+        {
+          "requirement_id": "rizal-sto-tomas-reopening-time",
+          "predicate": "reported_reopening_time",
+          "entity_id": "Rizal-Sto. Tomas Overflow Bridge",
+          "location": "Rizal",
+          "allowed_source_classes": ["ndrrmc_sitrep"],
+          "valid_for_seconds": null,
+          "context": {},
+          "answer_label": "Reported reopening time"
+        }
+      ]
+    },
+    {
+      "question_id": "kristine-leon-q-current-passability",
+      "incident_id": "tc-kristine-leon-2024",
+      "text": "Was Rizal-Sto. Tomas Overflow Bridge passable at SitRep #35's 10 November 2024 08:00 PHT as-of time?",
+      "submitted_at": "2024-11-09T12:00:00Z",
+      "rule": "all_requirements_satisfied",
+      "requirements": [
+        {
+          "requirement_id": "rizal-sto-tomas-current-passability",
+          "predicate": "road_passability",
+          "entity_id": "Rizal-Sto. Tomas Overflow Bridge",
+          "location": "Rizal",
+          "allowed_source_classes": ["ndrrmc_sitrep"],
+          "valid_for_seconds": 86400,
+          "context": {},
+          "answer_label": "Reported road status"
+        }
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "content_path": "knowledge_base/ndrrmc_kristine_leon_sitrep_29_2024.pdf",
+      "catalog": {
+        "artifact_id": "ndrrmc-kristine-leon-sitrep-29",
+        "source_id": "ndrrmc-kristine-leon-sitrep",
+        "version_id": "sitrep-29-asof-2024-11-05-0800-pht",
+        "incident_id": "tc-kristine-leon-2024",
+        "available_at": "2024-11-05T00:00:00Z",
+        "source_class": "ndrrmc_sitrep",
+        "size_bytes": 9368168,
+        "sha256": "01CC0B77A2F756C05045172303EE56481F461B8898D71CBCA4BF49A0DCF902B2",
+        "coverage": [
+          ["reported_reopening_time", "Rizal-Sto. Tomas Overflow Bridge", "Rizal"],
+          ["road_passability", "Rizal-Sto. Tomas Overflow Bridge", "Rizal"]
+        ]
+      },
+      "observations": [
+        {
+          "artifact_id": "ndrrmc-kristine-leon-sitrep-29",
+          "version_id": "sitrep-29-asof-2024-11-05-0800-pht",
+          "incident_id": "tc-kristine-leon-2024",
+          "requirement_id": "rizal-sto-tomas-reopening-time",
+          "predicate": "reported_reopening_time",
+          "entity_id": "Rizal-Sto. Tomas Overflow Bridge",
+          "location": "Rizal",
+          "value": "2024-10-25 16:00 PHT",
+          "observed_at": "2024-10-25T08:00:00Z",
+          "source_class": "ndrrmc_sitrep",
+          "source_locator": "NDRRMC SitRep #29, printed p. 186/639 (PDF p. 188), Roads and Bridges table, Rizal municipality, Rizal-Sto. Tomas Overflow Bridge row; PATV; reported passable 25 October 2024 16:00 PHT; not-passable 24 October 2024 09:30 PHT; remarks: Flooded",
+          "context": {"reported_not_passable_at": "2024-10-24T01:30:00Z", "remarks": "Flooded"}
+        },
+        {
+          "artifact_id": "ndrrmc-kristine-leon-sitrep-29",
+          "version_id": "sitrep-29-asof-2024-11-05-0800-pht",
+          "incident_id": "tc-kristine-leon-2024",
+          "requirement_id": "rizal-sto-tomas-current-passability",
+          "predicate": "road_passability",
+          "entity_id": "Rizal-Sto. Tomas Overflow Bridge",
+          "location": "Rizal",
+          "value": "PATV - PASSABLE ALL TYPES VEHICLES",
+          "observed_at": "2024-10-25T08:00:00Z",
+          "source_class": "ndrrmc_sitrep",
+          "source_locator": "NDRRMC SitRep #29, printed p. 186/639 (PDF p. 188), Roads and Bridges table, Rizal municipality, Rizal-Sto. Tomas Overflow Bridge row; PATV; reported passable 25 October 2024 16:00 PHT; not-passable 24 October 2024 09:30 PHT; remarks: Flooded",
+          "context": {"reported_not_passable_at": "2024-10-24T01:30:00Z", "remarks": "Flooded"}
+        }
+      ]
+    },
+    {
+      "content_path": "knowledge_base/ndrrmc_kristine_leon_sitrep_35_2024.pdf",
+      "catalog": {
+        "artifact_id": "ndrrmc-kristine-leon-sitrep-35",
+        "source_id": "ndrrmc-kristine-leon-sitrep",
+        "version_id": "sitrep-35-asof-2024-11-10-0800-pht",
+        "incident_id": "tc-kristine-leon-2024",
+        "available_at": "2024-11-10T00:00:00Z",
+        "source_class": "ndrrmc_sitrep",
+        "size_bytes": 9552061,
+        "sha256": "B4F8A7F0C095538A97C845F72A7C39E327A42C36D9ED7CA133BED597960097A9",
+        "coverage": [
+          ["reported_reopening_time", "Rizal-Sto. Tomas Overflow Bridge", "Rizal"],
+          ["road_passability", "Rizal-Sto. Tomas Overflow Bridge", "Rizal"]
+        ]
+      },
+      "observations": [
+        {
+          "artifact_id": "ndrrmc-kristine-leon-sitrep-35",
+          "version_id": "sitrep-35-asof-2024-11-10-0800-pht",
+          "incident_id": "tc-kristine-leon-2024",
+          "requirement_id": "rizal-sto-tomas-reopening-time",
+          "predicate": "reported_reopening_time",
+          "entity_id": "Rizal-Sto. Tomas Overflow Bridge",
+          "location": "Rizal",
+          "value": "2024-10-25 16:00 PHT",
+          "observed_at": "2024-10-25T08:00:00Z",
+          "source_class": "ndrrmc_sitrep",
+          "source_locator": "NDRRMC SitRep #35, printed p. 188/642 (PDF p. 191), Roads and Bridges table, Rizal municipality, Rizal-Sto. Tomas Overflow Bridge row; PATV; reported passable 25 October 2024 16:00 PHT; not-passable 24 October 2024 09:30 PHT; remarks: Flooded",
+          "context": {"reported_not_passable_at": "2024-10-24T01:30:00Z", "remarks": "Flooded"}
+        },
+        {
+          "artifact_id": "ndrrmc-kristine-leon-sitrep-35",
+          "version_id": "sitrep-35-asof-2024-11-10-0800-pht",
+          "incident_id": "tc-kristine-leon-2024",
+          "requirement_id": "rizal-sto-tomas-current-passability",
+          "predicate": "road_passability",
+          "entity_id": "Rizal-Sto. Tomas Overflow Bridge",
+          "location": "Rizal",
+          "value": "PATV - PASSABLE ALL TYPES VEHICLES",
+          "observed_at": "2024-10-25T08:00:00Z",
+          "source_class": "ndrrmc_sitrep",
+          "source_locator": "NDRRMC SitRep #35, printed p. 188/642 (PDF p. 191), Roads and Bridges table, Rizal municipality, Rizal-Sto. Tomas Overflow Bridge row; PATV; reported passable 25 October 2024 16:00 PHT; not-passable 24 October 2024 09:30 PHT; remarks: Flooded",
+          "context": {"reported_not_passable_at": "2024-10-24T01:30:00Z", "remarks": "Flooded"}
+        }
+      ]
+    }
+  ]
+}

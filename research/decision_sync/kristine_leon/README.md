@@ -5,7 +5,22 @@ Two NDRRMC situation reports were added to the root `knowledge_base/` for source
 - `ndrrmc_kristine_leon_sitrep_29_2024.pdf` — downloaded from the AHA Centre ADInet archive. The report header states 5 November 2024, 08:00 PHT. The Rizal–Sto. Tomas Overflow Bridge row is on local PDF page 188. It reports passable to all vehicle types at 25 October 2024, 16:00, after a not-passable observation at 24 October 2024, 09:30; remarks: flooded.
 - `ndrrmc_kristine_leon_sitrep_35_2024.pdf` — downloaded from the AHA Centre ADInet archive. The archive filename is dated 11 November; the report header states 10 November 2024, 08:00 PHT. The same bridge row is on local PDF page 191 and repeats the same closure and reopening observation times.
 
-The shared bridge row is suitable for testing repeated observations and citation flexibility. It does not by itself separate download policies. The report's stated as-of time and the archive filename date are kept distinct.
+The shared bridge row is suitable for testing repeated observations and citation flexibility. It does not by itself separate answer recovery policies. The report's stated as-of time and the archive filename date are kept distinct.
+
+## Repeated-observation replay
+
+`replay.json` is a machine-readable, two-question fixture using the full SitRep #29 and #35 PDFs as transfer units. Both candidate reports fit individually under the shared 9,700,000-byte cap, but the pair does not. The report header as-of time is the availability proxy; the exact versions and source row locators are in the catalog and observations. `annotations.json` locks the historical reopening answer, accepts either exact report/version/row citation, and expects current passability to remain pending because both reports repeat a 25 October observation at the 10 November horizon.
+
+The source rows and expected labels received a blind source-only check by a separate AI reviewer with no access to the annotations, fixture, or policy outputs. The review record is in `independent_review.md`; no human review has been performed.
+
+Run all three policies and apply the evaluator labels after replay:
+
+```powershell
+python -m decision_sync.cli replay --config research/decision_sync/kristine_leon/replay.json --annotations research/decision_sync/kristine_leon/annotations.json --output-dir runs/kristine-leon-repeated-v1
+python -m decision_sync.cli summarize --run-dir runs/kristine-leon-repeated-v1
+```
+
+Observed result: all policies recovered the same historical reopening time with an exact allowed citation and kept current passability pending (2/2 statuses correct, 1 grounded recovery). Freshness-first downloaded #35 and used 9,553,136 bytes. Adaptive sequential downloaded #29 and used 9,369,247 bytes. Singles-and-pairs downloaded #29 and used 9,369,245 bytes. The 183,889-byte adaptive-versus-freshness difference reflects the smaller older PDF, not an answer-recovery advantage. This is a repeated-evidence reassessment control, not evidence that adaptive selection improves recovery.
 
 ## Sources
 

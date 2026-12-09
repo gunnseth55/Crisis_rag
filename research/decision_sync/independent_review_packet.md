@@ -2,9 +2,9 @@
 
 **Reviewer:** ____________________  
 **Review date:** ____________________  
-**Annotation version reviewed:** 1  
+**Annotation version reviewed:** 2
 
-Please review the source rows and make your own judgment before opening `annotations.json` or any policy run output. Use the frozen rules in `evaluation_protocol_v1.md`. Record what the PDFs say, including the row-level observation time and printed page, then choose a status. If the wording or date is ambiguous, mark it ambiguous and explain why; do not guess.
+Please review the source rows and make your own judgment before opening `annotations.json` or any policy run output. Use the frozen rules in `evaluation_protocol_v2.md`. Record what the PDFs say, including the row-level observation time, printed page, artifact ID, version ID, and exact row locator, then choose a status. If the wording or date is ambiguous, mark it ambiguous and explain why; do not guess. For any answerable question, state whether the observed citation tuple is valid under the exact three-field rule.
 
 ## Sources to inspect
 
@@ -27,6 +27,7 @@ Record independently:
 - Row-level date and time: ____________________
 - Your age calculation from the frozen evaluation horizon: ____________________
 - Printed page(s) and artifact(s) that support your judgment: ____________________
+- Exact source tuple (`artifact_id`, `version_id`, `locator`): ____________________
 - Reasoning / ambiguity: ______________________________________________________
 
 ## Question B: Junction Abbat-Guingin
@@ -40,6 +41,7 @@ Record independently:
 - Row-level date and time: ____________________
 - Your age calculation from the frozen evaluation horizon: ____________________
 - Printed page(s) and artifact(s) that support your judgment: ____________________
+- Exact source tuple (`artifact_id`, `version_id`, `locator`): ____________________
 - Reasoning / ambiguity: ______________________________________________________
 
 ## Overall source and protocol review
@@ -48,6 +50,7 @@ Record independently:
 - Do the local and printed page numbers in the packet locate the rows? ____________________
 - Are any relevant updates or contradictions missed across SitRep #3, #4, and #5? ____________________
 - Is the 24-hour rule applied consistently? ____________________
+- Are both expected citation tuples exact matches to the cited PDF versions and rows? ____________________
 - Recommended outcome: `agree`, `disagree`, or `needs adjudication`: ____________________
 - Notes: ____________________________________________________________________
 

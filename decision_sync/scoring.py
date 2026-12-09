@@ -37,18 +37,20 @@ def score_policy(policy_result: dict, annotations: dict) -> dict:
         acceptable_citations = record.get("valid_citations")
         citation_matches = []
         if expected_status == "answered":
-            if acceptable_citations is not None:
-                citation_matches = [
-                    expected for expected in acceptable_citations
-                    if any(citation.get("artifact_id") == expected.get("artifact_id")
-                           and citation.get("version_id") == expected.get("version_id")
-                           and citation.get("locator") == expected.get("locator")
-                           for citation in citations)
-                ]
-                citation_correct = bool(citation_matches)
-            else:
-                citation_correct = any(citation.get("artifact_id") == required_artifact
-                                        for citation in citations)
+            if not acceptable_citations:
+                raise ValueError(
+                    f"Answered annotation {question_id!r} must define exact valid_citations "
+                    "(artifact_id, version_id, and locator)."
+                )
+            citation_matches = [
+                expected for expected in acceptable_citations
+                if all(expected.get(field) for field in ("artifact_id", "version_id", "locator"))
+                and any(citation.get("artifact_id") == expected["artifact_id"]
+                        and citation.get("version_id") == expected["version_id"]
+                        and citation.get("locator") == expected["locator"]
+                        for citation in citations)
+            ]
+            citation_correct = bool(citation_matches)
         else:
             citation_correct = None
         grounded_recovery = (expected_status == "answered" and actual_status == "answered"
@@ -64,9 +66,7 @@ def score_policy(policy_result: dict, annotations: dict) -> dict:
             "required_artifact_id": required_artifact,
             "acceptable_citations": acceptable_citations,
             "matched_acceptable_citations": citation_matches,
-            "citation_match_rule": ("exact_artifact_id_version_id_and_locator"
-                                    if acceptable_citations is not None
-                                    else "artifact_id"),
+            "citation_match_rule": "exact_artifact_id_version_id_and_locator",
             "cited_artifact_ids": sorted({c.get("artifact_id") for c in citations if c.get("artifact_id")}),
             "minimum_citation_correct": citation_correct,
             "grounded_recovery": grounded_recovery,
