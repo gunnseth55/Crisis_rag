@@ -1,6 +1,6 @@
 # TC Uwan evidence screen
 
-**Status:** one local report verified; a cross-update answer comparison is still inconclusive.
+**Status:** one local report verified; the fixed policy-window screen found five candidate pairs but zero evaluable windows. See [policy_window_screen_v1.md](policy_window_screen_v1.md).
 
 ## Verified snapshot
 

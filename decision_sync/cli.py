@@ -9,8 +9,7 @@ from dataclasses import asdict
 from pathlib import Path
 
 from .contracts import CatalogEntry, Observation, Question, Requirement
-from .policies import AdaptiveSequential, FreshnessFirst, SinglesAndPairs
-from .replay import ReconnectReplay, wire_bytes
+from .replay import POLICIES, ReconnectReplay, wire_bytes
 from .scoring import score_policies
 from .store import DecisionStore
 
@@ -85,7 +84,9 @@ def _demo_batches():
 
 POLICY_EXPLANATIONS = {
     "freshness_first": "Selects the newest affordable update, then reassesses.",
+    "smallest_affordable": "Selects the affordable update with the smallest PDF, ignoring evidence coverage, then reassesses.",
     "adaptive_sequential": "Selects one update using currently unmet requirement coverage per byte, then reranks after reassessment.",
+    "frozen_evidence_ranking": "Ranks affordable updates once by initial unmet requirement coverage per byte, then follows that fixed order while reassessing answers.",
     "singles_and_pairs": "Compares affordable single updates and pairs, prioritizing estimated completed questions per byte; partial coverage breaks ties.",
 }
 
@@ -155,7 +156,7 @@ def _run(output_dir: Path, cap_override: int | None):
         cap = common_cap
         policy_results = {}
         question_map = {q.question_id: q for q in questions}
-        for policy_type in (FreshnessFirst, AdaptiveSequential, SinglesAndPairs):
+        for policy_type in POLICIES:
             db_path = output_dir / f"{scenario}-{policy_type.name}.sqlite3"
             if db_path.exists():
                 db_path.unlink()
@@ -243,7 +244,7 @@ def main(argv: list[str] | None = None) -> int:
         out.mkdir(parents=True, exist_ok=True)
         results = {}
         question_map = {q.question_id: q for q in questions}
-        for policy_type in (FreshnessFirst, AdaptiveSequential, SinglesAndPairs):
+        for policy_type in POLICIES:
             db_path = out / f"{policy_type.name}.sqlite3"
             if db_path.exists():
                 db_path.unlink()

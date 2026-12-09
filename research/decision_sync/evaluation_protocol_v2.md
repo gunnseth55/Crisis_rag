@@ -28,7 +28,7 @@
 - Compare policies only on the same replay conditions above. Report joint-selection gain as `grounded_recoveries(singles_and_pairs) - grounded_recoveries(adaptive_sequential)`.
 - The existing Ramil screen has no question requiring complementary files: SitRep #5 contains both target rows, while the older Manglad observation is stale. A tie here is an explicit feasibility finding; joint selection remains a controlled experiment/ablation.
 - Do not claim Crisis_RAG retrieval accuracy, language-model accuracy, training benefit, or operational safety from this replay. The replay uses hand-normalized observations and no RAG index or model.
-- An independent reviewer must complete `independent_review_packet.md` without seeing current expected labels or policy outputs first. Record disagreements and adjudication in a new annotation version rather than overwriting them. Do not pool scores until this review is complete. A change to time/freshness rules requires a further protocol version bump and full replay.
+- A second **human** reviewer must complete `blind_human_review_packet_v1.md` without seeing current expected labels, the historical evaluation table, AI review records, or policy outputs first. A separate AI source check does not substitute for this human review. Record disagreements and adjudication in a new annotation version rather than overwriting them. Do not pool scores until this review is complete. A change to time/freshness rules requires a further protocol version bump and full replay.
 
 ## Current annotation source facts (for adjudication, not for the blind reviewer)
 
@@ -38,4 +38,4 @@
 
 ## Review status
 
-The v1 gold labels were visible during the assistant's source-page check. That check confirmed the source row text and locators, but it is not a blind independent review. Annotation version 2 therefore remains single-annotator and non-poolable pending completion of the reviewer packet by a second reviewer.
+The v1 gold labels were visible during the assistant's source-page check. That check confirmed the source row text and locators, but it is not a blind independent review. Annotation version 2 therefore remains single-annotator and non-poolable pending completion of the human packet by a second reviewer.

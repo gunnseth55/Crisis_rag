@@ -1,5 +1,7 @@
 # Independent review packet: TC Ramil
 
+> For the current multi-incident blind human review, use `blind_human_review_packet_v1.md`, which covers Ramil, Natablaan, and Kristine–Leon. This legacy single-case form is retained for history.
+
 **Reviewer:** ____________________  
 **Review date:** ____________________  
 **Annotation version reviewed:** 2

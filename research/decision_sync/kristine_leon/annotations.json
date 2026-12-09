@@ -7,8 +7,8 @@
     "status": "completed_source_only_review",
     "reviewer_type": "separate blind AI reviewer agent",
     "reviewed_without": ["gold annotations", "replay config", "policy outputs"],
-    "human_review": "not performed",
-    "result": "Agreed with both source rows and expected labels; no ambiguity reported. See independent_review.md."
+    "human_review": "pending; use research/decision_sync/blind_human_review_packet_v1.md",
+    "result": "Separate blind AI source-only review agreed with both source rows and expected labels; no ambiguity reported. See independent_review.md. This is not a human review."
   },
   "freshness_rule": {
     "predicate": "road_passability",

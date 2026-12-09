@@ -1,0 +1,61 @@
+{
+  "study_id": "policy-baseline-and-reranking-sweep-v1",
+  "predeclared_on": "2026-12-10",
+  "policy_set": [
+    "freshness_first",
+    "smallest_affordable",
+    "adaptive_sequential",
+    "frozen_evidence_ranking",
+    "singles_and_pairs"
+  ],
+  "conditions": {
+    "starting_evidence": "Fresh empty evidence store for every policy and cap run.",
+    "catalog": "Use the exact catalog in each case replay config; keep it identical across policies and caps within that case.",
+    "questions": "Use the exact pending questions in each case replay config; keep them identical across policies and caps within that case.",
+    "availability_and_observation_times": "Use the case replay config unchanged.",
+    "transfer_unit": "Complete configured artifact bytes plus canonical request bytes; catalog bytes count against cap.",
+    "scoring": "No cross-case pooling. Synthetic cases may be scored against their constructed labels. Historical results remain descriptive pending required blind human review."
+  },
+  "cases": [
+    {
+      "case_id": "synthetic_evidence_over_freshness",
+      "replay_config": "research/decision_sync/adaptive_scenarios/evidence_over_freshness/replay.json",
+      "annotations": "research/decision_sync/adaptive_scenarios/evidence_over_freshness/annotations.json",
+      "label_status": "constructed_synthetic_fixture",
+      "caps_bytes": [1275, 1870],
+      "cap_purpose": ["One affordable transfer; small-file and evidence-need choices can diverge.", "Both artifacts can be transferred if a first choice leaves the question pending."]
+    },
+    {
+      "case_id": "synthetic_replan_after_verification",
+      "replay_config": "research/decision_sync/adaptive_scenarios/replan_after_verification/replay.json",
+      "annotations": "research/decision_sync/adaptive_scenarios/replan_after_verification/annotations.json",
+      "label_status": "constructed_synthetic_fixture",
+      "caps_bytes": [1780, 2370, 2960],
+      "cap_purpose": ["One transfer only.", "Two transfers; tests whether reassessment changes the second choice.", "All three transfers affordable; exposes the cost of following a stale ranking."]
+    },
+    {
+      "case_id": "ramil_historical_pilot",
+      "replay_config": "research/decision_sync/historical_pilot.json",
+      "annotations": "research/decision_sync/annotations.json",
+      "label_status": "human_review_pending; descriptive outputs only",
+      "caps_bytes": [800000, 1100000],
+      "cap_purpose": ["SitRep #3 can fit but #5 cannot.", "SitRep #3 and #5 each fit individually but cannot both fit; #4 remains oversized."]
+    },
+    {
+      "case_id": "natablaan_shared_window",
+      "replay_config": "research/decision_sync/mirasol/replay_shared_window.json",
+      "annotations": "research/decision_sync/mirasol/annotations_shared_window.json",
+      "label_status": "human_review_pending; descriptive outputs only",
+      "caps_bytes": [2400000, 3500000, 5800000],
+      "cap_purpose": ["Only smaller SitRep #17 fits.", "#17 and #29 each fit individually but not together.", "Both reports can be downloaded; repeated stale evidence should not settle current status."]
+    },
+    {
+      "case_id": "kristine_leon_repeated_observation",
+      "replay_config": "research/decision_sync/kristine_leon/replay.json",
+      "annotations": "research/decision_sync/kristine_leon/annotations.json",
+      "label_status": "blind AI review complete; human review pending; descriptive outputs only",
+      "caps_bytes": [9368000, 9370000, 9555000, 18930000],
+      "cap_purpose": ["Catalog fits but neither report transfer does.", "Only smaller SitRep #29 fits.", "Both reports fit individually but not together.", "Both full reports fit."]
+    }
+  ]
+}

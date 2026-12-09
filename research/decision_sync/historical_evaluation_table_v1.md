@@ -1,6 +1,6 @@
 # Historical evaluation table v1
 
-**Purpose:** source-reviewed candidate table and frozen case setup for the first multi-incident comparison. “Reviewed” here means the cited source rows were screened against the local reports/manifests; blind independent annotation review is still outstanding. Existing pilot outcomes are identified as such; Kristine–Leon has not yet been replay-scored.
+**Purpose:** source-reviewed candidate table and frozen case setup for the first multi-incident comparison. “Reviewed” here means the cited source rows were screened against the local reports/manifests; blind human annotation review is still outstanding for all cases. Existing pilot outcomes are identified as such; Kristine–Leon has not yet been replay-scored.
 
 All cases start with no downloaded report evidence in the replay store and the questions below saved as pending. A report named in “offline reports” is the report context that was available before disconnection; it is not silently injected as transferred evidence. The listed reconnect catalog contains candidate full-report downloads.
 
@@ -22,6 +22,6 @@ All cases start with no downloaded report evidence in the replay store and the q
 
 ## Freeze gate before the next scored run
 
-1. Complete blind second review for Natablaan and Ramil; create a reviewed annotation version or record adjudication.
-2. For Kristine–Leon, verify exact local PDF hashes, report-as-of/availability proxy, exact artifact IDs and row locators; compute the true byte cap accounting in a replay config.
-3. Freeze the machine-readable catalog, cap, reconnect horizon, question wording, expected outcomes, and citations in replay fixtures. Then run all three policies and publish per-question outputs and transfer traces together.
+1. Have a second human complete `blind_human_review_packet_v1.md` for Ramil, Natablaan, and Kristine–Leon before opening any annotations or policy outputs; create reviewed annotation versions or record adjudications.
+2. Do not pool scores until the human review and any adjudications are complete. The Kristine–Leon blind AI review is recorded separately and does not substitute for this step.
+3. Re-run the exact-citation scored fixtures after review, then publish per-question outcomes and transfer traces together.

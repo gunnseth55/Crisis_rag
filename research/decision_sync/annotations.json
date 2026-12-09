@@ -3,7 +3,7 @@
   "annotation_version": 2,
   "protocol_version": 2,
   "annotator_count": 1,
-  "independent_review": "Pending blind second reviewer. Assistant source-page cross-check completed after viewing v1 labels; this is not an independent blind review. Do not pool scores until reviewer packet is completed and any disagreements are adjudicated.",
+  "independent_review": "Pending second human reviewer using blind_human_review_packet_v1.md. Assistant source-page cross-check occurred after viewing v1 labels and is not an independent blind review. Do not pool scores until human review is completed and any disagreements are adjudicated.",
   "freshness_rule": {
     "predicate": "road_passability",
     "valid_for_seconds": 86400,

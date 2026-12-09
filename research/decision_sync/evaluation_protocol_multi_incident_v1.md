@@ -6,6 +6,8 @@
 
 Compare freshness-first, adaptive sequential, and singles-and-pairs on the same initial evidence, pending questions, reconnect horizon, report catalog, availability cutoff, and byte cap **within each case**. A case may have a different cap from another case to fit its report sizes; do not compare raw bytes across cases as if the budgets were equal. Start with an empty downloaded-evidence store for the fixtures listed in the table. The initial answer is deferred for each listed question unless its fixture explicitly says otherwise.
 
+The supplemental baseline sweep adds `smallest_affordable` and `frozen_evidence_ranking` to isolate file-size selection and adaptive reranking. Its predeclared caps and exact definitions are in `policy_baseline_sweep_protocol_v1.md`; those comparisons do not change this protocol's historical question labels or review gate.
+
 The primary outcome is the number of correctly cited answers recovered from the initially pending cohort. Also report, per case and policy: total bytes used, incorrect answers issued, expected deferrals preserved, files transferred, and each question's final answer/status/citation. Provide aggregate counts with denominators; do not hide ties in averages.
 
 ## Frozen time and transfer rules
@@ -22,7 +24,7 @@ The primary outcome is the number of correctly cited answers recovered from the 
 
 Before running the comparison, freeze each question's wording, expected status/value or expected deferral, acceptable exact artifact/version/row citations, and source locators. Keep these labels out of policy inputs. A recovery counts only when the answer is correct, its citation matches an allowed artifact/version/row, and its final state is answered. A deferral counts as preserved only when the expected state is pending and the policy leaves it pending. Wrong or unsupported answers count as incorrect even if they sound plausible.
 
-Two reviewers should check source rows and labels. The second reviewer must work from the PDFs and this protocol without seeing the current gold labels or policy runs. Record disagreements and adjudication in a new annotation version; do not overwrite labels silently. If a frozen rule changes, bump the protocol version and rerun every case.
+Two reviewers should check source rows and labels. The second reviewer must be a human and must work from the PDFs and the blind human packet without seeing current gold labels, the historical evaluation table, AI review records, or policy runs. A separate AI source check is useful provenance but does not substitute for the human review. Record disagreements and adjudication in a new annotation version; do not overwrite labels silently. Do not pool cross-case scores until every case in the pool has completed human review and adjudication. If a frozen rule changes, bump the protocol version and rerun every case.
 
 ## Claim limits
 

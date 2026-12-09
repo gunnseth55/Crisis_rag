@@ -3,7 +3,7 @@
   "annotation_version": 1,
   "protocol_version": 1,
   "annotator_count": 1,
-  "independent_review": "Pending second reviewer; disclose single-annotator pilot until reviewed.",
+  "independent_review": "Pending second human reviewer using research/decision_sync/blind_human_review_packet_v1.md; disclose single-annotator labels until reviewed.",
   "freshness_rule": {
     "predicate": "road_passability",
     "valid_for_seconds": 86400,

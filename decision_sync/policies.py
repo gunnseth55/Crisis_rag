@@ -39,6 +39,17 @@ class FreshnessFirst(UpdatePolicy):
         return [max(feasible, key=lambda e: (e.available_at, e.artifact_id))] if feasible else []
 
 
+class SmallestAffordable(UpdatePolicy):
+    """Control that chooses the smallest PDF, without evidence coverage."""
+
+    name = "smallest_affordable"
+
+    def choose(self, candidates, questions, remaining):
+        feasible = [entry for entry in candidates
+                    if _transfer_cost(entry, self.name) <= remaining]
+        return [min(feasible, key=lambda e: (e.size_bytes, e.artifact_id))] if feasible else []
+
+
 class AdaptiveSequential(UpdatePolicy):
     name = "adaptive_sequential"
 
@@ -52,6 +63,31 @@ class AdaptiveSequential(UpdatePolicy):
             len(matching_requirements(e, questions)) / max(1, _transfer_cost(e, self.name)),
             e.available_at, e.artifact_id,
         ))]
+
+
+class FrozenEvidenceRanking(UpdatePolicy):
+    """Evidence-aware ranking calculated once before the first transfer."""
+
+    name = "frozen_evidence_ranking"
+
+    def __init__(self):
+        self.ranking_snapshot: list[str] | None = None
+
+    def choose(self, candidates, questions, remaining):
+        affordable = [entry for entry in candidates
+                      if _transfer_cost(entry, self.name) <= remaining]
+        if self.ranking_snapshot is None:
+            ranked = sorted((entry for entry in affordable if matching_requirements(entry, questions)), key=lambda e: (
+                -len(matching_requirements(e, questions))
+                / max(1, _transfer_cost(e, AdaptiveSequential.name)),
+                e.available_at, e.artifact_id,
+            ))
+            self.ranking_snapshot = [entry.artifact_id for entry in ranked]
+        by_id = {entry.artifact_id: entry for entry in affordable}
+        for artifact_id in self.ranking_snapshot:
+            if artifact_id in by_id:
+                return [by_id[artifact_id]]
+        return []
 
 
 class SinglesAndPairs(UpdatePolicy):

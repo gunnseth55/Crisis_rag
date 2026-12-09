@@ -8,11 +8,19 @@ from dataclasses import replace
 
 from .contracts import CatalogEntry, Observation, Question, ReplayEvent, timestamp, utc_datetime
 from .evidence import evaluate_question
-from .policies import AdaptiveSequential, FreshnessFirst, SinglesAndPairs, UpdatePolicy
+from .policies import (
+    AdaptiveSequential,
+    FreshnessFirst,
+    FrozenEvidenceRanking,
+    SinglesAndPairs,
+    SmallestAffordable,
+    UpdatePolicy,
+)
 from .store import DecisionStore
 
 
-POLICIES = (FreshnessFirst, AdaptiveSequential, SinglesAndPairs)
+POLICIES = (FreshnessFirst, SmallestAffordable, AdaptiveSequential,
+            FrozenEvidenceRanking, SinglesAndPairs)
 
 
 def wire_bytes(value) -> bytes:
@@ -108,6 +116,8 @@ class ReconnectReplay:
                     }),
                     "candidate_artifact_ids": sorted(entry.artifact_id for entry in candidates),
                     "selected_artifact_ids": [entry.artifact_id for entry in chosen],
+                    **({"frozen_ranking": list(self.policy.ranking_snapshot)}
+                       if getattr(self.policy, "ranking_snapshot", None) is not None else {}),
                 },
             ))
             for position, entry in enumerate(chosen):

@@ -10,10 +10,14 @@ This is a small source-grounded feasibility pilot, separate from `knowledge_base
 - `annotations.json`: evaluator-side expected statuses and citations, kept separate from catalog metadata and policy inputs.
 - `kristine_leon/`: reviewed two-report replay fixture for repeated observations, exact citation flexibility, and stale-status deferral.
 - `historical_policy_separator_screen_v1.md`: source screen for a real older-resolver/newer-decoy policy comparison; no qualifying case was found in the reviewed local sources.
+- `policy_baseline_sweep_v1.json` and `policy_baseline_sweep_protocol_v1.md`: predeclared five-policy cap sweep comparing smallest-PDF-first and frozen evidence ranking against adaptive selection.
+- `policy_baseline_sweep_findings_v1.md`: per-case, per-cap results; historical outcomes remain descriptive pending blind human review.
+- `paper_draft_applied_systems_v1.md`: paper-facing implementation and results draft, with historical and synthetic tables separated and the current claim limits stated explicitly.
 - `feasibility_screen.csv`: an initial hand-audited screen for meaningful transfer choices.
 - `evaluation_protocol_v1.md`: archived original Ramil scoring rules; superseded for pooling.
 - `evaluation_protocol_v2.md`: current Ramil protocol, requiring exact artifact, version, and row-locator citation matches.
 - `independent_review_packet.md`: blind source-row review form for a second annotator.
+- `blind_human_review_packet_v1.md`: current no-label human review packet for Ramil, Natablaan, and Kristine–Leon. Do not pool scores until it is completed and adjudicated.
 - `claim_criteria.md`: prospective rules for interpreting adaptive, joint-selection, tie, and synthetic-fixture results.
 - `adaptive_scenarios/`: two explicitly synthetic controlled cases for evidence-first selection and post-verification replanning, plus single-report and unresolvable controls. They are behavior checks, not added historical evidence.
 
@@ -51,6 +55,16 @@ python -m decision_sync.cli replay --config research/decision_sync/adaptive_scen
 See `adaptive_scenarios/README.md` for the expected policy choices and the synthetic-data limits.
 
 The byte cap is 1,100,000 application-layer bytes. The PDF is the transfer unit. Report #4 is too large for that window; reports #3 and #5 fit individually, but not together. Report #5 contains both the newly reported Junction Abbat-Guingin closure and the older Manglad bridge record.
+
+## Policy baseline and reranking sweep
+
+The sweep runs the two new controls (`smallest_affordable` and `frozen_evidence_ranking`) alongside freshness-first, adaptive sequential, and singles-and-pairs:
+
+```powershell
+python -m decision_sync.sweep --plan research/decision_sync/policy_baseline_sweep_v1.json --output-dir runs/policy-baselines-v1
+```
+
+The cap grid is fixed in the plan before execution. Historical cases are run descriptively and are not pooled until the blind human review is complete. See `policy_baseline_sweep_findings_v1.md` for interpretation and per-cap differences.
 
 ## Interpretation limits
 
