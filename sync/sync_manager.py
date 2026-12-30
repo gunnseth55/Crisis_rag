@@ -19,9 +19,9 @@ HOW IT WORKS
         - compute its SHA-256 checksum
         - compare to the checksum recorded in sync/manifest.json from the
           last successful sync
-        - if different (or first time seen): write the new file into
-          knowledge_base/, delete the old chunks for that source from
-          LanceDB, chunk + embed + add the new version, update the manifest
+        - if different (or first time seen): stage the download, chunk
+          and embed its text, replace the source's chunks in LanceDB,
+          then install the new file and update the manifest
     3. If offline, skip silently and try again next interval.
 
 CONFIGURE YOUR SOURCES
@@ -53,6 +53,7 @@ import json
 import socket
 import hashlib
 import argparse
+import tempfile
 import threading
 import urllib.request
 import urllib.error
@@ -64,7 +65,7 @@ sys.path.insert(0, str(Path(__file__).parent.parent))
 from phase_one.ingest import extract_text_from_files
 from phase_one.chunker import chunk_document
 from phase_one.embedder import Embedder
-from phase_one.vector_store import VectorStore
+from phase_one.vector_store import EMBEDDING_DIM, VectorStore
 
 DEFAULT_SOURCES_PATH  = Path(__file__).parent / "sources.json"
 DEFAULT_MANIFEST_PATH = Path(__file__).parent / "manifest.json"
@@ -192,12 +193,15 @@ class SyncManager:
                 continue
 
             print(f"[Sync] '{source_name}' changed (or new) — re-ingesting.")
-            self.knowledge_base_dir.mkdir(parents=True, exist_ok=True)
             dest_path = self.knowledge_base_dir / filename
-            dest_path.write_bytes(data)
 
             try:
-                self._reingest_source(source_name, dest_path)
+                dest_path.parent.mkdir(parents=True, exist_ok=True)
+                with tempfile.TemporaryDirectory(dir=dest_path.parent) as staging_dir:
+                    staged_path = Path(staging_dir) / dest_path.name
+                    staged_path.write_bytes(data)
+                    self._reingest_source(source_name, staged_path)
+                    staged_path.replace(dest_path)
             except Exception as e:
                 print(f"[Sync] Re-ingest failed for '{source_name}': {e}")
                 failed.append(source_name)
@@ -220,25 +224,27 @@ class SyncManager:
 
     def _reingest_source(self, source_name: str, file_path: Path):
         """Re-embeds one document and swaps its chunks in LanceDB."""
-        if self._embedder is None:
-            self._embedder = Embedder()
-        if self._store is None:
-            self._store = VectorStore(self.db_path)
-            self._store.init()
-
         text = extract_text_from_files(file_path)
-        if not text:
-            print(f"[Sync] '{source_name}': no extractable text, skipping re-ingest.")
-            return
+        if not text or not text.strip():
+            raise ValueError("Document has no extractable text.")
 
         chunks = chunk_document(text, source_name)
         if not chunks:
-            print(f"[Sync] '{source_name}': produced no chunks, skipping re-ingest.")
-            return
+            raise ValueError("Document produced no chunks.")
 
-        vectors = self._embedder.embed_batch([c["text"] for c in chunks])
-        for i, chunk in enumerate(chunks):
-            chunk["vector"] = vectors[i]
+        if self._embedder is None:
+            self._embedder = Embedder()
+
+        vectors = self._embedder.embed_batch([chunk["text"] for chunk in chunks])
+        if len(vectors) != len(chunks) or any(len(vector) != EMBEDDING_DIM for vector in vectors):
+            raise ValueError("Embedding output does not match the chunks or vector store dimensions.")
+        for chunk, vector in zip(chunks, vectors):
+            chunk["vector"] = vector
+
+        if self._store is None:
+            store = VectorStore(self.db_path)
+            store.init()
+            self._store = store
 
         # Remove the old version's chunks first (no-op if this is a new source)
         self._store.delete_source(source_name)
