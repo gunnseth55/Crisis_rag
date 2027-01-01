@@ -42,7 +42,14 @@ def load_sync_manager(db_path: str) -> SyncManager:
 
 def render_decision_sync_replay() -> None:
     """Show the model-free, byte-capped historical replay beside the chat app."""
-    from decision_sync.natablaan import SNAPSHOTS, preview_snapshot, run_comparison
+    from decision_sync.natablaan import (
+        ENTITY,
+        SNAPSHOTS,
+        inspect_road_matches,
+        preview_snapshot,
+        run_comparison,
+        run_inspected_question,
+    )
 
     st.title("Historical decision-sync replay")
     st.caption("Natablaan road-status reassessment across NDRRMC SitReps #10, #17, and #29.")
@@ -76,6 +83,92 @@ def render_decision_sync_replay() -> None:
          "Coverage hints": ", ".join(item[0] for item in entry["coverage"])}
         for entry in preview["entries"]
     ], use_container_width=True, hide_index=True)
+
+    st.subheader("PDF row match inspector")
+    st.caption(
+        "Inspect the reader's exact road-cell matches for the selected report horizon. "
+        "These inputs are diagnostic and do not change the replay questions."
+    )
+    road_col, locality_col = st.columns(2)
+    search_road = road_col.text_input("Road cell search", value=ENTITY, key="pdf_match_road")
+    search_locality = locality_col.text_input(
+        "Locality", value="Natablaan", key="pdf_match_locality"
+    )
+    match_diagnostics = inspect_road_matches(snapshot_label, search_road, search_locality)
+    disposition_labels = {
+        "no_match": "No matching row",
+        "unique_match": "One matching row",
+        "ambiguous": "Ambiguous: multiple matching rows",
+    }
+    for diagnostic in match_diagnostics:
+        label = disposition_labels[diagnostic["disposition"]]
+        with st.expander(f"{diagnostic['report']} — {label}", expanded=True):
+            if diagnostic["disposition"] == "no_match":
+                st.info(
+                    f'No row in this report has road cell "{search_road}" in '
+                    f'locality "{search_locality}". This report contributes no evidence for that search.'
+                )
+            else:
+                if diagnostic["disposition"] == "ambiguous":
+                    st.warning(
+                        "Several rows match, so the reader rejects this report as evidence. "
+                        "The question stays pending unless another report supplies eligible evidence."
+                    )
+                else:
+                    st.success(
+                        "One row matches. The replay can still reject its evidence if its observation is stale."
+                    )
+                st.dataframe([
+                    {
+                        "PDF page": row["page_number"],
+                        "Printed page": row["printed_page"] or "not found",
+                        "Locality cell": row["locality"],
+                        "Road-name cell": row["road_name"],
+                        "Status cell": row["status_text"],
+                        "Full row text": row["row_text"],
+                    }
+                    for row in diagnostic["matches"]
+                ], use_container_width=True, hide_index=True)
+
+    inspected_key = (snapshot_label, search_road, search_locality)
+    if st.button("Evaluate inspected passability question"):
+        try:
+            st.session_state["inspected_road_decision"] = run_inspected_question(
+                snapshot_label,
+                search_road,
+                search_locality,
+            )
+            st.session_state["inspected_road_decision_key"] = inspected_key
+        except Exception as exc:
+            st.error(f"Inspected question could not be evaluated: {exc}")
+
+    inspected = st.session_state.get("inspected_road_decision")
+    if inspected and st.session_state.get("inspected_road_decision_key") == inspected_key:
+        st.subheader("Inspected question decision")
+        decision = inspected["decision"]
+        st.markdown(f"**Question:** {inspected['question']}")
+        st.write(f"Status: **{decision['status']}** — {decision['answer']}")
+        for requirement in decision["requirements"]:
+            st.write(f"Requirement reason: `{requirement['reason']}`")
+        st.write("Citations:")
+        if decision["citations"]:
+            st.dataframe(decision["citations"], use_container_width=True, hide_index=True)
+        else:
+            st.write("None")
+        st.write("Candidate rows from the selected report:")
+        if inspected["candidate_rows"]:
+            st.dataframe([
+                {
+                    "PDF page": row["page_number"],
+                    "Printed page": row["printed_page"] or "not found",
+                    "Road-name cell": row["road_name"],
+                    "Status cell": row["status_text"],
+                    "Full row text": row["row_text"],
+                }
+                for row in inspected["candidate_rows"]
+            ], use_container_width=True, hide_index=True)
+        else:
+            st.write("No matching rows in the selected report.")
 
     st.caption(
         "The #29 shared window is the scored comparison. Earlier horizons are shown for "

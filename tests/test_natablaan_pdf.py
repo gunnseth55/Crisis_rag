@@ -21,6 +21,38 @@ class NatablaanPdfTest(unittest.TestCase):
                 self.assertTrue(reopening["minimum_citation_correct"])
                 self.assertEqual(passability["actual_status"], "pending")
 
+    def test_inspected_identifier_is_pending_when_its_observation_is_stale(self):
+        result = natablaan.run_inspected_question(
+            "SitRep #29 (shared window)",
+            natablaan.ENTITY,
+            "Natablaan",
+        )
+
+        decision = result["decision"]
+        self.assertEqual(decision["status"], "pending")
+        self.assertEqual(decision["requirements"][0]["reason"], "stale")
+        self.assertEqual(decision["citations"], ())
+
+    def test_inspected_route_name_ambiguity_becomes_pending_decision(self):
+        result = natablaan.run_inspected_question(
+            "SitRep #29 (shared window)",
+            "Sta. Lucia\u2013Salcedo Road",
+            "Natablaan",
+        )
+
+        decision = result["decision"]
+        self.assertEqual(decision["status"], "pending")
+        self.assertEqual(decision["requirements"][0]["reason"], "ambiguous_rows")
+        self.assertEqual(decision["citations"], ())
+        self.assertEqual([row["page_number"] for row in result["candidate_rows"]], [121, 121])
+        self.assertEqual(
+            [row["status_text"] for row in result["candidate_rows"]],
+            [
+                "NPATV - NOT PASSABLE ALL TYPES VEHICLES",
+                "PATV - PASSABLE ALL TYPES VEHICLES",
+            ],
+        )
+
     def test_citation_tracks_row_when_pdf_page_moves(self):
         artifact_id = natablaan.SNAPSHOTS["SitRep #17"]
         _, catalog, payloads = natablaan._build_available(artifact_id)

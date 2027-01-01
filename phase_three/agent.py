@@ -37,6 +37,7 @@ PURPOSE:
 
 
 import sys
+import re
 from pathlib import Path
 from dataclasses import dataclass 
 sys.path.insert(0,str (Path(__file__).parent.parent))
@@ -115,6 +116,23 @@ QUESTION: {question}
 ANSWER:
 """
 
+
+def is_natablaan_sitrep29_passability_query(query: str) -> bool:
+    """Recognize the one supported structured road-status chat question."""
+    normalized = re.sub(
+        r"[^a-z0-9]+",
+        " ",
+        query.casefold().replace("\u2013", "-").replace("\u2014", "-"),
+    )
+    normalized = " ".join(normalized.split())
+    return (
+        "sta lucia salcedo road" in normalized
+        and "natablaan" in normalized
+        and re.search(r"\bsitrep\s+29\b", normalized) is not None
+        and "passable" in normalized
+        and "as of time" in normalized
+    )
+
 @dataclass
 class AgentResponse:
     """
@@ -150,6 +168,38 @@ class CrisisAgent:
 
    def run(self, query:str)->AgentResponse:
         print(f"\n [Agent] query :{query}")
+
+        # This supported row-level question must be resolved from the named
+        # NDRRMC report before the general RAG path can retrieve unrelated PDFs.
+        if is_natablaan_sitrep29_passability_query(query):
+           from decision_sync.natablaan import run_inspected_question
+
+           inspected = run_inspected_question(
+               "SitRep #29 (shared window)",
+               "Sta. Lucia-Salcedo Road",
+               "Natablaan",
+           )
+           decision = inspected["decision"]
+           if decision["status"] == "pending" and decision["requirements"][0]["reason"] == "ambiguous_rows":
+               candidate_rows = inspected["candidate_rows"]
+               statuses = [row["status_text"] for row in candidate_rows]
+               pages = sorted({row["page_number"] for row in candidate_rows})
+               page_text = ", ".join(str(page) for page in pages)
+               answer = (
+                   "Pending — the available details cannot distinguish the matching rows. "
+                   f"Mirasol–Nando–Opong SitRep #29 has conflicting statuses: {'; '.join(statuses)}. "
+                   f"Both candidate rows are on PDF page {page_text}. No citation is attached "
+                   "because neither row was accepted as evidence."
+               )
+           else:
+               answer = f"{decision['status'].title()}: {decision['answer']}"
+           return AgentResponse(
+               intent="GENERAL",
+               confidence="high",
+               answer=answer,
+               sources=[],
+               iterations=0,
+           )
 
         if not self.use_triage:# Ablation: skip classification entirely, always use the generic config.
            answer, sources, iterations = self._react_loop(

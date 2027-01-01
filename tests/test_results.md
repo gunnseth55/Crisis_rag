@@ -49,6 +49,29 @@ This record captures the run above. Update it after the extractor or test change
 - Behavior verified: road names are assembled only from words inside the road-name column, normalized for capitalization and en dashes, and compared as complete cell strings. Multiple matching rows produce no evidence and log an ambiguity warning.
 - SitRep #29 inspection: two `Natablaan` cells contain `Sta. Lucia-Salcedo Road`; in the local PDF both are on PDF page 121. PDF page 122 has no `Natablaan` row.
 
+## Decision-sync UI row inspector — 2027-01-01
+
+- Added a PDF row match inspector to the Decision-sync replay page. It accepts a road-cell search and locality, then shows each visible report's match outcome, PDF page, printed page, road cell, status cell, and full row text.
+- Ambiguous reports explain that they contribute no evidence and that the question stays pending unless another report supplies eligible evidence. The inspector is diagnostic and does not change the replay inputs.
+- Verification: `python -m unittest -b tests.test_natablaan_pdf -v` — **5 passed**; `python -m py_compile decision_sync/natablaan.py ui/app.py` — **passed**.
+- Manual diagnostic for `Sta. Lucia–Salcedo Road` + `Natablaan`: SitReps #10 and #17 each have one match; SitRep #29 has two matches on PDF p.121 with conflicting statuses (NPATV and PATV).
+
+## Inspector-to-decision replay — 2027-01-01
+
+- Added an inspected-question decision path on the Decision-sync replay screen. It passes the selected report horizon, road cell, and locality to `run_inspected_question()`, which uses the existing `evaluate_question()` status conventions.
+- Ambiguous rows stay visible as candidates but are excluded from observations. The decision is `pending`, its requirement reason is `ambiguous_rows`, and citations are empty.
+- `python -m unittest -b tests.test_natablaan_pdf -v` — **7 passed**.
+- `python -m py_compile decision_sync/natablaan.py ui/app.py tests/test_natablaan_pdf.py` — **passed**.
+- Verified route-name case: `pending`, reason `ambiguous_rows`, 0 citations.
+- Verified K0344+990 case: reopening is `answered` as `2025-09-23 07:00 PHT` with the expected citation; passability is `pending` with reason `stale` and 0 citations.
+
+## Crisis assistant chat routing — 2027-01-01
+
+- Added a narrow `CrisisAgent.run()` route for the known Natablaan/SitRep #29 road-status question. It calls the structured replay decision before triage/retrieval; other questions continue through the existing agent path.
+- `python -m unittest -b tests.test_chat_natablaan_routing tests.test_natablaan_pdf -v` — **9 passed**.
+- `python -m py_compile phase_three/agent.py decision_sync/natablaan.py ui/app.py tests/test_chat_natablaan_routing.py tests/test_natablaan_pdf.py` — **passed**.
+- Chat-handler regression: returned Pending with both NPATV and PATV candidates and PDF p.121, no sources/citations, and `_react_loop()` was not called. An unrelated query still called the normal agent path.
+
 ## Natablaan PDF tests — 2026-12-31 (no-match and ambiguity handling)
 
 ### Run details

@@ -6,6 +6,7 @@ import hashlib
 import json
 import logging
 import re
+from dataclasses import replace
 from datetime import datetime, timedelta, timezone
 from functools import partial
 from pathlib import Path
@@ -13,6 +14,7 @@ from threading import RLock
 from uuid import uuid4
 
 from .contracts import CatalogEntry, Observation, Question, Requirement, timestamp
+from .evidence import evaluate_question
 from .policies import AdaptiveSequential, FreshnessFirst, SinglesAndPairs
 from .replay import ReconnectReplay
 from .scoring import score_policies
@@ -95,17 +97,16 @@ def _parse_pht_timestamp(date_text: str, time_text: str) -> str:
 def _normalize_road_name(value: str) -> str:
     return " ".join(value.casefold().replace("\u2013", "-").split())
 
-def extract_observations(
-    entry: CatalogEntry,
+
+def _find_road_rows(
     content: bytes,
     *,
     road_identifier: str,
     locality: str,
-) -> list[Observation]:
-    """Find the Natablaan road row in a text-layer NDRRMC PDF."""
+) -> list[dict]:
+    """Find exact road-cell matches and retain row details for extraction/UI inspection."""
     import fitz
 
-    spec = REPORTS[entry.artifact_id]
     matches = []
     with fitz.open(stream=content, filetype="pdf") as pdf:
         for page_number, page in enumerate(pdf, start=1):
@@ -121,8 +122,6 @@ def extract_observations(
                 continue
             road_x, status_x = road_headers[0][0], status_headers[0][0]
 
-            # First-column words identify row starts. The road name is read only
-            # from the road-name cell, ending at the STATUS column boundary.
             row_anchors = sorted(
                 (word for word in words if 100 <= word[0] < 220 and word[1] >= 40),
                 key=lambda word: word[1],
@@ -135,26 +134,103 @@ def extract_observations(
                     if anchor_index + 1 < len(row_anchors)
                     else page.rect.height
                 )
-                road_cell_words = sorted(
-                    (word for word in words
-                     if road_x <= word[0] and word[2] <= status_x
-                     and place[1] - 1 <= word[1] < row_bottom),
+                row_words = sorted(
+                    (word for word in words if place[1] - 1 <= word[1] < row_bottom),
                     key=lambda word: (round(word[1], 1), word[0]),
                 )
+                road_cell_words = [
+                    word for word in row_words
+                    if road_x <= word[0] and word[2] <= status_x
+                ]
                 road_name = " ".join(word[4] for word in road_cell_words)
-                if _normalize_road_name(road_name) == _normalize_road_name(road_identifier):
-                    matches.append((page_number, words, place, row_bottom))
+                if _normalize_road_name(road_name) != _normalize_road_name(road_identifier):
+                    continue
+
+                date_headers = [word for word in header if word[4] == "DATE"]
+                if not date_headers:
+                    status_text = ""
+                else:
+                    status_text = " ".join(
+                        word[4] for word in row_words
+                        if status_x - 1 <= word[0] < date_headers[0][0] - 1
+                    )
+                printed_page = next(
+                    (word[4] for word in reversed(words) if re.fullmatch(r"\d+/\d+", word[4])),
+                    None,
+                )
+                matches.append({
+                    "page_number": page_number,
+                    "printed_page": printed_page,
+                    "locality": locality,
+                    "road_name": road_name,
+                    "status_text": status_text,
+                    "row_text": " ".join(word[4] for word in row_words),
+                    "words": words,
+                    "row_words": row_words,
+                })
+    return matches
+
+
+def inspect_road_matches(snapshot_label: str, road_identifier: str, locality: str) -> list[dict]:
+    """Return readable exact-match diagnostics for reports visible at a replay horizon."""
+    target_artifact = SNAPSHOTS[snapshot_label]
+    as_of = REPORTS[target_artifact]["available_at"]
+    diagnostics = []
+    for artifact_id, spec in REPORTS.items():
+        if spec["available_at"] > as_of:
+            continue
+        content = (CASE_DIR / "source_docs" / spec["filename"]).read_bytes()
+        matches = _find_road_rows(
+            content,
+            road_identifier=road_identifier,
+            locality=locality,
+        )
+        if not matches:
+            disposition = "no_match"
+        elif len(matches) > 1:
+            disposition = "ambiguous"
+        else:
+            disposition = "unique_match"
+        diagnostics.append({
+            "artifact_id": artifact_id,
+            "report": f"SitRep #{spec['number']}",
+            "disposition": disposition,
+            "matches": [
+                {key: value for key, value in match.items()
+                 if key not in {"words", "row_words"}}
+                for match in matches
+            ],
+        })
+    return diagnostics
+
+
+def extract_observations(
+    entry: CatalogEntry,
+    content: bytes,
+    *,
+    road_identifier: str,
+    locality: str,
+) -> list[Observation]:
+    """Find the Natablaan road row in a text-layer NDRRMC PDF."""
+    spec = REPORTS[entry.artifact_id]
+    matches = _find_road_rows(
+        content,
+        road_identifier=road_identifier,
+        locality=locality,
+    )
 
     if not matches:
         return []
     if len(matches) > 1:
-        pages = ", ".join(str(match[0]) for match in matches)
+        pages = ", ".join(str(match["page_number"]) for match in matches)
         _LOGGER.warning(
             "Ambiguous road row for %r in %r in SitRep #%s (PDF pages %s); returning no evidence.",
             road_identifier, locality, spec["number"], pages,
         )
         return []
-    page_number, words, place_word, row_bottom = matches[0]
+    page_number = matches[0]["page_number"]
+    words = matches[0]["words"]
+    row = matches[0]["row_words"]
 
     header = sorted(
         (word for word in words
@@ -166,9 +242,6 @@ def extract_observations(
     status_x, passable_date_x, passable_time_x, not_passable_date_x, not_passable_time_x, remarks_x = (
         word[0] for word in header
     )
-
-    row = [word for word in words if place_word[1] - 1 <= word[1] < row_bottom]
-    row.sort(key=lambda word: (round(word[1], 1), word[0]))
 
     status_cell = [word[4] for word in row if status_x - 1 <= word[0] < passable_date_x - 1]
     status_code = next((word for word in status_cell if word in {"PATV", "NPATV"}), None)
@@ -264,6 +337,87 @@ def _build_available(snapshot_artifact_id: str):
         catalog.append(entry)
         payloads[artifact_id] = (content, observations)
     return as_of, catalog, payloads
+
+
+def run_inspected_question(
+    snapshot_label: str,
+    road_identifier: str,
+    locality: str,
+) -> dict:
+    """Evaluate passability for the inspector's target without changing scored replay inputs."""
+    selected_artifact = SNAPSHOTS[snapshot_label]
+    as_of, catalog, payloads = _build_available(selected_artifact)
+    diagnostics = inspect_road_matches(snapshot_label, road_identifier, locality)
+    selected_report = next(
+        item for item in diagnostics if item["artifact_id"] == selected_artifact
+    )
+
+    requirement_id = "inspected-road-passability"
+    requirement = Requirement(
+        requirement_id,
+        "road_passability",
+        road_identifier,
+        locality,
+        ("ndrrmc_sitrep",),
+        valid_for_seconds=86_400,
+        answer_label="Reported road status",
+    )
+    question = Question(
+        "inspected-road-passability",
+        INCIDENT_ID,
+        f"Was {road_identifier} in {locality} passable at {selected_report['report']}'s as-of time?",
+        SUBMITTED_AT,
+        (requirement,),
+    )
+
+    observations = []
+    catalog_by_id = {entry.artifact_id: entry for entry in catalog}
+    for artifact_id, (content, _) in payloads.items():
+        entry = catalog_by_id[artifact_id]
+        matches = _find_road_rows(
+            content,
+            road_identifier=road_identifier,
+            locality=locality,
+        )
+        if len(matches) != 1:
+            # Ambiguous rows are diagnostic candidates only, never evidence.
+            continue
+        observations.extend(
+            replace(
+                observation,
+                requirement_id=requirement_id,
+                entity_id=road_identifier,
+                location=locality,
+            )
+            for observation in extract_observations(
+                entry,
+                content,
+                road_identifier=road_identifier,
+                locality=locality,
+            )
+            if observation.predicate == "road_passability"
+        )
+
+    decision = evaluate_question(question, observations, catalog_by_id, as_of)
+    if selected_report["disposition"] == "ambiguous" and decision.status == "pending":
+        decision = replace(
+            decision,
+            answer=(
+                f"Evidence is ambiguous: {len(selected_report['matches'])} rows match "
+                f"{road_identifier} in {locality} in {selected_report['report']}."
+            ),
+            requirements=(replace(decision.requirements[0], reason="ambiguous_rows"),),
+            citations=(),
+        )
+
+    return {
+        "report": selected_report["report"],
+        "road_identifier": road_identifier,
+        "locality": locality,
+        "question": question.text,
+        "decision": decision.to_dict(),
+        "candidate_rows": selected_report["matches"],
+    }
 
 
 def preview_snapshot(snapshot_label: str) -> dict:
